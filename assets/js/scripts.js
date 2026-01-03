@@ -4,6 +4,9 @@ function toggleTheme() {
     const themeIcon = document.getElementById('theme-icon');
     const currentTheme = body.getAttribute('data-theme');
 
+    // Add smooth transition class
+    body.style.transition = 'background-color 0.5s ease, color 0.5s ease';
+
     if (currentTheme === 'light') {
         body.setAttribute('data-theme', 'dark');
         themeIcon.className = 'fas fa-sun';
@@ -27,6 +30,15 @@ document.addEventListener('DOMContentLoaded', function () {
     } else {
         themeIcon.className = 'fas fa-moon';
     }
+
+    // Initialize smooth reveal animations
+    initScrollAnimations();
+    
+    // Add stagger animation to skill items
+    addStaggerAnimation('.skill-item', 100);
+    addStaggerAnimation('.service-item', 100);
+    addStaggerAnimation('.portfolio-item', 150);
+    addStaggerAnimation('.blog-item', 150);
 });
 
 // Carousel functionality
@@ -323,4 +335,152 @@ document.addEventListener('keydown', function (e) {
             document.body.style.overflow = 'auto';
         }
     }
+});
+
+// ===== Enhanced Scroll Animations =====
+function initScrollAnimations() {
+    const animatedElements = document.querySelectorAll('.fade-in, .skill-item, .service-item, .portfolio-item, .blog-item, .contact-item, .timeline-item');
+    
+    animatedElements.forEach(el => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(30px)';
+        el.style.transition = 'opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1), transform 0.6s cubic-bezier(0.4, 0, 0.2, 1)';
+    });
+}
+
+// Stagger animation helper
+function addStaggerAnimation(selector, delay) {
+    const elements = document.querySelectorAll(selector);
+    elements.forEach((el, index) => {
+        el.style.transitionDelay = `${index * delay}ms`;
+    });
+}
+
+// Enhanced Intersection Observer for scroll animations
+const scrollObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.style.opacity = '1';
+            entry.target.style.transform = 'translateY(0)';
+            
+            // Animate progress bars within the element
+            const progressBars = entry.target.querySelectorAll('.progress-fill');
+            progressBars.forEach(bar => {
+                const width = bar.getAttribute('data-width');
+                setTimeout(() => {
+                    bar.style.width = width;
+                }, 300);
+            });
+        }
+    });
+}, {
+    threshold: 0.1,
+    rootMargin: '0px 0px -50px 0px'
+});
+
+// Observe elements after DOM is ready
+document.addEventListener('DOMContentLoaded', function() {
+    const elementsToAnimate = document.querySelectorAll('.fade-in, .skill-item, .service-item, .portfolio-item, .blog-item, .contact-item, .timeline-item');
+    elementsToAnimate.forEach(el => scrollObserver.observe(el));
+});
+
+// Smooth parallax effect for hero section
+window.addEventListener('scroll', function() {
+    const hero = document.querySelector('.hero-content');
+    if (hero && window.innerWidth > 768) {
+        const scrolled = window.pageYOffset;
+        const rate = scrolled * 0.3;
+        hero.style.transform = `translateY(${rate}px)`;
+        hero.style.opacity = 1 - (scrolled * 0.002);
+    }
+});
+
+// Add cursor glow effect
+function initCursorEffect() {
+    if (window.innerWidth <= 768) return;
+    
+    const cursor = document.createElement('div');
+    cursor.className = 'cursor-glow';
+    cursor.style.cssText = `
+        position: fixed;
+        width: 300px;
+        height: 300px;
+        background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, transparent 70%);
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: -1;
+        transform: translate(-50%, -50%);
+        transition: opacity 0.3s ease;
+    `;
+    document.body.appendChild(cursor);
+    
+    document.addEventListener('mousemove', (e) => {
+        requestAnimationFrame(() => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+    });
+}
+
+document.addEventListener('DOMContentLoaded', initCursorEffect);
+
+// Magnetic button effect for CTAs
+document.querySelectorAll('.btn').forEach(btn => {
+    btn.addEventListener('mousemove', function(e) {
+        const rect = this.getBoundingClientRect();
+        const x = e.clientX - rect.left - rect.width / 2;
+        const y = e.clientY - rect.top - rect.height / 2;
+        
+        this.style.transform = `translate(${x * 0.2}px, ${y * 0.2}px)`;
+    });
+    
+    btn.addEventListener('mouseleave', function() {
+        this.style.transform = 'translate(0, 0)';
+    });
+});
+
+// Add ripple effect to buttons and cards
+function createRipple(event) {
+    const element = event.currentTarget;
+    const ripple = document.createElement('span');
+    const rect = element.getBoundingClientRect();
+    const size = Math.max(rect.width, rect.height);
+    const x = event.clientX - rect.left - size / 2;
+    const y = event.clientY - rect.top - size / 2;
+    
+    ripple.style.cssText = `
+        position: absolute;
+        width: ${size}px;
+        height: ${size}px;
+        left: ${x}px;
+        top: ${y}px;
+        background: rgba(255, 255, 255, 0.3);
+        border-radius: 50%;
+        transform: scale(0);
+        animation: ripple 0.6s ease-out;
+        pointer-events: none;
+    `;
+    
+    element.style.position = 'relative';
+    element.style.overflow = 'hidden';
+    element.appendChild(ripple);
+    
+    setTimeout(() => ripple.remove(), 600);
+}
+
+// Add ripple animation keyframes
+const style = document.createElement('style');
+style.textContent = `
+    @keyframes ripple {
+        to {
+            transform: scale(4);
+            opacity: 0;
+        }
+    }
+`;
+document.head.appendChild(style);
+
+// Apply ripple to interactive elements
+document.querySelectorAll('.btn, .portfolio-filter-btn, .blog-filter-btn, .nav-menu a').forEach(el => {
+    el.addEventListener('click', createRipple);
 });
