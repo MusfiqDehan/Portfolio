@@ -68,6 +68,25 @@ a {
     text-decoration: none;
 }
 
+/* Show pointer cursor on interactive controls */
+button,
+input[type="button"],
+input[type="submit"],
+input[type="reset"],
+.btn,
+.portfolio-filter-btn,
+.blog-filter-btn,
+.theme-toggle,
+.mobile-toggle,
+.carousel-dot,
+.nav-menu a,
+.mobile-nav-menu a,
+.social-links a,
+.about-social-links a,
+.close {
+    cursor: pointer;
+}
+
 body {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     line-height: 1.7;
