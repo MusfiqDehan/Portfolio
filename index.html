@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Md. Musfiqur Rahaman - Portfolio</title>
+    <title>Md. Musfiqur Rahaman - projects</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -29,9 +29,9 @@
             <li><a href="#home" class="mobile-nav-link active"><i class="fas fa-home"></i></a></li>
             <li><a href="#about" class="mobile-nav-link"><i class="fas fa-user"></i></a></li>
             <li><a href="#skills" class="mobile-nav-link"><i class="fas fa-cogs"></i></a></li>
-            <li><a href="#portfolio" class="mobile-nav-link"><i class="fas fa-briefcase"></i></a></li>
+            <li><a href="#projects" class="mobile-nav-link"><i class="fas fa-briefcase"></i></a></li>
             <li><a href="#blog" class="mobile-nav-link"><i class="fas fa-blog"></i></a></li>
-            <li><a href="#resume" class="mobile-nav-link"><i class="fas fa-file-alt"></i></a></li>
+            <li><a href="#experiences" class="mobile-nav-link"><i class="fas fa-file-alt"></i></a></li>
             <li><a href="#services" class="mobile-nav-link"><i class="fas fa-server"></i></a></li>
             <li><a href="#contact" class="mobile-nav-link"><i class="fas fa-envelope"></i></a></li>
         </ul>
@@ -60,9 +60,9 @@
                 <li><a href="#home" class="nav-link active"><i class="fas fa-home"></i> Home</a></li>
                 <li><a href="#about" class="nav-link"><i class="fas fa-user"></i> About</a></li>
                 <li><a href="#skills" class="nav-link"><i class="fas fa-cogs"></i> Skills</a></li>
-                <li><a href="#portfolio" class="nav-link"><i class="fas fa-briefcase"></i> Portfolio</a></li>
+                <li><a href="#experiences" class="nav-link"><i class="fas fa-file-alt"></i> Experiences</a></li>
+                <li><a href="#projects" class="nav-link"><i class="fas fa-briefcase"></i> Projects</a></li>
                 <li><a href="#blog" class="nav-link"><i class="fas fa-blog"></i> Blog</a></li>
-                <li><a href="#resume" class="nav-link"><i class="fas fa-file-alt"></i> Resume</a></li>
                 <li><a href="#services" class="nav-link"><i class="fas fa-server"></i> Services</a></li>
                 <li><a href="#contact" class="nav-link"><i class="fas fa-envelope"></i> Contact</a></li>
             </ul>
@@ -191,62 +191,113 @@
             </div>
         </section>
 
-        <!-- Portfolio Section -->
-        <section id="portfolio">
+        <!-- Experiences Section with Clickable Timeline -->
+        <section id="experiences" class="experiences">
             <div class="container">
                 <div class="section-title">
-                    <h2>Portfolio</h2>
+                    <h2>Education & Experiences</h2>
                 </div>
-                <div class="portfolio-filters fade-in">
-                    <button class="portfolio-filter-btn active" data-filter="all">All</button>
-                    <button class="portfolio-filter-btn" data-filter="web">Web</button>
-                    <button class="portfolio-filter-btn" data-filter="app">App</button>
-                    <button class="portfolio-filter-btn" data-filter="design">Design</button>
+                <div class="experiences-content fade-in">
+                    <div class="experiences-section">
+                        <h3>Education</h3>
+                        <div class="timeline">
+                            <div class="timeline-item" onclick="openModal('education1')">
+                                <h4>Master's in Information Technology</h4>
+                                <div class="date">Jan 2023 - Mar 2025</div>
+                                <div class="company">IIT, University of Dhaka</div>
+                                <p>Specialized in Project Management, Software Design Patterns, Database Management, and Cyber Security.</p>
+                            </div>
+                            <div class="timeline-item" onclick="openModal('education2')">
+                                <h4>BSc. in Computer Science & Engineering</h4>
+                                <div class="date">Jan 2018 - Jun 2022</div>
+                                <div class="company">North South University</div>
+                                <p>Focused on Machine Learning, Deep Learning, Web Technologies, and Software Engineering.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="experiences-section">
+                        <h3>Professional Experience</h3>
+                        <div class="timeline">
+                            <div class="timeline-item" onclick="openModal('experience1')">
+                                <h4>Backend Engineer</h4>
+                                <div class="date">Jan 2025 - Present</div>
+                                <div class="company">TechForing Ltd.</div>
+                                <p>Led migration of legacy monolithic Django applications to microservices. Developed dynamic customer onboarding system and payment gateway integrations, improving system scalability by 40%.</p>
+                            </div>
+                            <div class="timeline-item" onclick="openModal('experience2')">
+                                <h4>Backend Engineer</h4>
+                                <div class="date">May 2024 - Dec 2024</div>
+                                <div class="company">Nimusoft Technologies Ltd.</div>
+                                <p>Collaborated with MD on product architecture while leading 4 junior developers. Redesigned company homepage improving load time by 20% and implemented Django optimizations.</p>
+                            </div>
+                            <div class="timeline-item" onclick="openModal('experience3')">
+                                <h4>Full Stack Developer (Internship)</h4>
+                                <div class="date">Jan 2024 - Apr 2024</div>
+                                <div class="company">NSU StartUps Next, North South University</div>
+                                <p>Developed NSU StartUp Next website from scratch using Django, reducing manual coordination by 40% and improving event visibility to students and partners.</p>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-                <div class="portfolio-grid fade-in">
-                    <div class="portfolio-item" data-category="web">
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Projects</h2>
+                </div>
+                <div class="projects-filters fade-in">
+                    <button class="projects-filter-btn active" data-filter="all">All</button>
+                    <button class="projects-filter-btn" data-filter="web">Web</button>
+                    <button class="projects-filter-btn" data-filter="app">App</button>
+                    <button class="projects-filter-btn" data-filter="design">Design</button>
+                </div>
+                <div class="projects-grid fade-in">
+                    <div class="projects-item" data-category="web">
                         <img src="./assets/images/placeholder.svg?height=250&width=350&text=ERP+System" alt="Manpower Supply Agency ERP">
-                        <div class="portfolio-overlay">
+                        <div class="projects-overlay">
                             <h4>Manpower Supply Agency ERP</h4>
                             <p>Custom RBAC system with automated document expiry notifications using Django & PostgreSQL</p>
                             <button class="btn" onclick="openModal('project1')">View Details</button>
                         </div>
                     </div>
-                    <div class="portfolio-item" data-category="app">
+                    <div class="projects-item" data-category="app">
                         <img src="./assets/images/placeholder.svg?height=250&width=350&text=Python+Package" alt="Data-Preprocessors Package">
-                        <div class="portfolio-overlay">
+                        <div class="projects-overlay">
                             <h4>Data-Preprocessors Python Package</h4>
                             <p>Published Python package on PyPI for text preprocessing with automated CI/CD</p>
                             <button class="btn" onclick="openModal('project2')">View Details</button>
                         </div>
                     </div>
-                    <div class="portfolio-item" data-category="web">
+                    <div class="projects-item" data-category="web">
                         <img src="./assets/images/placeholder.svg?height=250&width=350&text=University+Website" alt="NSU StartUp Next Website">
-                        <div class="portfolio-overlay">
+                        <div class="projects-overlay">
                             <h4>NSU StartUp Next Website</h4>
                             <p>Django-based website for managing events and incubator programs</p>
                             <button class="btn" onclick="openModal('project3')">View Details</button>
                         </div>
                     </div>
-                    <div class="portfolio-item" data-category="web">
+                    <div class="projects-item" data-category="web">
                         <img src="./assets/images/placeholder.svg?height=250&width=350&text=Microservices" alt="SaaS Microservices">
-                        <div class="portfolio-overlay">
+                        <div class="projects-overlay">
                             <h4>SaaS Microservices Migration</h4>
                             <p>Led migration of monolithic Django apps to microservices architecture</p>
                             <button class="btn" onclick="openModal('project4')">View Details</button>
                         </div>
                     </div>
-                    <div class="portfolio-item" data-category="app">
+                    <div class="projects-item" data-category="app">
                         <img src="./assets/images/placeholder.svg?height=250&width=350&text=Payment+Gateway" alt="Payment Gateway Integration">
-                        <div class="portfolio-overlay">
+                        <div class="projects-overlay">
                             <h4>Payment Gateway Integration</h4>
                             <p>Stripe integration for one-time and recurring billing in SaaS applications</p>
                             <button class="btn" onclick="openModal('project5')">View Details</button>
                         </div>
                     </div>
-                    <div class="portfolio-item" data-category="web">
+                    <div class="projects-item" data-category="web">
                         <img src="./assets/images/placeholder.svg?height=250&width=350&text=Email+Automation" alt="Email Automation Service">
-                        <div class="portfolio-overlay">
+                        <div class="projects-overlay">
                             <h4>Email Automation Service</h4>
                             <p>Rule-based email automation system for marketing and product teams</p>
                             <button class="btn" onclick="openModal('project6')">View Details</button>
@@ -315,57 +366,6 @@
                             <h4>Testing Django Applications</h4>
                             <p>Complete guide to unit testing and integration testing in Django</p>
                             <button class="btn" onclick="openModal('blog6')">View Details</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Resume Section with Clickable Timeline -->
-        <section id="resume" class="resume">
-            <div class="container">
-                <div class="section-title">
-                    <h2>Resume</h2>
-                </div>
-                <div class="resume-content fade-in">
-                    <div class="resume-section">
-                        <h3>Education</h3>
-                        <div class="timeline">
-                            <div class="timeline-item" onclick="openModal('education1')">
-                                <h4>Master's in Information Technology</h4>
-                                <div class="date">Jan 2023 - Mar 2025</div>
-                                <div class="company">IIT, University of Dhaka</div>
-                                <p>Specialized in Project Management, Software Design Patterns, Database Management, and Cyber Security.</p>
-                            </div>
-                            <div class="timeline-item" onclick="openModal('education2')">
-                                <h4>BSc. in Computer Science & Engineering</h4>
-                                <div class="date">Jan 2018 - Jun 2022</div>
-                                <div class="company">North South University</div>
-                                <p>Focused on Machine Learning, Deep Learning, Web Technologies, and Software Engineering.</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="resume-section">
-                        <h3>Professional Experience</h3>
-                        <div class="timeline">
-                            <div class="timeline-item" onclick="openModal('experience1')">
-                                <h4>Backend Engineer</h4>
-                                <div class="date">Jan 2025 - Present</div>
-                                <div class="company">TechForing Ltd.</div>
-                                <p>Led migration of legacy monolithic Django applications to microservices. Developed dynamic customer onboarding system and payment gateway integrations, improving system scalability by 40%.</p>
-                            </div>
-                            <div class="timeline-item" onclick="openModal('experience2')">
-                                <h4>Backend Engineer</h4>
-                                <div class="date">May 2024 - Dec 2024</div>
-                                <div class="company">Nimusoft Technologies Ltd.</div>
-                                <p>Collaborated with MD on product architecture while leading 4 junior developers. Redesigned company homepage improving load time by 20% and implemented Django optimizations.</p>
-                            </div>
-                            <div class="timeline-item" onclick="openModal('experience3')">
-                                <h4>Full Stack Developer (Internship)</h4>
-                                <div class="date">Jan 2024 - Apr 2024</div>
-                                <div class="company">NSU StartUps Next, North South University</div>
-                                <p>Developed NSU StartUp Next website from scratch using Django, reducing manual coordination by 40% and improving event visibility to students and partners.</p>
-                            </div>
                         </div>
                     </div>
                 </div>
@@ -477,11 +477,11 @@
     <!-- Footer -->
     <footer class="footer">
         <div class="container">
-            <p>&copy; 2025 Md. Musfiqur Rahaman. All rights reserved.</p>
+            <p>&copy; 2026 Md. Musfiqur Rahaman. All rights reserved.</p>
         </div>
     </footer>
 
-    <!-- All Portfolio Modals -->
+    <!-- All projects Modals -->
     <div id="project1" class="modal">
         <div class="modal-content">
             <div class="modal-header">
@@ -983,7 +983,7 @@
         </div>
     </div>
 
-    <!-- Resume/Education Modals -->
+    <!-- experiences/Education Modals -->
     <div id="education1" class="modal">
         <div class="modal-content">
             <div class="modal-header">

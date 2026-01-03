@@ -37,7 +37,7 @@ document.addEventListener('DOMContentLoaded', function () {
     // Add stagger animation to skill items
     addStaggerAnimation('.skill-item', 100);
     addStaggerAnimation('.service-item', 100);
-    addStaggerAnimation('.portfolio-item', 150);
+    addStaggerAnimation('.projects-item', 150);
     addStaggerAnimation('.blog-item', 150);
 });
 
@@ -180,15 +180,15 @@ document.querySelectorAll('.fade-in').forEach(el => {
     observer.observe(el);
 });
 
-// Separate Portfolio Filter Functionality
-document.querySelectorAll('.portfolio-filter-btn').forEach(btn => {
+// Separate projects Filter Functionality
+document.querySelectorAll('.projects-filter-btn').forEach(btn => {
     btn.addEventListener('click', function () {
         const filter = this.getAttribute('data-filter');
 
-        document.querySelectorAll('.portfolio-filter-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.projects-filter-btn').forEach(b => b.classList.remove('active'));
         this.classList.add('active');
 
-        document.querySelectorAll('.portfolio-item').forEach(item => {
+        document.querySelectorAll('.projects-item').forEach(item => {
             const category = item.getAttribute('data-category');
 
             if (filter === 'all' || category === filter) {
@@ -339,7 +339,7 @@ document.addEventListener('keydown', function (e) {
 
 // ===== Enhanced Scroll Animations =====
 function initScrollAnimations() {
-    const animatedElements = document.querySelectorAll('.fade-in, .skill-item, .service-item, .portfolio-item, .blog-item, .contact-item, .timeline-item');
+    const animatedElements = document.querySelectorAll('.fade-in, .skill-item, .service-item, .projects-item, .blog-item, .contact-item, .timeline-item');
     
     animatedElements.forEach(el => {
         el.style.opacity = '0';
@@ -380,7 +380,7 @@ const scrollObserver = new IntersectionObserver((entries) => {
 
 // Observe elements after DOM is ready
 document.addEventListener('DOMContentLoaded', function() {
-    const elementsToAnimate = document.querySelectorAll('.fade-in, .skill-item, .service-item, .portfolio-item, .blog-item, .contact-item, .timeline-item');
+    const elementsToAnimate = document.querySelectorAll('.fade-in, .skill-item, .service-item, .projects-item, .blog-item, .contact-item, .timeline-item');
     elementsToAnimate.forEach(el => scrollObserver.observe(el));
 });
 
@@ -481,6 +481,6 @@ style.textContent = `
 document.head.appendChild(style);
 
 // Apply ripple to interactive elements
-document.querySelectorAll('.btn, .portfolio-filter-btn, .blog-filter-btn, .nav-menu a').forEach(el => {
+document.querySelectorAll('.btn, .projects-filter-btn, .blog-filter-btn, .nav-menu a').forEach(el => {
     el.addEventListener('click', createRipple);
 });
