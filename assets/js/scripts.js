@@ -45,6 +45,49 @@ document.addEventListener('DOMContentLoaded', function () {
 let slideIndex = 1;
 let slideInterval;
 
+function hydrateHeroPicture(pictureEl) {
+    if (!pictureEl) return;
+    if (pictureEl.dataset.loaded === 'true') return;
+
+    pictureEl.querySelectorAll('source[data-srcset]').forEach(source => {
+        if (!source.srcset) {
+            source.srcset = source.dataset.srcset;
+        }
+    });
+
+    const img = pictureEl.querySelector('img');
+    if (img) {
+        if (!img.srcset && img.dataset.srcset) {
+            img.srcset = img.dataset.srcset;
+        }
+        if (img.dataset.src) {
+            img.src = img.dataset.src;
+        }
+    }
+
+    pictureEl.dataset.loaded = 'true';
+}
+
+function loadHeroSlideMedia(slideEl) {
+    if (!slideEl) return;
+    const pictureEl = slideEl.querySelector('picture.hero-picture');
+    hydrateHeroPicture(pictureEl);
+}
+
+function scheduleNextHeroSlidePrefetch() {
+    const slides = document.getElementsByClassName("carousel-slide");
+    if (!slides || slides.length === 0) return;
+    const nextIndex = slideIndex % slides.length;
+    const nextSlideEl = slides[nextIndex];
+
+    const run = () => loadHeroSlideMedia(nextSlideEl);
+    if (typeof window.requestIdleCallback === 'function') {
+        window.requestIdleCallback(run, { timeout: 1500 });
+    } else {
+        setTimeout(run, 600);
+    }
+}
+
 function showSlides(n) {
     let slides = document.getElementsByClassName("carousel-slide");
     let dots = document.getElementsByClassName("carousel-dot");
@@ -62,6 +105,10 @@ function showSlides(n) {
 
     slides[slideIndex - 1].classList.add("active");
     dots[slideIndex - 1].classList.add("active");
+
+    // Performance: only load the active slide media (and prefetch the next one).
+    loadHeroSlideMedia(slides[slideIndex - 1]);
+    scheduleNextHeroSlidePrefetch();
 }
 
 function currentSlide(n) {
@@ -301,6 +348,9 @@ window.addEventListener('resize', function () {
         header.classList.remove('mobile-visible', 'mobile-hidden');
         mainContent.classList.remove('full-width');
     }
+
+    // If the breakpoint changes, swap hero images to the appropriate size.
+    loadActiveAndNextHeroSlideBackgrounds();
 });
 
 function openModal(modalId) {
