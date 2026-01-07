@@ -29,10 +29,10 @@
             <li><a href="#home" class="mobile-nav-link active"><i class="fas fa-home"></i></a></li>
             <li><a href="#about" class="mobile-nav-link"><i class="fas fa-user"></i></a></li>
             <li><a href="#skills" class="mobile-nav-link"><i class="fas fa-cogs"></i></a></li>
-            <li><a href="#projects" class="mobile-nav-link"><i class="fas fa-briefcase"></i></a></li>
-            <li><a href="#blog" class="mobile-nav-link"><i class="fas fa-blog"></i></a></li>
             <li><a href="#experiences" class="mobile-nav-link"><i class="fas fa-file-alt"></i></a></li>
-            <li><a href="#services" class="mobile-nav-link"><i class="fas fa-server"></i></a></li>
+            <li><a href="#projects" class="mobile-nav-link"><i class="fas fa-briefcase"></i></a></li>
+            <!-- <li><a href="#blog" class="mobile-nav-link"><i class="fas fa-blog"></i></a></li> -->
+            <!-- <li><a href="#services" class="mobile-nav-link"><i class="fas fa-server"></i></a></li> -->
             <li><a href="#contact" class="mobile-nav-link"><i class="fas fa-envelope"></i></a></li>
         </ul>
     </nav>
@@ -62,8 +62,8 @@
                 <li><a href="#skills" class="nav-link"><i class="fas fa-cogs"></i> Skills</a></li>
                 <li><a href="#experiences" class="nav-link"><i class="fas fa-file-alt"></i> Experiences</a></li>
                 <li><a href="#projects" class="nav-link"><i class="fas fa-briefcase"></i> Projects</a></li>
-                <li><a href="#blog" class="nav-link"><i class="fas fa-blog"></i> Blog</a></li>
-                <li><a href="#services" class="nav-link"><i class="fas fa-server"></i> Services</a></li>
+                <!-- <li><a href="#blog" class="nav-link"><i class="fas fa-blog"></i> Blog</a></li>
+                <li><a href="#services" class="nav-link"><i class="fas fa-server"></i> Services</a></li> -->
                 <li><a href="#contact" class="nav-link"><i class="fas fa-envelope"></i> Contact</a></li>
             </ul>
         </nav>
@@ -203,7 +203,7 @@
                         <div class="timeline">
                             <div class="timeline-item" onclick="openModal('education1')">
                                 <h4>Master's in Information Technology</h4>
-                                <div class="date">Jan 2023 - Mar 2025</div>
+                                <div class="date">Jan 2023 - Present</div>
                                 <div class="company">IIT, University of Dhaka</div>
                                 <p>Specialized in Project Management, Software Design Patterns, Database Management, and Cyber Security.</p>
                             </div>
@@ -250,12 +250,13 @@
                 </div>
                 <div class="projects-filters fade-in">
                     <button class="projects-filter-btn active" data-filter="all">All</button>
-                    <button class="projects-filter-btn" data-filter="web">Web</button>
-                    <button class="projects-filter-btn" data-filter="app">App</button>
-                    <button class="projects-filter-btn" data-filter="design">Design</button>
+                    <button class="projects-filter-btn" data-filter="full-stack">Full Stack</button>
+                    <button class="projects-filter-btn" data-filter="ai-based">AI Based</button>
+                    <button class="projects-filter-btn" data-filter="frontend">Frontend</button>
+                    <button class="projects-filter-btn" data-filter="tools">Tools</button>
                 </div>
                 <div class="projects-grid fade-in">
-                    <div class="projects-item" data-category="web">
+                    <div class="projects-item" data-category="full-stack">
                         <img src="./assets/images/placeholder.svg?height=250&width=350&text=ERP+System" alt="Manpower Supply Agency ERP">
                         <div class="projects-overlay">
                             <h4>Manpower Supply Agency ERP</h4>
@@ -263,7 +264,7 @@
                             <button class="btn" onclick="openModal('project1')">View Details</button>
                         </div>
                     </div>
-                    <div class="projects-item" data-category="app">
+                    <div class="projects-item" data-category="ai-based">
                         <img src="./assets/images/placeholder.svg?height=250&width=350&text=Python+Package" alt="Data-Preprocessors Package">
                         <div class="projects-overlay">
                             <h4>Data-Preprocessors Python Package</h4>
@@ -271,7 +272,7 @@
                             <button class="btn" onclick="openModal('project2')">View Details</button>
                         </div>
                     </div>
-                    <div class="projects-item" data-category="web">
+                    <div class="projects-item" data-category="full-stack">
                         <img src="./assets/images/placeholder.svg?height=250&width=350&text=University+Website" alt="NSU StartUp Next Website">
                         <div class="projects-overlay">
                             <h4>NSU StartUp Next Website</h4>
@@ -279,7 +280,7 @@
                             <button class="btn" onclick="openModal('project3')">View Details</button>
                         </div>
                     </div>
-                    <div class="projects-item" data-category="web">
+                    <div class="projects-item" data-category="full-stack">
                         <img src="./assets/images/placeholder.svg?height=250&width=350&text=Microservices" alt="SaaS Microservices">
                         <div class="projects-overlay">
                             <h4>SaaS Microservices Migration</h4>
@@ -287,7 +288,7 @@
                             <button class="btn" onclick="openModal('project4')">View Details</button>
                         </div>
                     </div>
-                    <div class="projects-item" data-category="app">
+                    <div class="projects-item" data-category="ai-based">
                         <img src="./assets/images/placeholder.svg?height=250&width=350&text=Payment+Gateway" alt="Payment Gateway Integration">
                         <div class="projects-overlay">
                             <h4>Payment Gateway Integration</h4>
@@ -295,7 +296,7 @@
                             <button class="btn" onclick="openModal('project5')">View Details</button>
                         </div>
                     </div>
-                    <div class="projects-item" data-category="web">
+                    <div class="projects-item" data-category="full-stack">
                         <img src="./assets/images/placeholder.svg?height=250&width=350&text=Email+Automation" alt="Email Automation Service">
                         <div class="projects-overlay">
                             <h4>Email Automation Service</h4>
@@ -307,7 +308,7 @@
             </div>
         </section>
 
-        <!-- Blog Section -->
+        <!-- Blog Section
         <section id="blog">
             <div class="container">
                 <div class="section-title">
@@ -372,7 +373,7 @@
             </div>
         </section>
 
-        <!-- Services Section -->
+         Services Section
         <section id="services">
             <div class="container">
                 <div class="section-title">
@@ -411,7 +412,7 @@
                     </div>
                 </div>
             </div>
-        </section>
+        </section> -->
 
         <!-- Contact Section -->
         <section id="contact" class="contact">
