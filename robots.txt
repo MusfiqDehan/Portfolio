@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.musfiqdehan.com/sitemap.xml
+Sitemap: https://musfiqdehan.com/sitemap.xml
