@@ -20,7 +20,7 @@ function toggleTheme() {
 
 // Load saved theme on page load
 document.addEventListener('DOMContentLoaded', function () {
-    const savedTheme = localStorage.getItem('theme') || 'light';
+    const savedTheme = localStorage.getItem('theme') || 'dark';
     const themeIcon = document.getElementById('theme-icon');
 
     document.body.setAttribute('data-theme', savedTheme);
