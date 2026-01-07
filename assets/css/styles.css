@@ -87,7 +87,6 @@ input[type="reset"],
 .portfolio-filter-btn,
 .blog-filter-btn,
 .theme-toggle,
-.mobile-toggle,
 .carousel-dot,
 .nav-menu a,
 .mobile-nav-menu a,
@@ -326,23 +325,8 @@ body::before {
 
 /* ===== Mobile Toggle ===== */
 .mobile-toggle {
-    display: none;
-    position: fixed;
-    top: 20px;
-    left: 20px;
-    z-index: 1001;
-    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-    color: white;
-    border: none;
-    padding: 12px;
-    border-radius: 12px;
-    cursor: pointer;
-    box-shadow: var(--shadow-md);
-    transition: all var(--transition-normal);
-}
-
-.mobile-toggle:hover {
-    transform: scale(1.05);
+    display: none !important;
+    visibility: hidden;
 }
 
 /* ===== Mobile Bottom Navigation ===== */
