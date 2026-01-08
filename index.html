@@ -34,17 +34,84 @@
         <i class="fas fa-sun" id="theme-icon"></i>
     </button>
 
+    <!-- Mobile Header Card -->
+    <header class="mobile-header-card">
+        <div class="mobile-header-top">
+            <div class="mobile-header-content">
+                <picture>
+                    <source type="image/avif" srcset="assets/images/about/optimized/hotel-intercontinental-130.avif 1x">
+                    <source type="image/webp" srcset="assets/images/about/optimized/hotel-intercontinental-130.webp 1x">
+                    <img src="assets/images/about/optimized/hotel-intercontinental-130.jpg" alt="Md. Musfiqur Rahaman" class="mobile-profile-img" width="80" height="80" loading="eager">
+                </picture>
+                <div class="mobile-profile-info">
+                    <h1>Md. Musfiqur Rahaman</h1>
+                    <span class="mobile-role-badge">Full Stack Software Engineer</span>
+                </div>
+            </div>
+            <button class="mobile-info-toggle" onclick="toggleMobileContactInfo()" aria-label="Toggle contact info">
+                <i class="fas fa-chevron-down" id="mobile-toggle-icon"></i>
+            </button>
+        </div>
+        
+        <!-- Collapsible Contact Info -->
+        <div class="mobile-contact-info" id="mobileContactInfo">
+            <div class="mobile-contact-item">
+                <div class="mobile-contact-icon">
+                    <i class="fas fa-envelope"></i>
+                </div>
+                <div class="mobile-contact-details">
+                    <span class="mobile-contact-label">EMAIL</span>
+                    <span class="mobile-contact-value">musfiqdehan@gmail.com</span>
+                </div>
+            </div>
+            
+            <div class="mobile-contact-item">
+                <div class="mobile-contact-icon">
+                    <i class="fas fa-phone"></i>
+                </div>
+                <div class="mobile-contact-details">
+                    <span class="mobile-contact-label">PHONE</span>
+                    <span class="mobile-contact-value">+8801945475300</span>
+                </div>
+            </div>
+            
+            <div class="mobile-contact-item">
+                <div class="mobile-contact-icon">
+                    <i class="fas fa-calendar-alt"></i>
+                </div>
+                <div class="mobile-contact-details">
+                    <span class="mobile-contact-label">BIRTHDAY</span>
+                    <span class="mobile-contact-value">April 15, 1998</span>
+                </div>
+            </div>
+            
+            <div class="mobile-contact-item">
+                <div class="mobile-contact-icon">
+                    <i class="fas fa-map-marker-alt"></i>
+                </div>
+                <div class="mobile-contact-details">
+                    <span class="mobile-contact-label">LOCATION</span>
+                    <span class="mobile-contact-value">Badda, Dhaka, Bangladesh</span>
+                </div>
+            </div>
+            
+            <div class="mobile-social-links">
+                <a href="https://linkedin.com/in/musfiqdehan" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                <a href="https://github.com/musfiqdehan" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                <a href="https://leetcode.com/musfiqdehan" target="_blank" rel="noopener noreferrer" aria-label="LeetCode"><i class="fa-solid fa-code"></i></a>
+                <a href="https://musfiqdehan.com" target="_blank" rel="noopener noreferrer" aria-label="Website"><i class="fas fa-globe"></i></a>
+            </div>
+        </div>
+    </header>
+
     <!-- Mobile Bottom Navigation -->
     <nav class="mobile-nav">
         <ul class="mobile-nav-menu">
-            <li><a href="#home" class="mobile-nav-link active" aria-label="Home"><i class="fas fa-home"></i><span>Home</span></a></li>
-            <li><a href="#about" class="mobile-nav-link" aria-label="About"><i class="fas fa-user"></i><span>About</span></a></li>
-            <li><a href="#skills" class="mobile-nav-link" aria-label="Skills"><i class="fas fa-cogs"></i><span>Skills</span></a></li>
-            <li><a href="#experiences" class="mobile-nav-link" aria-label="Experiences"><i class="fas fa-file-alt"></i><span>Work</span></a></li>
-            <li><a href="#projects" class="mobile-nav-link" aria-label="Projects"><i class="fas fa-briefcase"></i><span>Projects</span></a></li>
-            <!-- <li><a href="#blog" class="mobile-nav-link"><i class="fas fa-blog"></i><span>Blog</span></a></li> -->
-            <!-- <li><a href="#services" class="mobile-nav-link"><i class="fas fa-server"></i><span>Services</span></a></li> -->
-            <li><a href="#contact" class="mobile-nav-link" aria-label="Contact"><i class="fas fa-envelope"></i><span>Contact</span></a></li>
+            <li><a href="#about" class="mobile-nav-link active" aria-label="About" data-section="about"><i class="fas fa-user"></i><span>About</span></a></li>
+            <li><a href="#skills" class="mobile-nav-link" aria-label="Skills" data-section="skills"><i class="fas fa-cogs"></i><span>Skills</span></a></li>
+            <li><a href="#experiences" class="mobile-nav-link" aria-label="Resume" data-section="experiences"><i class="fas fa-file-alt"></i><span>Resume</span></a></li>
+            <li><a href="#projects" class="mobile-nav-link" aria-label="Portfolio" data-section="projects"><i class="fas fa-briefcase"></i><span>Portfolio</span></a></li>
+            <li><a href="#contact" class="mobile-nav-link" aria-label="Contact" data-section="contact"><i class="fas fa-envelope"></i><span>Contact</span></a></li>
         </ul>
     </nav>
 
@@ -53,483 +120,404 @@
         <div class="scroll-progress" id="scrollProgress"></div>
     </div>
 
-    <!-- Header -->
-    <header class="header" id="header">
-        <picture>
-            <source type="image/avif" srcset="assets/images/about/optimized/hotel-intercontinental-130.avif 1x, assets/images/about/optimized/hotel-intercontinental-260.avif 2x">
-            <source type="image/webp" srcset="assets/images/about/optimized/hotel-intercontinental-130.webp 1x, assets/images/about/optimized/hotel-intercontinental-260.webp 2x">
-            <img src="assets/images/about/optimized/hotel-intercontinental-130.jpg" srcset="assets/images/about/optimized/hotel-intercontinental-130.jpg 1x, assets/images/about/optimized/hotel-intercontinental-260.jpg 2x" alt="Md. Musfiqur Rahaman" class="profile-img" width="130" height="130" loading="eager" fetchpriority="high" decoding="async">
-        </picture>
-        <h1>Md. Musfiqur Rahaman</h1>
-        <p>Full Stack Software Engineer</p>
-        
-        <div class="social-links">
-            <a href="https://linkedin.com/in/musfiqdehan" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile (opens in a new tab)"><i class="fab fa-linkedin"></i></a>
-            <a href="https://github.com/musfiqdehan" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile (opens in a new tab)"><i class="fab fa-github"></i></a>
-            <a href="https://leetcode.com/musfiqdehan" target="_blank" rel="noopener noreferrer" aria-label="LeetCode profile (opens in a new tab)"><i class="fa-solid fa-code"></i></a>
-            <a href="https://musfiqdehan.com" target="_blank" rel="noopener noreferrer" aria-label="Personal website (opens in a new tab)"><i class="fas fa-globe"></i></a>
+    <!-- Sidebar Profile Card -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-card">
+            <div class="profile-section">
+                <picture>
+                    <source type="image/avif" srcset="assets/images/about/optimized/hotel-intercontinental-130.avif 1x, assets/images/about/optimized/hotel-intercontinental-260.avif 2x">
+                    <source type="image/webp" srcset="assets/images/about/optimized/hotel-intercontinental-130.webp 1x, assets/images/about/optimized/hotel-intercontinental-260.webp 2x">
+                    <img src="assets/images/about/optimized/hotel-intercontinental-130.jpg" srcset="assets/images/about/optimized/hotel-intercontinental-130.jpg 1x, assets/images/about/optimized/hotel-intercontinental-260.jpg 2x" alt="Md. Musfiqur Rahaman" class="profile-img" width="130" height="130" loading="eager" fetchpriority="high" decoding="async">
+                </picture>
+                <h1>Md. Musfiqur Rahaman</h1>
+                <span class="role-badge">Full Stack Software Engineer</span>
+            </div>
+            
+            <div class="sidebar-divider"></div>
+            
+            <div class="contact-info-list">
+                <div class="contact-info-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div class="contact-details">
+                        <span class="contact-label">EMAIL</span>
+                        <span class="contact-value">musfiqdehan@gmail.com</span>
+                    </div>
+                </div>
+                
+                <div class="contact-info-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <div class="contact-details">
+                        <span class="contact-label">PHONE</span>
+                        <span class="contact-value">+8801945475300</span>
+                    </div>
+                </div>
+                
+                <div class="contact-info-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <div class="contact-details">
+                        <span class="contact-label">BIRTHDAY</span>
+                        <span class="contact-value">April 15, 1998</span>
+                    </div>
+                </div>
+                
+                <div class="contact-info-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div class="contact-details">
+                        <span class="contact-label">LOCATION</span>
+                        <span class="contact-value">Badda, Dhaka, Bangladesh</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="social-links">
+                <a href="https://linkedin.com/in/musfiqdehan" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile (opens in a new tab)"><i class="fab fa-linkedin"></i></a>
+                <a href="https://github.com/musfiqdehan" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile (opens in a new tab)"><i class="fab fa-github"></i></a>
+                <a href="https://leetcode.com/musfiqdehan" target="_blank" rel="noopener noreferrer" aria-label="LeetCode profile (opens in a new tab)"><i class="fa-solid fa-code"></i></a>
+                <a href="https://musfiqdehan.com" target="_blank" rel="noopener noreferrer" aria-label="Personal website (opens in a new tab)"><i class="fas fa-globe"></i></a>
+            </div>
+            
+            <p class="sidebar-copyright">&copy; 2026 Md. Musfiqur Rahaman</p>
         </div>
-        
-        <nav>
-            <ul class="nav-menu">
-                <li><a href="#home" class="nav-link active"><i class="fas fa-home"></i> Home</a></li>
-                <li><a href="#about" class="nav-link"><i class="fas fa-user"></i> About</a></li>
-                <li><a href="#skills" class="nav-link"><i class="fas fa-cogs"></i> Skills</a></li>
-                <li><a href="#experiences" class="nav-link"><i class="fas fa-file-alt"></i> Experiences</a></li>
-                <li><a href="#projects" class="nav-link"><i class="fas fa-briefcase"></i> Projects</a></li>
-                <!-- <li><a href="#blog" class="nav-link"><i class="fas fa-blog"></i> Blog</a></li>
-                <li><a href="#services" class="nav-link"><i class="fas fa-server"></i> Services</a></li> -->
-                <li><a href="#contact" class="nav-link"><i class="fas fa-envelope"></i> Contact</a></li>
-            </ul>
-        </nav>
-    </header>
+    </aside>
 
     <!-- Main Content -->
     <main class="main-content" id="mainContent">
-        <!-- Hero Section with Carousel -->
-        <section id="home" class="hero">
-            <div class="hero-carousel">
-                <div class="carousel-slide active">
-                    <picture class="hero-picture" data-loaded="true">
-                        <source type="image/avif" srcset="assets/images/hero/optimized/convocation-2024-1280w.avif 1280w, assets/images/hero/optimized/convocation-2024-1920w.avif 1920w" sizes="100vw">
-                        <source type="image/webp" srcset="assets/images/hero/optimized/convocation-2024-1280w.webp 1280w, assets/images/hero/optimized/convocation-2024-1920w.webp 1920w" sizes="100vw">
-                        <img src="assets/images/hero/optimized/convocation-2024-1280w.jpg" srcset="assets/images/hero/optimized/convocation-2024-1280w.jpg 1280w, assets/images/hero/optimized/convocation-2024-1920w.jpg 1920w" sizes="100vw" alt="Convocation 2024" width="1920" height="1080" loading="eager" fetchpriority="high" decoding="async">
-                    </picture>
-                </div>
-                <div class="carousel-slide">
-                    <picture class="hero-picture">
-                        <source type="image/avif" data-srcset="assets/images/hero/optimized/du-carzon-1280w.avif 1280w, assets/images/hero/optimized/du-carzon-1920w.avif 1920w" sizes="100vw">
-                        <source type="image/webp" data-srcset="assets/images/hero/optimized/du-carzon-1280w.webp 1280w, assets/images/hero/optimized/du-carzon-1920w.webp 1920w" sizes="100vw">
-                        <img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" data-src="assets/images/hero/optimized/du-carzon-1280w.jpg" data-srcset="assets/images/hero/optimized/du-carzon-1280w.jpg 1280w, assets/images/hero/optimized/du-carzon-1920w.jpg 1920w" sizes="100vw" alt="DU Carzon" width="1920" height="1080" loading="lazy" decoding="async">
-                    </picture>
-                </div>
-                <div class="carousel-slide">
-                    <picture class="hero-picture">
-                        <source type="image/avif" data-srcset="assets/images/hero/optimized/nsusn-1280w.avif 1280w, assets/images/hero/optimized/nsusn-1920w.avif 1920w" sizes="100vw">
-                        <source type="image/webp" data-srcset="assets/images/hero/optimized/nsusn-1280w.webp 1280w, assets/images/hero/optimized/nsusn-1920w.webp 1920w" sizes="100vw">
-                        <img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" data-src="assets/images/hero/optimized/nsusn-1280w.jpg" data-srcset="assets/images/hero/optimized/nsusn-1280w.jpg 1280w, assets/images/hero/optimized/nsusn-1920w.jpg 1920w" sizes="100vw" alt="NSU SN" width="1920" height="1080" loading="lazy" decoding="async">
-                    </picture>
-                </div>
-                <div class="carousel-slide">
-                    <picture class="hero-picture">
-                        <source type="image/avif" data-srcset="assets/images/hero/optimized/nimusoft-1280w.avif 1280w, assets/images/hero/optimized/nimusoft-1920w.avif 1920w" sizes="100vw">
-                        <source type="image/webp" data-srcset="assets/images/hero/optimized/nimusoft-1280w.webp 1280w, assets/images/hero/optimized/nimusoft-1920w.webp 1920w" sizes="100vw">
-                        <img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" data-src="assets/images/hero/optimized/nimusoft-1280w.jpg" data-srcset="assets/images/hero/optimized/nimusoft-1280w.jpg 1280w, assets/images/hero/optimized/nimusoft-1920w.jpg 1920w" sizes="100vw" alt="Nimusoft" width="1920" height="1080" loading="lazy" decoding="async">
-                    </picture>
-                </div>
-                <div class="carousel-slide">
-                    <picture class="hero-picture">
-                        <source type="image/avif" data-srcset="assets/images/hero/optimized/techforing-1280w.avif 1280w, assets/images/hero/optimized/techforing-1920w.avif 1920w" sizes="100vw">
-                        <source type="image/webp" data-srcset="assets/images/hero/optimized/techforing-1280w.webp 1280w, assets/images/hero/optimized/techforing-1920w.webp 1920w" sizes="100vw">
-                        <img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" data-src="assets/images/hero/optimized/techforing-1280w.jpg" data-srcset="assets/images/hero/optimized/techforing-1280w.jpg 1280w, assets/images/hero/optimized/techforing-1920w.jpg 1920w" sizes="100vw" alt="Techforing" width="1920" height="1080" loading="lazy" decoding="async">
-                    </picture>
-                </div>
-            </div>
-            
-            <div class="hero-content">
-                <h1>I'm Md. Musfiqur Rahaman</h1>
-                <p>Full Stack Software Engineer</p>
-                <a href="#about" class="btn">Learn More About Me</a>
-            </div>
-            
-            <div class="carousel-dots">
-                <span class="carousel-dot active" onclick="currentSlide(1)"></span>
-                <span class="carousel-dot" onclick="currentSlide(2)"></span>
-                <span class="carousel-dot" onclick="currentSlide(3)"></span>
-                <span class="carousel-dot" onclick="currentSlide(4)"></span>
-                <span class="carousel-dot" onclick="currentSlide(5)"></span>
-            </div>
-        </section>
+        <!-- Main Content Card -->
+        <div class="content-card">
+            <!-- Desktop Navigation -->
+            <nav class="desktop-nav">
+                <ul class="desktop-nav-menu">
+                    <li><a href="#about" class="desktop-nav-link active" data-section="about">About</a></li>
+                    <li><a href="#skills" class="desktop-nav-link" data-section="skills">Skills</a></li>
+                    <li><a href="#experiences" class="desktop-nav-link" data-section="experiences">Resume</a></li>
+                    <li><a href="#projects" class="desktop-nav-link" data-section="projects">Portfolio</a></li>
+                    <li><a href="#contact" class="desktop-nav-link" data-section="contact">Contact</a></li>
+                </ul>
+            </nav>
 
-        <!-- About Section -->
-        <section id="about">
-            <div class="container">
-                <div class="section-title">
+            <!-- About Section -->
+            <section id="about" class="card-section active">
+                <div class="section-header">
                     <h2>About Me</h2>
+                    <span class="section-underline"></span>
                 </div>
-                <div class="about-content fade-in">
-                    <div class="about-image-container">
-                        <picture>
-                            <source type="image/avif" srcset="assets/images/about/optimized/sh-rooftop-coding-400.avif 400w, assets/images/about/optimized/sh-rooftop-coding-800.avif 800w" sizes="(max-width: 768px) 90vw, 400px">
-                            <source type="image/webp" srcset="assets/images/about/optimized/sh-rooftop-coding-400.webp 400w, assets/images/about/optimized/sh-rooftop-coding-800.webp 800w" sizes="(max-width: 768px) 90vw, 400px">
-                            <img src="assets/images/about/optimized/sh-rooftop-coding-400.jpg" srcset="assets/images/about/optimized/sh-rooftop-coding-400.jpg 400w, assets/images/about/optimized/sh-rooftop-coding-800.jpg 800w" sizes="(max-width: 768px) 90vw, 400px" alt="Musfiqur Rahaman" width="400" height="400" loading="lazy" decoding="async">
-                        </picture>
-                        <div class="about-social-links">
-                            <a href="https://linkedin.com/in/musfiqdehan" target="_blank" rel="noopener noreferrer" title="LinkedIn" aria-label="LinkedIn profile (opens in a new tab)"><i class="fab fa-linkedin"></i></a>
-                            <a href="https://github.com/musfiqdehan" target="_blank" rel="noopener noreferrer" title="GitHub" aria-label="GitHub profile (opens in a new tab)"><i class="fab fa-github"></i></a>
-                            <a href="https://leetcode.com/musfiqdehan" target="_blank" rel="noopener noreferrer" title="LeetCode" aria-label="LeetCode profile (opens in a new tab)"><i class="fa-solid fa-code"></i></a>
-                            <a href="https://musfiqdehan.com" target="_blank" rel="noopener noreferrer" title="Website" aria-label="Personal website (opens in a new tab)"><i class="fas fa-globe"></i></a>
+                
+                <div class="about-description">
+                    <p>I'm a Full Stack Software Engineer from Dhaka, Bangladesh, working in web development and building scalable applications. I enjoy turning complex problems into simple, beautiful and intuitive solutions.</p>
+                    <p>My job is to build your website so that it is functional and user-friendly but at the same time attractive. Moreover, I add personal touch to your product and make sure that it is eye-catching and easy to use. My aim is to bring across your message and identity in the most creative way. I created web solutions for many famous brand companies.</p>
+                </div>
+
+                <!-- What I'm Doing Section -->
+                <div class="what-doing-section">
+                    <h3>What I'm Doing</h3>
+                    <div class="services-grid-vcard">
+                        <div class="service-card-vcard">
+                            <div class="service-icon-vcard">
+                                <i class="fas fa-palette"></i>
+                            </div>
+                            <div class="service-content-vcard">
+                                <h4>Web Design</h4>
+                                <p>The most modern and high-quality design made at a professional level.</p>
+                            </div>
                         </div>
-                    </div>
-                    <div class="about-text">
-                        <h3>Software Engineer</h3>
-                        <p>Software Engineer with 2+ years of experience in building scalable, secure, and maintainable SaaS applications using Django and Django REST Framework. Experienced in API development, database design (PostgreSQL), DevOps (Docker, AWS, GitHub Actions), and collaborating closely with frontend teams to deliver end-to-end solutions.</p>
-                        <p>I specialize in microservices architecture, payment gateway integrations, and building robust backend systems that power modern web applications. My expertise includes developing RESTful APIs, implementing authentication systems, and optimizing database performance.</p>
                         
-                        <div class="about-info">
-                            <div><strong>Location:</strong> <span>Badda, Dhaka</span></div>
-                            <div><strong>Website:</strong> <span>musfiqdehan.com</span></div>
-                            <div><strong>Phone:</strong> <span>+8801945475300</span></div>
-                            <div><strong>Experience:</strong> <span>2+ Years</span></div>
-                            <div><strong>Degree:</strong> <span>Master's in IT</span></div>
-                            <div><strong>Email:</strong> <span>musfiqdehan@gmail.com</span></div>
-                            <!-- <div><strong>Freelance:</strong> <span>Available</span></div> -->
-                            <div><strong>Specialization:</strong> <span>Backend Development</span></div>
+                        <div class="service-card-vcard">
+                            <div class="service-icon-vcard">
+                                <i class="fas fa-code"></i>
+                            </div>
+                            <div class="service-content-vcard">
+                                <h4>Web Development</h4>
+                                <p>High-quality development of sites at the professional level.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="service-card-vcard">
+                            <div class="service-icon-vcard">
+                                <i class="fas fa-mobile-alt"></i>
+                            </div>
+                            <div class="service-content-vcard">
+                                <h4>Mobile Apps</h4>
+                                <p>Professional development of applications for iOS and Android.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="service-card-vcard">
+                            <div class="service-icon-vcard">
+                                <i class="fas fa-camera"></i>
+                            </div>
+                            <div class="service-content-vcard">
+                                <h4>Photography</h4>
+                                <p>I make high-quality photos of any category at a professional level.</p>
+                            </div>
                         </div>
                     </div>
                 </div>
-            </div>
-        </section>
+            </section>
 
-        <!-- Skills Section -->
-        <section id="skills" class="skills">
-            <div class="container">
-                <div class="section-title">
-                    <h2>Skills</h2>
+            <!-- Skills Section -->
+            <section id="skills" class="card-section">
+                <div class="section-header">
+                    <h2>My Skills</h2>
+                    <span class="section-underline"></span>
                 </div>
-                <div class="skills-grid fade-in">
-                    <div class="skill-item">
-                        <i class="fab fa-python"></i>
-                        <h4>Python</h4>
-                        <p>Expert in Python programming with focus on backend development and automation.</p>
-                        <div class="progress-bar">
-                            <div class="progress-fill" data-width="95%"></div>
+                <div class="skills-grid-vcard">
+                    <div class="skill-item-vcard">
+                        <div class="skill-icon-vcard">
+                            <i class="fab fa-python"></i>
+                        </div>
+                        <div class="skill-content-vcard">
+                            <div class="skill-header-vcard">
+                                <h4>Python</h4>
+                                <span>95%</span>
+                            </div>
+                            <div class="progress-bar-vcard">
+                                <div class="progress-fill-vcard" data-width="95%"></div>
+                            </div>
                         </div>
                     </div>
-                    <div class="skill-item">
-                        <i class="fas fa-server"></i>
-                        <h4>Django & DRF</h4>
-                        <p>Advanced Django and Django REST Framework for building scalable web applications.</p>
-                        <div class="progress-bar">
-                            <div class="progress-fill" data-width="90%"></div>
+                    <div class="skill-item-vcard">
+                        <div class="skill-icon-vcard">
+                            <i class="fas fa-server"></i>
+                        </div>
+                        <div class="skill-content-vcard">
+                            <div class="skill-header-vcard">
+                                <h4>Django & DRF</h4>
+                                <span>90%</span>
+                            </div>
+                            <div class="progress-bar-vcard">
+                                <div class="progress-fill-vcard" data-width="90%"></div>
+                            </div>
                         </div>
                     </div>
-                    <div class="skill-item">
-                        <i class="fas fa-database"></i>
-                        <h4>PostgreSQL</h4>
-                        <p>Database design, optimization, and complex query handling with PostgreSQL.</p>
-                        <div class="progress-bar">
-                            <div class="progress-fill" data-width="85%"></div>
+                    <div class="skill-item-vcard">
+                        <div class="skill-icon-vcard">
+                            <i class="fas fa-database"></i>
+                        </div>
+                        <div class="skill-content-vcard">
+                            <div class="skill-header-vcard">
+                                <h4>PostgreSQL</h4>
+                                <span>85%</span>
+                            </div>
+                            <div class="progress-bar-vcard">
+                                <div class="progress-fill-vcard" data-width="85%"></div>
+                            </div>
                         </div>
                     </div>
-                    <div class="skill-item">
-                        <i class="fab fa-aws"></i>
-                        <h4>AWS & DevOps</h4>
-                        <p>Cloud deployment, Docker containerization, and CI/CD with GitHub Actions.</p>
-                        <div class="progress-bar">
-                            <div class="progress-fill" data-width="80%"></div>
+                    <div class="skill-item-vcard">
+                        <div class="skill-icon-vcard">
+                            <i class="fab fa-aws"></i>
+                        </div>
+                        <div class="skill-content-vcard">
+                            <div class="skill-header-vcard">
+                                <h4>AWS & DevOps</h4>
+                                <span>80%</span>
+                            </div>
+                            <div class="progress-bar-vcard">
+                                <div class="progress-fill-vcard" data-width="80%"></div>
+                            </div>
                         </div>
                     </div>
-                    <div class="skill-item">
-                        <i class="fas fa-code-branch"></i>
-                        <h4>API Development</h4>
-                        <p>RESTful API design, authentication, and integration with third-party services.</p>
-                        <div class="progress-bar">
-                            <div class="progress-fill" data-width="88%"></div>
+                    <div class="skill-item-vcard">
+                        <div class="skill-icon-vcard">
+                            <i class="fas fa-code-branch"></i>
+                        </div>
+                        <div class="skill-content-vcard">
+                            <div class="skill-header-vcard">
+                                <h4>API Development</h4>
+                                <span>88%</span>
+                            </div>
+                            <div class="progress-bar-vcard">
+                                <div class="progress-fill-vcard" data-width="88%"></div>
+                            </div>
                         </div>
                     </div>
-                    <div class="skill-item">
-                        <i class="fab fa-docker"></i>
-                        <h4>Docker & Microservices</h4>
-                        <p>Containerization and microservices architecture for scalable applications.</p>
-                        <div class="progress-bar">
-                            <div class="progress-fill" data-width="82%"></div>
+                    <div class="skill-item-vcard">
+                        <div class="skill-icon-vcard">
+                            <i class="fab fa-docker"></i>
+                        </div>
+                        <div class="skill-content-vcard">
+                            <div class="skill-header-vcard">
+                                <h4>Docker & Microservices</h4>
+                                <span>82%</span>
+                            </div>
+                            <div class="progress-bar-vcard">
+                                <div class="progress-fill-vcard" data-width="82%"></div>
+                            </div>
                         </div>
                     </div>
                 </div>
-            </div>
-        </section>
+            </section>
 
-        <!-- Experiences Section with Clickable Timeline -->
-        <section id="experiences" class="experiences">
-            <div class="container">
-                <div class="section-title">
-                    <h2>Education & Experiences</h2>
+            <!-- Resume/Experiences Section -->
+            <section id="experiences" class="card-section">
+                <div class="section-header">
+                    <h2>Resume</h2>
+                    <span class="section-underline"></span>
                 </div>
-                <div class="experiences-content fade-in">
-                    <div class="experiences-section">
+                <div class="resume-content-vcard">
+                    <div class="resume-section-vcard">
+                        <div class="resume-section-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
                         <h3>Education</h3>
-                        <div class="timeline">
-                            <div class="timeline-item" onclick="openModal('education1')">
+                        <div class="timeline-vcard">
+                            <div class="timeline-item-vcard">
                                 <h4>Master's in Information Technology</h4>
-                                <div class="date">Jan 2023 - Present</div>
-                                <div class="company">IIT, University of Dhaka</div>
+                                <span class="timeline-date">Jan 2023 - Present</span>
+                                <p class="timeline-company">IIT, University of Dhaka</p>
                                 <p>Specialized in Project Management, Software Design Patterns, Database Management, and Cyber Security.</p>
                             </div>
-                            <div class="timeline-item" onclick="openModal('education2')">
+                            <div class="timeline-item-vcard">
                                 <h4>BSc. in Computer Science & Engineering</h4>
-                                <div class="date">Jan 2018 - Jun 2022</div>
-                                <div class="company">North South University</div>
+                                <span class="timeline-date">Jan 2018 - Jun 2022</span>
+                                <p class="timeline-company">North South University</p>
                                 <p>Focused on Machine Learning, Deep Learning, Web Technologies, and Software Engineering.</p>
                             </div>
                         </div>
                     </div>
-                    <div class="experiences-section">
-                        <h3>Professional Experience</h3>
-                        <div class="timeline">
-                            <div class="timeline-item" onclick="openModal('experience1')">
+                    <div class="resume-section-vcard">
+                        <div class="resume-section-icon">
+                            <i class="fas fa-briefcase"></i>
+                        </div>
+                        <h3>Experience</h3>
+                        <div class="timeline-vcard">
+                            <div class="timeline-item-vcard">
                                 <h4>Backend Engineer</h4>
-                                <div class="date">Jan 2025 - Present</div>
-                                <div class="company">TechForing Ltd.</div>
-                                <p>Led migration of legacy monolithic Django applications to microservices. Developed dynamic customer onboarding system and payment gateway integrations, improving system scalability by 40%.</p>
+                                <span class="timeline-date">Jan 2025 - Present</span>
+                                <p class="timeline-company">TechForing Ltd.</p>
+                                <p>Led migration of legacy monolithic Django applications to microservices. Developed dynamic customer onboarding system and payment gateway integrations.</p>
                             </div>
-                            <div class="timeline-item" onclick="openModal('experience2')">
+                            <div class="timeline-item-vcard">
                                 <h4>Backend Engineer</h4>
-                                <div class="date">May 2024 - Dec 2024</div>
-                                <div class="company">Nimusoft Technologies Ltd.</div>
-                                <p>Collaborated with MD on product architecture while leading 4 junior developers. Redesigned company homepage improving load time by 20% and implemented Django optimizations.</p>
+                                <span class="timeline-date">May 2024 - Dec 2024</span>
+                                <p class="timeline-company">Nimusoft Technologies Ltd.</p>
+                                <p>Collaborated with MD on product architecture while leading 4 junior developers. Redesigned company homepage improving load time by 20%.</p>
                             </div>
-                            <div class="timeline-item" onclick="openModal('experience3')">
+                            <div class="timeline-item-vcard">
                                 <h4>Full Stack Developer (Internship)</h4>
-                                <div class="date">Jan 2024 - Apr 2024</div>
-                                <div class="company">NSU StartUps Next, North South University</div>
-                                <p>Developed NSU StartUp Next website from scratch using Django, reducing manual coordination by 40% and improving event visibility to students and partners.</p>
+                                <span class="timeline-date">Jan 2024 - Apr 2024</span>
+                                <p class="timeline-company">NSU StartUps Next</p>
+                                <p>Developed NSU StartUp Next website from scratch using Django, reducing manual coordination by 40%.</p>
                             </div>
                         </div>
                     </div>
                 </div>
-            </div>
-        </section>
+            </section>
 
-        <!-- Projects Section -->
-        <section id="projects">
-            <div class="container">
-                <div class="section-title">
-                    <h2>Projects</h2>
+            <!-- Portfolio/Projects Section -->
+            <section id="projects" class="card-section">
+                <div class="section-header">
+                    <h2>Portfolio</h2>
+                    <span class="section-underline"></span>
                 </div>
-                <div class="projects-filters fade-in">
-                    <button class="projects-filter-btn active" data-filter="all">All</button>
-                    <button class="projects-filter-btn" data-filter="full-stack">Full Stack</button>
-                    <button class="projects-filter-btn" data-filter="ai-based">AI Based</button>
-                    <button class="projects-filter-btn" data-filter="frontend">Frontend</button>
-                    <button class="projects-filter-btn" data-filter="tools">Tools</button>
+                <div class="projects-filters-vcard">
+                    <button class="filter-btn-vcard active" data-filter="all">All</button>
+                    <button class="filter-btn-vcard" data-filter="full-stack">Full Stack</button>
+                    <button class="filter-btn-vcard" data-filter="ai-based">AI Based</button>
+                    <button class="filter-btn-vcard" data-filter="tools">Tools</button>
                 </div>
-                <div class="projects-grid fade-in">
-                    <div class="projects-item" data-category="full-stack">
-                        <img src="https://cdn.musfiqdehan.com/portfolio/images/placeholder.svg?height=250&width=350&text=ERP+System" alt="Manpower Supply Agency ERP" width="350" height="250" loading="lazy" decoding="async">
-                        <div class="projects-overlay">
+                <div class="projects-grid-vcard">
+                    <div class="project-item-vcard" data-category="full-stack">
+                        <img src="https://cdn.musfiqdehan.com/portfolio/images/placeholder.svg?height=200&width=300&text=ERP+System" alt="Manpower Supply Agency ERP" loading="lazy">
+                        <div class="project-overlay-vcard">
                             <h4>Manpower Supply Agency ERP</h4>
-                            <p>Custom RBAC system with automated document expiry notifications using Django & PostgreSQL</p>
-                            <button class="btn" onclick="openModal('project1')">View Details</button>
+                            <p>Custom RBAC system with automated notifications</p>
+                            <a href="#" class="project-link-vcard"><i class="fas fa-external-link-alt"></i></a>
                         </div>
                     </div>
-                    <div class="projects-item" data-category="ai-based">
-                        <img src="https://cdn.musfiqdehan.com/portfolio/images/placeholder.svg?height=250&width=350&text=Python+Package" alt="Data-Preprocessors Package" width="350" height="250" loading="lazy" decoding="async">
-                        <div class="projects-overlay">
-                            <h4>Data-Preprocessors Python Package</h4>
-                            <p>Published Python package on PyPI for text preprocessing with automated CI/CD</p>
-                            <button class="btn" onclick="openModal('project2')">View Details</button>
+                    <div class="project-item-vcard" data-category="ai-based">
+                        <img src="https://cdn.musfiqdehan.com/portfolio/images/placeholder.svg?height=200&width=300&text=Python+Package" alt="Data-Preprocessors Package" loading="lazy">
+                        <div class="project-overlay-vcard">
+                            <h4>Data-Preprocessors Package</h4>
+                            <p>Published Python package on PyPI</p>
+                            <a href="#" class="project-link-vcard"><i class="fas fa-external-link-alt"></i></a>
                         </div>
                     </div>
-                    <div class="projects-item" data-category="full-stack">
-                        <img src="https://cdn.musfiqdehan.com/portfolio/images/placeholder.svg?height=250&width=350&text=University+Website" alt="NSU StartUp Next Website" width="350" height="250" loading="lazy" decoding="async">
-                        <div class="projects-overlay">
+                    <div class="project-item-vcard" data-category="full-stack">
+                        <img src="https://cdn.musfiqdehan.com/portfolio/images/placeholder.svg?height=200&width=300&text=University+Website" alt="NSU StartUp Next" loading="lazy">
+                        <div class="project-overlay-vcard">
                             <h4>NSU StartUp Next Website</h4>
-                            <p>Django-based website for managing events and incubator programs</p>
-                            <button class="btn" onclick="openModal('project3')">View Details</button>
+                            <p>Django-based event management platform</p>
+                            <a href="#" class="project-link-vcard"><i class="fas fa-external-link-alt"></i></a>
                         </div>
                     </div>
-                    <div class="projects-item" data-category="full-stack">
-                        <img src="https://cdn.musfiqdehan.com/portfolio/images/placeholder.svg?height=250&width=350&text=Microservices" alt="SaaS Microservices" width="350" height="250" loading="lazy" decoding="async">
-                        <div class="projects-overlay">
-                            <h4>SaaS Microservices Migration</h4>
-                            <p>Led migration of monolithic Django apps to microservices architecture</p>
-                            <button class="btn" onclick="openModal('project4')">View Details</button>
+                    <div class="project-item-vcard" data-category="full-stack">
+                        <img src="https://cdn.musfiqdehan.com/portfolio/images/placeholder.svg?height=200&width=300&text=Microservices" alt="SaaS Microservices" loading="lazy">
+                        <div class="project-overlay-vcard">
+                            <h4>SaaS Microservices</h4>
+                            <p>Monolithic to microservices migration</p>
+                            <a href="#" class="project-link-vcard"><i class="fas fa-external-link-alt"></i></a>
                         </div>
                     </div>
-                    <div class="projects-item" data-category="ai-based">
-                        <img src="https://cdn.musfiqdehan.com/portfolio/images/placeholder.svg?height=250&width=350&text=Payment+Gateway" alt="Payment Gateway Integration" width="350" height="250" loading="lazy" decoding="async">
-                        <div class="projects-overlay">
+                    <div class="project-item-vcard" data-category="tools">
+                        <img src="https://cdn.musfiqdehan.com/portfolio/images/placeholder.svg?height=200&width=300&text=Payment+Gateway" alt="Payment Gateway" loading="lazy">
+                        <div class="project-overlay-vcard">
                             <h4>Payment Gateway Integration</h4>
-                            <p>Stripe integration for one-time and recurring billing in SaaS applications</p>
-                            <button class="btn" onclick="openModal('project5')">View Details</button>
+                            <p>Stripe integration for SaaS billing</p>
+                            <a href="#" class="project-link-vcard"><i class="fas fa-external-link-alt"></i></a>
                         </div>
                     </div>
-                    <div class="projects-item" data-category="full-stack">
-                        <img src="https://cdn.musfiqdehan.com/portfolio/images/placeholder.svg?height=250&width=350&text=Email+Automation" alt="Email Automation Service" width="350" height="250" loading="lazy" decoding="async">
-                        <div class="projects-overlay">
+                    <div class="project-item-vcard" data-category="tools">
+                        <img src="https://cdn.musfiqdehan.com/portfolio/images/placeholder.svg?height=200&width=300&text=Email+Automation" alt="Email Automation" loading="lazy">
+                        <div class="project-overlay-vcard">
                             <h4>Email Automation Service</h4>
-                            <p>Rule-based email automation system for marketing and product teams</p>
-                            <button class="btn" onclick="openModal('project6')">View Details</button>
+                            <p>Rule-based email automation system</p>
+                            <a href="#" class="project-link-vcard"><i class="fas fa-external-link-alt"></i></a>
                         </div>
                     </div>
                 </div>
-            </div>
-        </section>
+            </section>
 
-        <!-- Blog Section
-        <section id="blog">
-            <div class="container">
-                <div class="section-title">
-                    <h2>Blog</h2>
+            <!-- Contact Section -->
+            <section id="contact" class="card-section">
+                <div class="section-header">
+                    <h2>Contact</h2>
+                    <span class="section-underline"></span>
                 </div>
-                <div class="blog-filters fade-in">
-                    <button class="blog-filter-btn active" data-filter="all">All</button>
-                    <button class="blog-filter-btn" data-filter="tutorial">Tutorial</button>
-                    <button class="blog-filter-btn" data-filter="tips">Tips</button>
-                    <button class="blog-filter-btn" data-filter="review">Review</button>
-                </div>
-                <div class="blog-grid fade-in">
-                    <div class="blog-item" data-category="tutorial">
-                        <img src="https://cdn.musfiqdehan.com/portfolio/images/placeholder.svg?height=250&width=350&text=Django+Tutorial" alt="Django REST API Tutorial" width="350" height="250" loading="lazy" decoding="async">
-                        <div class="blog-overlay">
-                            <h4>Building REST APIs with Django</h4>
-                            <p>Complete guide to creating scalable REST APIs using Django REST Framework</p>
-                            <button class="btn" onclick="openModal('blog1')">View Details</button>
-                        </div>
+                <div class="contact-content-vcard">
+                    <div class="contact-map-vcard">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14602.288399590052!2d90.41428565!3d23.7806207!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3755c7a0f70deb73%3A0x30c36498f90fe23!2sBadda%2C%20Dhaka!5e0!3m2!1sen!2sbd!4v1704672000000!5m2!1sen!2sbd" 
+                            width="100%" 
+                            height="250" 
+                            style="border:0; border-radius: 14px;" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
                     </div>
-                    <div class="blog-item" data-category="tips">
-                        <img src="https://cdn.musfiqdehan.com/portfolio/images/placeholder.svg?height=250&width=350&text=Performance+Tips" alt="Django Performance" width="350" height="250" loading="lazy" decoding="async">
-                        <div class="blog-overlay">
-                            <h4>Django Performance Optimization</h4>
-                            <p>Essential tips and techniques to optimize Django application performance</p>
-                            <button class="btn" onclick="openModal('blog2')">View Details</button>
-                        </div>
-                    </div>
-                    <div class="blog-item" data-category="tutorial">
-                        <img src="https://cdn.musfiqdehan.com/portfolio/images/placeholder.svg?height=250&width=350&text=Docker+Guide" alt="Docker Tutorial" width="350" height="250" loading="lazy" decoding="async">
-                        <div class="blog-overlay">
-                            <h4>Dockerizing Django Applications</h4>
-                            <p>Step-by-step guide to containerize Django apps with Docker</p>
-                            <button class="btn" onclick="openModal('blog3')">View Details</button>
-                        </div>
-                    </div>
-                    <div class="blog-item" data-category="review">
-                        <img src="https://cdn.musfiqdehan.com/portfolio/images/placeholder.svg?height=250&width=350&text=AWS+Review" alt="AWS Services" width="350" height="250" loading="lazy" decoding="async">
-                        <div class="blog-overlay">
-                            <h4>AWS Services for Django Developers</h4>
-                            <p>Comprehensive review of AWS services perfect for Django deployment</p>
-                            <button class="btn" onclick="openModal('blog4')">View Details</button>
-                        </div>
-                    </div>
-                    <div class="blog-item" data-category="tips">
-                        <img src="https://cdn.musfiqdehan.com/portfolio/images/placeholder.svg?height=250&width=350&text=Security+Tips" alt="Django Security" width="350" height="250" loading="lazy" decoding="async">
-                        <div class="blog-overlay">
-                            <h4>Django Security Best Practices</h4>
-                            <p>Essential security measures every Django developer should implement</p>
-                            <button class="btn" onclick="openModal('blog5')">View Details</button>
-                        </div>
-                    </div>
-                    <div class="blog-item" data-category="tutorial">
-                        <img src="https://cdn.musfiqdehan.com/portfolio/images/placeholder.svg?height=250&width=350&text=Testing+Guide" alt="Django Testing" width="350" height="250" loading="lazy" decoding="async">
-                        <div class="blog-overlay">
-                            <h4>Testing Django Applications</h4>
-                            <p>Complete guide to unit testing and integration testing in Django</p>
-                            <button class="btn" onclick="openModal('blog6')">View Details</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-         Services Section
-        <section id="services">
-            <div class="container">
-                <div class="section-title">
-                    <h2>Services</h2>
-                </div>
-                <div class="services-grid fade-in">
-                    <div class="service-item">
-                        <i class="fas fa-server"></i>
-                        <h4>Backend Development</h4>
-                        <p>Custom Django applications with REST APIs, database design, and scalable architecture for modern web applications.</p>
-                    </div>
-                    <div class="service-item">
-                        <i class="fas fa-cloud"></i>
-                        <h4>SaaS Development</h4>
-                        <p>Multi-tenant SaaS applications with microservices architecture, payment integrations, and automated workflows.</p>
-                    </div>
-                    <div class="service-item">
-                        <i class="fas fa-database"></i>
-                        <h4>Database Design</h4>
-                        <p>PostgreSQL database optimization, complex query handling, and data modeling for high-performance applications.</p>
-                    </div>
-                    <div class="service-item">
-                        <i class="fab fa-aws"></i>
-                        <h4>DevOps & Deployment</h4>
-                        <p>Docker containerization, AWS deployment, CI/CD pipelines with GitHub Actions for automated deployments.</p>
-                    </div>
-                    <div class="service-item">
-                        <i class="fas fa-cogs"></i>
-                        <h4>API Integration</h4>
-                        <p>Third-party API integrations including payment gateways, email services, and external data sources.</p>
-                    </div>
-                    <div class="service-item">
-                        <i class="fas fa-code"></i>
-                        <h4>Code Review & Mentoring</h4>
-                        <p>Technical leadership, code reviews, and mentoring junior developers in Django best practices.</p>
-                    </div>
-                </div>
-            </div>
-        </section> -->
-
-        <!-- Contact Section -->
-        <section id="contact" class="contact">
-            <div class="container">
-                <div class="section-title">
-                    <h2>Contact Me</h2>
-                </div>
-                <div class="contact-content fade-in">
-                    <div class="contact-info">
-                        <div class="contact-item">
-                            <i class="fas fa-map-marker-alt"></i>
-                            <div>
-                                <h4>Location</h4>
-                                <p>Badda, Dhaka, Bangladesh</p>
+                    <form class="contact-form-vcard" onsubmit="handleSubmit(event)">
+                        <div class="form-row-vcard">
+                            <div class="form-group-vcard">
+                                <input type="text" id="name" name="name" placeholder="Full name" required>
+                            </div>
+                            <div class="form-group-vcard">
+                                <input type="email" id="email" name="email" placeholder="Email address" required>
                             </div>
                         </div>
-                        <div class="contact-item">
-                            <i class="fas fa-envelope"></i>
-                            <div>
-                                <h4>Email</h4>
-                                <p>musfiqdehan@gmail.com</p>
-                            </div>
+                        <div class="form-group-vcard">
+                            <input type="text" id="subject" name="subject" placeholder="Subject" required>
                         </div>
-                        <div class="contact-item">
-                            <i class="fas fa-phone"></i>
-                            <div>
-                                <h4>Phone</h4>
-                                <p>+8801945475300</p>
-                            </div>
+                        <div class="form-group-vcard">
+                            <textarea id="message" name="message" placeholder="Your Message" rows="5" required></textarea>
                         </div>
-                        <div class="contact-item">
-                            <i class="fas fa-globe"></i>
-                            <div>
-                                <h4>Website</h4>
-                                <p>musfiqdehan.com</p>
-                            </div>
-                        </div>
-                    </div>
-                    <form class="contact-form" onsubmit="handleSubmit(event)">
-                        <div class="form-group">
-                            <label for="name">Name</label>
-                            <input type="text" id="name" name="name" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="email">Email</label>
-                            <input type="email" id="email" name="email" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="subject">Subject</label>
-                            <input type="text" id="subject" name="subject" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="message">Message</label>
-                            <textarea id="message" name="message" required></textarea>
-                        </div>
-                        <button type="submit" class="btn">Send Message</button>
+                        <button type="submit" class="submit-btn-vcard">
+                            <i class="fas fa-paper-plane"></i>
+                            Send Message
+                        </button>
                     </form>
                 </div>
-            </div>
-        </section>
-    </main>
-
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <p>&copy; 2026 Md. Musfiqur Rahaman. All rights reserved.</p>
+            </section>
         </div>
-    </footer>
+    </main>
 
     <!-- All projects Modals -->
     <div id="project1" class="modal">
