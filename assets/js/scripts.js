@@ -102,6 +102,9 @@ function showSlides(n) {
     let slides = document.getElementsByClassName("carousel-slide");
     let dots = document.getElementsByClassName("carousel-dot");
 
+    // Guard: exit if no slides exist (vCard layout)
+    if (!slides || slides.length === 0) return;
+
     if (n > slides.length) { slideIndex = 1 }
     if (n < 1) { slideIndex = slides.length }
 
