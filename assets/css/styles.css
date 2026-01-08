@@ -1694,25 +1694,26 @@ section {
     }
 
     .hero {
-        min-height: 100vh;
-        height: 100vh;
+        min-height: 70vh;
+        height: 70vh;
     }
 
     .hero-content {
         padding: 0 24px;
-        height: 100vh;
+        height: 70vh;
     }
 
     .hero-carousel {
-        height: 100vh;
+        height: 70vh;
     }
 
     .carousel-slide {
-        height: 100vh;
+        height: 70vh;
     }
 
     .carousel-slide .hero-picture img {
         object-position: center;
+        object-fit: cover;
     }
 
     .hero h1 {
