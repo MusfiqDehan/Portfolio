@@ -2821,6 +2821,7 @@ html {
     position: relative;
     border-radius: 14px;
     overflow: hidden;
+    cursor: pointer;
     aspect-ratio: 4/3;
     transition: all var(--transition-normal);
 }
