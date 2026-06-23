@@ -519,7 +519,7 @@ function initCursorEffect() {
         position: fixed;
         width: 300px;
         height: 300px;
-        background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, transparent 70%);
+        background: radial-gradient(circle, rgba(var(--accent-rgb), 0.08) 0%, transparent 70%);
         border-radius: 50%;
         pointer-events: none;
         z-index: -1;
