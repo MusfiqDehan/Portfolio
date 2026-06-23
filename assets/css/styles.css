@@ -560,12 +560,7 @@ body {
     box-shadow: 0 6px 15px rgba(var(--accent-rgb), 0.3);
 }
 
-/* ===== Main Content ===== */
-.main-content {
-    margin-left: 280px;
-    transition: all var(--transition-normal);
-}
-
+/* ===== Main Content (legacy) ===== */
 .main-content.full-width {
     margin-left: 0;
 }
@@ -2133,14 +2128,18 @@ textarea:focus-visible {
 
 /* ===== vCard Desktop Layout Styles ===== */
 
+.app-layout {
+    display: contents;
+}
+
+.sidebar-slot {
+    display: contents;
+}
+
 /* Sidebar Card Styles */
 .sidebar {
-    position: fixed;
-    top: 50%;
-    left: 40px;
-    transform: translateY(-50%);
     width: 280px;
-    z-index: 1000;
+    z-index: 100;
 }
 
 .sidebar-card {
@@ -2284,11 +2283,11 @@ textarea:focus-visible {
 
 /* Main Content Card */
 .main-content {
-    margin-left: 360px;
-    padding: 40px 40px 40px 0;
     min-height: 100vh;
     display: flex;
     align-items: flex-start;
+    flex: 1;
+    min-width: 0;
 }
 
 .content-card {
@@ -2447,6 +2446,42 @@ textarea:focus-visible {
 
 /* Hide old header on desktop */
 @media (min-width: 1025px) {
+    .app-layout {
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        gap: clamp(24px, 3vw, 40px);
+        width: 100%;
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 40px clamp(20px, 4vw, 40px);
+        min-height: 100vh;
+        box-sizing: border-box;
+    }
+
+    .sidebar-slot {
+        display: block;
+        width: 280px;
+        flex-shrink: 0;
+    }
+
+    .sidebar {
+        position: fixed;
+        top: 50%;
+        left: calc((100vw - min(1280px, 100vw)) / 2 + clamp(20px, 4vw, 40px));
+        transform: translateY(-50%);
+        width: 280px;
+        max-height: calc(100vh - 48px);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+    }
+
+    .main-content {
+        flex: 1 1 900px;
+        max-width: 900px;
+        padding: 0;
+    }
+
     .header {
         display: none !important;
     }
@@ -2456,14 +2491,23 @@ textarea:focus-visible {
     }
     
     .footer {
-        margin-left: 360px;
-        margin-right: 40px;
+        max-width: 1280px;
+        margin-left: auto;
+        margin-right: auto;
         border-radius: 20px 20px 0 0;
     }
 }
 
 /* Hide sidebar on tablets and mobile, show old header */
 @media (max-width: 1024px) {
+    .app-layout {
+        display: block;
+    }
+
+    .sidebar-slot {
+        display: none;
+    }
+
     .sidebar {
         display: none;
     }
@@ -2471,6 +2515,7 @@ textarea:focus-visible {
     .main-content {
         margin-left: 0;
         padding: 20px;
+        max-width: none;
     }
     
     .content-card {
