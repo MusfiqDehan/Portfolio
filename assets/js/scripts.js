@@ -243,8 +243,8 @@ function setupVCardFilters() {
             
             // Filter projects
             projectItems.forEach(item => {
-                const category = item.getAttribute('data-category');
-                if (filter === 'all' || category === filter) {
+                const categories = item.getAttribute('data-category').split(' ');
+                if (filter === 'all' || categories.includes(filter)) {
                     item.style.display = 'block';
                     setTimeout(() => {
                         item.style.opacity = '1';
@@ -265,6 +265,19 @@ function setupVCardFilters() {
 // Initialize on DOM ready
 document.addEventListener('DOMContentLoaded', function() {
     setupVCardFilters();
+
+    document.querySelectorAll('.project-item-vcard[data-modal]').forEach(item => {
+        item.addEventListener('click', function(e) {
+            if (e.target.closest('a[href]') && !e.target.closest('a.project-link-vcard')) {
+                return;
+            }
+            e.preventDefault();
+            const modalId = this.getAttribute('data-modal');
+            if (modalId) {
+                openModal(modalId);
+            }
+        });
+    });
 });
 
 setupNavigation();
