@@ -51,6 +51,30 @@
     --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
     --transition-normal: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     --transition-slow: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+
+    /* Layout */
+    --layout-max: 1240px;
+    --sidebar-width: 280px;
+    --layout-gap: clamp(20px, 2.5vw, 40px);
+    --layout-padding: clamp(16px, 3vw, 40px);
+}
+
+@media (min-width: 1440px) {
+    :root {
+        --layout-max: 1400px;
+    }
+}
+
+@media (min-width: 1920px) {
+    :root {
+        --layout-max: 1580px;
+    }
+}
+
+@media (min-width: 2560px) {
+    :root {
+        --layout-max: 1760px;
+    }
 }
 
 [data-theme="dark"] {
@@ -2129,11 +2153,12 @@ textarea:focus-visible {
 /* ===== vCard Desktop Layout Styles ===== */
 
 .app-layout {
-    display: contents;
+    display: block;
+    width: 100%;
 }
 
 .sidebar-slot {
-    display: contents;
+    display: none;
 }
 
 /* Sidebar Card Styles */
@@ -2297,7 +2322,6 @@ textarea:focus-visible {
     box-shadow: var(--shadow-lg);
     border: 1px solid var(--border-color);
     width: 100%;
-    max-width: 900px;
     position: relative;
 }
 
@@ -2446,40 +2470,56 @@ textarea:focus-visible {
 
 /* Hide old header on desktop */
 @media (min-width: 1025px) {
-    .app-layout {
+    body {
+        --layout-shell-width: min(var(--layout-max), calc(100vw - var(--layout-padding) * 2));
         display: flex;
-        justify-content: center;
-        align-items: flex-start;
-        gap: clamp(24px, 3vw, 40px);
-        width: 100%;
-        max-width: 1280px;
-        margin: 0 auto;
-        padding: 40px clamp(20px, 4vw, 40px);
-        min-height: 100vh;
+        flex-direction: column;
+        align-items: center;
+        padding-block: 40px;
+    }
+
+    .app-layout {
+        display: grid;
+        grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+        gap: var(--layout-gap);
+        align-items: start;
+        width: var(--layout-shell-width);
+        margin-inline: auto;
+        padding-inline: var(--layout-padding);
         box-sizing: border-box;
+        min-height: calc(100vh - 80px);
     }
 
     .sidebar-slot {
         display: block;
-        width: 280px;
-        flex-shrink: 0;
+        width: var(--sidebar-width);
     }
 
     .sidebar {
         position: fixed;
         top: 50%;
-        left: calc((100vw - min(1280px, 100vw)) / 2 + clamp(20px, 4vw, 40px));
+        left: calc((100vw - var(--layout-shell-width)) / 2 + var(--layout-padding));
         transform: translateY(-50%);
-        width: 280px;
+        width: var(--sidebar-width);
         max-height: calc(100vh - 48px);
         overflow-y: auto;
         overscroll-behavior: contain;
+        z-index: 100;
     }
 
     .main-content {
-        flex: 1 1 900px;
-        max-width: 900px;
+        width: 100%;
+        max-width: none;
         padding: 0;
+        min-width: 0;
+    }
+
+    .content-card {
+        max-width: none;
+    }
+
+    .theme-toggle {
+        right: calc((100vw - var(--layout-shell-width)) / 2 + var(--layout-padding));
     }
 
     .header {
@@ -2491,17 +2531,43 @@ textarea:focus-visible {
     }
     
     .footer {
-        max-width: 1280px;
-        margin-left: auto;
-        margin-right: auto;
+        width: var(--layout-shell-width);
+        margin-inline: auto;
         border-radius: 20px 20px 0 0;
+    }
+}
+
+@media (min-width: 1440px) {
+    .content-card {
+        padding: clamp(40px, 3vw, 52px);
+    }
+
+    .services-grid-vcard {
+        gap: clamp(20px, 2vw, 28px);
+    }
+}
+
+@media (min-width: 1920px) {
+    .section-header h2 {
+        font-size: clamp(28px, 1.6vw, 34px);
+    }
+
+    .about-description p,
+    .service-content-vcard p {
+        font-size: clamp(15px, 0.95vw, 17px);
     }
 }
 
 /* Hide sidebar on tablets and mobile, show old header */
 @media (max-width: 1024px) {
+    body {
+        display: block;
+        padding-block: 0;
+    }
+
     .app-layout {
         display: block;
+        width: 100%;
     }
 
     .sidebar-slot {
