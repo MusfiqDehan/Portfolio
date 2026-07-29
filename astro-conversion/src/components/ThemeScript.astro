@@ -1,0 +1,21 @@
+---
+/**
+ * Runs before first paint - no theme flash, no layout shift.
+ * Also flags JS availability so reveal animations can safely start hidden.
+ */
+---
+
+<script is:inline>
+	(() => {
+		const root = document.documentElement;
+		root.classList.add('js');
+		let theme = null;
+		try {
+			theme = localStorage.getItem('theme');
+		} catch {}
+		if (theme !== 'light' && theme !== 'dark') {
+			theme = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+		}
+		root.dataset.theme = theme;
+	})();
+</script>
