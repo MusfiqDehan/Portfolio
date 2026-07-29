@@ -53,6 +53,18 @@ src/
 
 All five panels ship in the HTML, so crawlers and no-JS visitors see everything.
 
+### Category filters
+
+`components/FilterTabs.astro` drives the discipline tabs on Work and Writing. It
+renders as tabs and behaves as a single-select radio group (arrow keys included),
+matching each card's `data-role` — the same attribute that already drives accent
+tinting, so any grid of role-tagged cards is filterable for free.
+
+Cards are hidden client-side, never removed, so the full list stays in the HTML
+for crawlers. The control hides itself when JS is unavailable rather than sitting
+there inert, and selections are reflected in the URL (`/blog?category=backend`)
+so a filtered view is shareable.
+
 ### Generative cover art
 
 `lib/cover.ts` renders twelve schematic motifs (`frontier`, `dedupe`, `stream`,
