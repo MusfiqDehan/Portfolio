@@ -1,0 +1,537 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CoverArt from '../../components/CoverArt.astro';
+import Icon from '../../components/Icon.astro';
+import PostCard from '../../components/PostCard.astro';
+import { ROLE_MAP } from '../../data/roles';
+import { CONTACT } from '../../data/site';
+import { graph, personSchema, websiteSchema, articleSchema, breadcrumbSchema } from '../../lib/seo';
+
+export async function getStaticPaths() {
+	const posts = (await getCollection('blog')).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+	return posts.map((post, i) => ({
+		params: { slug: post.id },
+		props: {
+			post,
+			newer: i > 0 ? posts[i - 1] : undefined,
+			older: i < posts.length - 1 ? posts[i + 1] : undefined,
+		},
+	}));
+}
+
+interface Props {
+	post: CollectionEntry<'blog'>;
+	newer?: CollectionEntry<'blog'>;
+	older?: CollectionEntry<'blog'>;
+}
+
+const { post, newer, older } = Astro.props;
+const d = post.data;
+const { Content, headings } = await render(post);
+const role = ROLE_MAP[d.primaryRole];
+
+const allPosts = await getCollection('blog');
+const related = allPosts
+	.filter((p) => p.id !== post.id)
+	.map((p) => ({ post: p, score: p.data.tags.filter((t) => d.tags.includes(t)).length + (p.data.primaryRole === d.primaryRole ? 1 : 0) }))
+	.filter((r) => r.score > 0)
+	.sort((a, b) => b.score - a.score)
+	.slice(0, 3)
+	.map((r) => r.post);
+
+const project = d.relatedProject
+	? (await getCollection('projects')).find((p) => p.id === d.relatedProject)
+	: undefined;
+
+const dateLabel = d.pubDate.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+
+const jsonLd = graph([
+	personSchema(),
+	websiteSchema(),
+	articleSchema({
+		title: d.title,
+		description: d.description,
+		url: `/blog/${post.id}`,
+		image: `/og/blog/${post.id}.png`,
+		datePublished: d.pubDate,
+		dateModified: d.updatedDate,
+		keywords: [...d.keywords, ...d.tags],
+		section: d.kicker,
+	}),
+	breadcrumbSchema([
+		{ name: 'Home', url: '/' },
+		{ name: 'Writing', url: '/blog' },
+		{ name: d.title, url: `/blog/${post.id}` },
+	]),
+]);
+---
+
+<BaseLayout
+	title={d.title}
+	description={d.description}
+	keywords={[...d.keywords, ...d.tags]}
+	image={`/og/blog/${post.id}.png`}
+	imageAlt={d.title}
+	type="article"
+	publishedTime={d.pubDate.toISOString()}
+	modifiedTime={(d.updatedDate ?? d.pubDate).toISOString()}
+	section={d.kicker}
+	tags={d.tags}
+	role={d.primaryRole}
+	prev={newer ? `/blog/${newer.id}` : undefined}
+	next={older ? `/blog/${older.id}` : undefined}
+	jsonLd={jsonLd}
+>
+	<article class="post">
+		<header class="post__head">
+			<div class="container">
+				<nav class="crumbs" aria-label="Breadcrumb">
+					<a href="/">Home</a>
+					<Icon name="arrow-right" size="0.7rem" />
+					<a href="/blog">Writing</a>
+					<Icon name="arrow-right" size="0.7rem" />
+					<span aria-current="page">{d.kicker}</span>
+				</nav>
+
+				<div class="post__badges">
+					<span class="chip chip--accent">{role.label}</span>
+					<span class="chip">{d.kicker}</span>
+				</div>
+
+				<h1 class="post__title">{d.title}</h1>
+				<p class="post__desc">{d.description}</p>
+
+				<div class="post__meta">
+					<time datetime={d.pubDate.toISOString()}>
+						<Icon name="calendar" size="0.9rem" />
+						{dateLabel}
+					</time>
+					<span><Icon name="clock" size="0.9rem" />{d.readingTime} min read</span>
+					<span><Icon name="terminal" size="0.9rem" />by Md. Musfiqur Rahaman</span>
+				</div>
+			</div>
+
+			<div class="container container--wide">
+				<div class="post__cover">
+					<CoverArt motif={d.motif as any} seed={post.id} ratio="32 / 9" />
+				</div>
+			</div>
+		</header>
+
+		<div class="container container--wide post__layout">
+			<aside class="post__rail">
+				{
+					headings.filter((h) => h.depth === 2).length > 1 && (
+						<nav class="rail-toc" aria-label="On this page">
+							<h2 class="label">Contents</h2>
+							<ul>
+								{headings
+									.filter((h) => h.depth === 2)
+									.map((h) => (
+										<li>
+											<a href={`#${h.slug}`}>{h.text}</a>
+										</li>
+									))}
+							</ul>
+						</nav>
+					)
+				}
+
+				<div class="rail-tags">
+					<h2 class="label">Tags</h2>
+					<ul class="chip-row">
+						{d.tags.map((t) => <li class="chip">{t}</li>)}
+					</ul>
+				</div>
+
+				{
+					project && (
+						<a class="rail-project" href={`/projects/${project.id}`} data-role={project.data.primaryRole}>
+							<span class="label label--accent">From the project</span>
+							<span class="rail-project__title">{project.data.title}</span>
+							<span class="rail-project__tag">{project.data.tagline}</span>
+							<Icon name="arrow-right" class="rail-project__arrow" />
+						</a>
+					)
+				}
+			</aside>
+
+			<div class="article-body post__prose">
+				<Content />
+			</div>
+		</div>
+
+		<footer class="post__foot">
+			<div class="container container--wide">
+				<div class="post__author panel ticked" data-spotlight>
+					<img
+						src="/media/about/hotel-intercontinental-130.jpg"
+						width="72"
+						height="72"
+						alt="Md. Musfiqur Rahaman"
+						loading="lazy"
+						decoding="async"
+					/>
+					<div>
+						<p class="post__author-name">Md. Musfiqur Rahaman</p>
+						<p class="post__author-bio">
+							Senior Full Stack Software Engineer in {CONTACT.locality}. I build multi-tenant SaaS platforms,
+							distributed pipelines and the AI layers on top - and I stay responsible for them in production.
+						</p>
+						<div class="post__author-links">
+							<a class="btn" href="/about">About me<Icon name="arrow-right" class="btn__icon" /></a>
+							<a class="btn" href={`mailto:${CONTACT.email}`}><Icon name="mail" class="btn__icon" />Get in touch</a>
+						</div>
+					</div>
+				</div>
+
+				<nav class="post__nav" aria-label="More articles">
+					{
+						older ? (
+							<a class="post__nav-item" href={`/blog/${older.id}`} rel="next">
+								<span class="label"><Icon name="arrow-left" size="0.8rem" /> Older</span>
+								<span class="post__nav-title">{older.data.title}</span>
+							</a>
+						) : (
+							<span />
+						)
+					}
+					{
+						newer && (
+							<a class="post__nav-item post__nav-item--end" href={`/blog/${newer.id}`} rel="prev">
+								<span class="label">Newer <Icon name="arrow-right" size="0.8rem" /></span>
+								<span class="post__nav-title">{newer.data.title}</span>
+							</a>
+						)
+					}
+				</nav>
+
+				{
+					related.length > 0 && (
+						<section class="post__related">
+							<h2 class="section-head__title">Related reading</h2>
+							<div class="post__related-grid">
+								{related.map((p, i) => (
+									<PostCard post={p} index={i} compact />
+								))}
+							</div>
+						</section>
+					)
+				}
+			</div>
+		</footer>
+	</article>
+</BaseLayout>
+
+<style>
+	.post__head {
+		padding-block: var(--sp-6) 0;
+		background: linear-gradient(180deg, var(--accent-soft), transparent 60%);
+	}
+
+	.crumbs {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		font-family: var(--font-mono);
+		font-size: var(--step--2);
+		color: var(--ink-faint);
+		margin-block-end: var(--sp-5);
+	}
+
+	.crumbs a {
+		color: inherit;
+		text-decoration: none;
+	}
+
+	.crumbs a:hover {
+		color: var(--accent);
+	}
+
+	.post__badges {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+	}
+
+	.post__title {
+		margin-block-start: var(--sp-4);
+		font-size: var(--step-5);
+		max-width: 20ch;
+	}
+
+	.post__desc {
+		margin-block-start: var(--sp-4);
+		max-width: 60ch;
+		font-size: var(--step-1);
+		color: var(--ink-muted);
+		line-height: 1.45;
+	}
+
+	.post__meta {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--sp-4);
+		margin-block: var(--sp-5) var(--sp-6);
+		font-family: var(--font-mono);
+		font-size: var(--step--2);
+		color: var(--ink-faint);
+	}
+
+	.post__meta > * {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4rem;
+	}
+
+	.post__cover {
+		border: var(--hairline) solid var(--line);
+		border-radius: var(--radius-lg);
+		overflow: hidden;
+	}
+
+	/* --- Layout --- */
+	.post__layout {
+		display: grid;
+		gap: var(--sp-6);
+		grid-template-columns: 1fr;
+		padding-block: var(--sp-8);
+	}
+
+	@media (min-width: 66rem) {
+		.post__layout {
+			grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+			gap: var(--sp-8);
+		}
+	}
+
+	.post__rail {
+		display: grid;
+		gap: var(--sp-5);
+		align-content: start;
+	}
+
+	@media (min-width: 66rem) {
+		.post__rail {
+			position: sticky;
+			top: 5.5rem;
+			max-height: calc(100svh - 7rem);
+			overflow-y: auto;
+			scrollbar-width: thin;
+			padding-inline-end: var(--sp-2);
+		}
+	}
+
+	.rail-toc h2,
+	.rail-tags h2 {
+		margin-block-end: var(--sp-3);
+	}
+
+	.rail-toc ul {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		gap: 0.35rem;
+		border-inline-start: var(--hairline) solid var(--line);
+	}
+
+	.rail-toc a {
+		display: block;
+		padding: 0.2rem 0 0.2rem 0.85rem;
+		margin-inline-start: -1px;
+		border-inline-start: 2px solid transparent;
+		font-size: var(--step--1);
+		line-height: 1.35;
+		color: var(--ink-muted);
+		text-decoration: none;
+		transition: color var(--dur) var(--ease-out), border-color var(--dur) var(--ease-out);
+	}
+
+	.rail-toc a:hover,
+	.rail-toc a.is-current {
+		color: var(--accent);
+		border-inline-start-color: var(--accent);
+	}
+
+	.rail-tags ul {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	.rail-project {
+		display: grid;
+		gap: 0.25rem;
+		padding: var(--sp-4);
+		border: var(--hairline) solid var(--line);
+		border-radius: var(--radius);
+		background: var(--surface);
+		text-decoration: none;
+		color: var(--ink);
+		transition: border-color var(--dur) var(--ease-out), background var(--dur) var(--ease-out);
+	}
+
+	.rail-project:hover {
+		border-color: var(--accent-line);
+		background: var(--accent-soft);
+	}
+
+	.rail-project__title {
+		font-family: var(--font-display);
+		font-size: var(--step-0);
+		font-weight: 600;
+	}
+
+	.rail-project__tag {
+		font-size: var(--step--2);
+		color: var(--ink-faint);
+	}
+
+	.rail-project__arrow {
+		width: 1rem;
+		height: 1rem;
+		color: var(--accent);
+		margin-block-start: 0.3rem;
+	}
+
+	.post__prose {
+		min-width: 0;
+	}
+
+	/* --- Footer --- */
+	.post__foot {
+		border-top: var(--hairline) solid var(--line);
+		padding-block: var(--sp-8);
+	}
+
+	.post__author {
+		display: grid;
+		gap: var(--sp-4);
+		grid-template-columns: 1fr;
+		padding: var(--sp-6);
+	}
+
+	@media (min-width: 40rem) {
+		.post__author {
+			grid-template-columns: auto 1fr;
+			gap: var(--sp-5);
+		}
+	}
+
+	.post__author img {
+		width: 72px;
+		height: 72px;
+		border-radius: 50%;
+		object-fit: cover;
+		border: var(--hairline) solid var(--line-strong);
+	}
+
+	.post__author-name {
+		font-family: var(--font-display);
+		font-size: var(--step-1);
+		font-weight: 600;
+		color: var(--ink-strong);
+	}
+
+	.post__author-bio {
+		margin-block-start: 0.4rem;
+		max-width: 62ch;
+		font-size: var(--step--1);
+		color: var(--ink-muted);
+	}
+
+	.post__author-links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--sp-3);
+		margin-block-start: var(--sp-4);
+	}
+
+	.post__nav {
+		display: grid;
+		gap: var(--sp-4);
+		grid-template-columns: 1fr;
+		margin-block-start: var(--sp-6);
+	}
+
+	@media (min-width: 44rem) {
+		.post__nav {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+
+	.post__nav-item {
+		display: grid;
+		gap: 0.4rem;
+		padding: var(--sp-4);
+		border: var(--hairline) solid var(--line);
+		border-radius: var(--radius);
+		text-decoration: none;
+		color: var(--ink);
+		transition: border-color var(--dur) var(--ease-out), background var(--dur) var(--ease-out);
+	}
+
+	.post__nav-item:hover {
+		border-color: var(--accent-line);
+		background: var(--accent-soft);
+	}
+
+	.post__nav-item--end {
+		text-align: right;
+	}
+
+	.post__nav-item .label {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.35rem;
+	}
+
+	.post__nav-item--end .label {
+		justify-self: end;
+	}
+
+	.post__nav-title {
+		font-family: var(--font-display);
+		font-size: var(--step-0);
+		font-weight: 600;
+	}
+
+	.post__related {
+		margin-block-start: var(--sp-8);
+	}
+
+	.post__related-grid {
+		display: grid;
+		gap: var(--sp-4);
+		grid-template-columns: 1fr;
+		margin-block-start: var(--sp-5);
+	}
+
+	@media (min-width: 44rem) {
+		.post__related-grid {
+			grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr));
+		}
+	}
+</style>
+
+<script>
+	const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('.rail-toc a'));
+	if (links.length) {
+		const targets = links
+			.map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1))))
+			.filter((el): el is HTMLElement => Boolean(el));
+
+		const io = new IntersectionObserver(
+			(entries) => {
+				for (const entry of entries) {
+					if (!entry.isIntersecting) continue;
+					links.forEach((a) => a.classList.toggle('is-current', a.hash === `#${entry.target.id}`));
+				}
+			},
+			{ rootMargin: '-10% 0px -70% 0px' }
+		);
+		targets.forEach((t) => io.observe(t));
+	}
+</script>
