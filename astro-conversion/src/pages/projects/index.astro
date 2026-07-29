@@ -1,0 +1,164 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import Icon from '../../components/Icon.astro';
+import { ROLES } from '../../data/roles';
+import { graph, personSchema, websiteSchema, collectionSchema, breadcrumbSchema } from '../../lib/seo';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+
+const title = 'Work - production systems, written up as case studies';
+const description =
+	'Case studies from Md. Musfiqur Rahaman: a distributed multilingual news crawler, an offline-first POS and ERP SaaS with a Tauri desktop till, a schema-per-tenant fitness SaaS at 10k+ DAU, an agentic bulk email platform, a biometric hardware bridge, and an open-source Python package with a fully automated release pipeline.';
+
+const jsonLd = graph([
+	personSchema(),
+	websiteSchema(),
+	collectionSchema({
+		name: 'Selected engineering work',
+		description,
+		url: '/projects',
+		items: projects.map((p) => ({ name: p.data.title, url: `/projects/${p.id}` })),
+	}),
+	breadcrumbSchema([
+		{ name: 'Home', url: '/' },
+		{ name: 'Work', url: '/projects' },
+	]),
+]);
+
+const totalStack = new Set(projects.flatMap((p) => p.data.stack)).size;
+---
+
+<BaseLayout
+	title={title}
+	description={description}
+	keywords={[
+		'Musfiqur Rahaman projects',
+		'Django SaaS case study',
+		'distributed crawler architecture',
+		'multi-tenant SaaS portfolio',
+		'FastAPI project',
+		'AI pipeline case study',
+	]}
+	image="/og/projects.png"
+	jsonLd={jsonLd}
+>
+	<section class="section page-head">
+		<div class="container container--wide">
+			<SectionHead
+				index="Work"
+				title="Six systems, six different hard parts"
+				lede="These are written as case studies, not screenshots - the problem, the design decision, the trade-off I accepted, and what I would do differently. Skip to whichever failure mode interests you."
+				level={1}
+			/>
+
+			<ul class="pfilter" data-reveal>
+				<li><span class="pfilter__stat"><b>{projects.length}</b> platforms</span></li>
+				<li><span class="pfilter__stat"><b>{totalStack}</b> technologies</span></li>
+				<li>
+					<span class="pfilter__stat"><b>{ROLES.length}</b> disciplines</span>
+				</li>
+			</ul>
+		</div>
+	</section>
+
+	<section class="section">
+		<div class="container container--wide">
+			<div class="plist">
+				{projects.map((p, i) => <ProjectCard project={p} index={i} featured={i === 0} />)}
+			</div>
+
+			<div class="plist__foot panel ticked" data-reveal data-spotlight>
+				<div>
+					<span class="label label--accent">Not on this page</span>
+					<h2>Client and internal work under NDA</h2>
+					<p>
+						Attendance and payroll engines, notification infrastructure across email, push, SMS and WhatsApp, payment
+						and OAuth integrations, and the monolith-to-services migration I am leading now. Happy to walk through
+						the architecture of any of it in a conversation.
+					</p>
+				</div>
+				<a class="btn btn--primary" href="/contact" data-magnetic>
+					Ask me about it
+					<Icon name="arrow-right" class="btn__icon" />
+				</a>
+			</div>
+		</div>
+	</section>
+</BaseLayout>
+
+<style>
+	.page-head {
+		padding-block-start: var(--sp-8);
+		padding-block-end: var(--sp-7);
+	}
+
+	.pfilter {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--sp-5);
+		list-style: none;
+		margin: 0;
+		padding: var(--sp-4) 0 0;
+		border-top: var(--hairline) solid var(--line);
+	}
+
+	.pfilter__stat {
+		font-family: var(--font-mono);
+		font-size: var(--step--2);
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--ink-faint);
+	}
+
+	.pfilter__stat b {
+		font-family: var(--font-display);
+		font-size: var(--step-1);
+		color: var(--accent);
+		margin-inline-end: 0.35rem;
+	}
+
+	.plist {
+		display: grid;
+		gap: var(--sp-4);
+		grid-template-columns: 1fr;
+	}
+
+	@media (min-width: 52rem) {
+		.plist {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+		.plist > :global(.pcard--featured) {
+			grid-column: 1 / -1;
+		}
+	}
+
+	.plist__foot {
+		display: grid;
+		gap: var(--sp-5);
+		align-items: center;
+		margin-block-start: var(--sp-6);
+		padding: var(--sp-6);
+	}
+
+	@media (min-width: 52rem) {
+		.plist__foot {
+			grid-template-columns: 1fr auto;
+			gap: var(--sp-7);
+		}
+	}
+
+	.plist__foot h2 {
+		margin-block-start: var(--sp-2);
+		font-size: var(--step-2);
+	}
+
+	.plist__foot p {
+		margin-block-start: var(--sp-3);
+		max-width: 60ch;
+		color: var(--ink-muted);
+		font-size: var(--step--1);
+	}
+</style>
