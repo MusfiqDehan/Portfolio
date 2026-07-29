@@ -1,0 +1,170 @@
+/* ==========================================================================
+   Systems Blueprint - design tokens
+   A schematic/blueprint language: hairline rules, monospace annotation,
+   signal colours that behave like status indicators rather than branding.
+   ========================================================================== */
+
+:root {
+	/* --- Typeface stacks ------------------------------------------------- */
+	--font-display: 'Space Grotesk', 'Segoe UI', system-ui, -apple-system, sans-serif;
+	--font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+	--font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', 'Cascadia Code', Menlo, monospace;
+
+	/* --- Fluid type scale (min 360px → max 1440px) ------------------------ */
+	--step--2: clamp(0.6944rem, 0.6784rem + 0.0713vw, 0.7396rem);
+	--step--1: clamp(0.8333rem, 0.8036rem + 0.1323vw, 0.9167rem);
+	--step-0: clamp(1rem, 0.9505rem + 0.2203vw, 1.1389rem);
+	--step-1: clamp(1.2rem, 1.1199rem + 0.356vw, 1.4244rem);
+	--step-2: clamp(1.44rem, 1.3153rem + 0.5543vw, 1.7894rem);
+	--step-3: clamp(1.728rem, 1.5405rem + 0.8334vw, 2.2534rem);
+	--step-4: clamp(2.0736rem, 1.7982rem + 1.2241vw, 2.8452rem);
+	--step-5: clamp(2.4883rem, 2.089rem + 1.7748vw, 3.5972rem);
+	--step-6: clamp(2.986rem, 2.4133rem + 2.5453vw, 4.5924rem);
+
+	/* --- Spacing (4px base, fluid at the top end) ------------------------- */
+	--sp-1: 0.25rem;
+	--sp-2: 0.5rem;
+	--sp-3: 0.75rem;
+	--sp-4: 1rem;
+	--sp-5: 1.5rem;
+	--sp-6: 2rem;
+	--sp-7: 3rem;
+	--sp-8: clamp(3rem, 2rem + 4vw, 5rem);
+	--sp-9: clamp(4rem, 2.5rem + 6vw, 7.5rem);
+
+	/* --- Geometry --------------------------------------------------------- */
+	--radius-sm: 4px;
+	--radius: 10px;
+	--radius-lg: 16px;
+	--radius-xl: 24px;
+	--hairline: 1px;
+	--grid-cell: 32px;
+	--container: 1240px;
+	--container-wide: 1440px;
+	--measure: 68ch;
+
+	/* --- Motion ----------------------------------------------------------- */
+	--ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+	--ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+	--ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+	--dur-fast: 140ms;
+	--dur: 260ms;
+	--dur-slow: 520ms;
+
+	/* --- Signal palette (constant across themes) --------------------------- */
+	--signal-cyan: #22d3ee;
+	--signal-violet: #8b5cf6;
+	--signal-pink: #f472b6;
+	--signal-amber: #fbbf24;
+	--signal-lime: #a3e635;
+
+	/* Default accent - overridden per-role by the Role Console. */
+	--accent: var(--signal-cyan);
+	--accent-soft: rgba(34, 211, 238, 0.14);
+	--accent-line: rgba(34, 211, 238, 0.42);
+
+	color-scheme: dark;
+}
+
+/* --------------------------------------------------------------------------
+   Dark - "backlit schematic". The default; this site is a night instrument.
+   -------------------------------------------------------------------------- */
+:root,
+[data-theme='dark'] {
+	--bg: #070b14;
+	--bg-deep: #04060c;
+	--bg-raised: #0c1220;
+	--surface: rgba(255, 255, 255, 0.028);
+	--surface-strong: rgba(255, 255, 255, 0.055);
+	--surface-solid: #0e1524;
+
+	--ink: #e8edf7;
+	--ink-strong: #ffffff;
+	--ink-muted: #97a3ba;
+	--ink-faint: #64708a;
+
+	--line: rgba(255, 255, 255, 0.09);
+	--line-strong: rgba(255, 255, 255, 0.16);
+	--grid-line: rgba(120, 160, 220, 0.055);
+	--grid-line-major: rgba(120, 160, 220, 0.1);
+
+	--shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4);
+	--shadow-2: 0 12px 32px -12px rgba(0, 0, 0, 0.75);
+	--shadow-3: 0 32px 72px -28px rgba(0, 0, 0, 0.85);
+	--glow: 0 0 0 1px var(--accent-line), 0 0 32px -8px var(--accent-soft);
+
+	--code-bg: #0b1120;
+	--selection: rgba(34, 211, 238, 0.28);
+
+	color-scheme: dark;
+}
+
+/* --------------------------------------------------------------------------
+   Light - "drafting paper". Same schematic, printed.
+   -------------------------------------------------------------------------- */
+[data-theme='light'] {
+	--bg: #f4f4f0;
+	--bg-deep: #eceae4;
+	--bg-raised: #ffffff;
+	--surface: rgba(11, 18, 32, 0.022);
+	--surface-strong: rgba(11, 18, 32, 0.045);
+	--surface-solid: #ffffff;
+
+	--ink: #17203a;
+	--ink-strong: #060b18;
+	--ink-muted: #56617c;
+	--ink-faint: #8a94aa;
+
+	--line: rgba(11, 18, 32, 0.12);
+	--line-strong: rgba(11, 18, 32, 0.22);
+	--grid-line: rgba(30, 58, 110, 0.06);
+	--grid-line-major: rgba(30, 58, 110, 0.11);
+
+	--shadow-1: 0 1px 2px rgba(20, 30, 60, 0.06);
+	--shadow-2: 0 12px 28px -14px rgba(20, 30, 60, 0.22);
+	--shadow-3: 0 30px 64px -30px rgba(20, 30, 60, 0.3);
+	--glow: 0 0 0 1px var(--accent-line), 0 0 28px -10px var(--accent-soft);
+
+	--code-bg: #f7f7f4;
+	--selection: rgba(34, 150, 190, 0.24);
+
+	/* Signals dimmed slightly so they stay legible on paper. */
+	--signal-cyan: #0891b2;
+	--signal-violet: #7c3aed;
+	--signal-pink: #db2777;
+	--signal-amber: #b45309;
+	--signal-lime: #4d7c0f;
+
+	--accent: var(--signal-cyan);
+	--accent-soft: rgba(8, 145, 178, 0.12);
+	--accent-line: rgba(8, 145, 178, 0.4);
+
+	color-scheme: light;
+}
+
+/* Per-role accent classes - applied to any scope to retint it. */
+[data-role='fullstack'] {
+	--accent: var(--signal-violet);
+	--accent-soft: rgba(139, 92, 246, 0.16);
+	--accent-line: rgba(139, 92, 246, 0.45);
+}
+[data-role='backend'] {
+	--accent: var(--signal-cyan);
+	--accent-soft: rgba(34, 211, 238, 0.16);
+	--accent-line: rgba(34, 211, 238, 0.45);
+}
+[data-role='ai'] {
+	--accent: var(--signal-pink);
+	--accent-soft: rgba(244, 114, 182, 0.16);
+	--accent-line: rgba(244, 114, 182, 0.45);
+}
+[data-role='devops'] {
+	--accent: var(--signal-amber);
+	--accent-soft: rgba(251, 191, 36, 0.16);
+	--accent-line: rgba(251, 191, 36, 0.45);
+}
+[data-role='software'] {
+	--accent: var(--signal-lime);
+	--accent-soft: rgba(163, 230, 53, 0.16);
+	--accent-line: rgba(163, 230, 53, 0.45);
+}
