@@ -1,0 +1,231 @@
+---
+import Icon from './Icon.astro';
+import { NAV, SOCIALS, CONTACT, SITE } from '../data/site';
+import { ROLES } from '../data/roles';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+	<div class="container container--wide">
+		<div class="footer-grid">
+			<div class="footer-brand">
+				<p class="footer-brand__name">Md. Musfiqur Rahaman</p>
+				<p class="footer-brand__line">{SITE.tagline}</p>
+				<ul class="footer-roles">
+					{
+						ROLES.map((r) => (
+							<li data-role={r.id}>
+								<span class="footer-roles__dot" />
+								{r.label}
+							</li>
+						))
+					}
+				</ul>
+			</div>
+
+			<nav class="footer-col" aria-label="Footer">
+				<h2 class="label">Site</h2>
+				<ul>
+					{NAV.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+					<li><a href="/rss.xml">RSS feed</a></li>
+				</ul>
+			</nav>
+
+			<div class="footer-col">
+				<h2 class="label">Elsewhere</h2>
+				<ul>
+					{
+						SOCIALS.map((s) => (
+							<li>
+								<a href={s.href} rel={s.icon === 'mail' ? undefined : 'me noopener'} target={s.icon === 'mail' ? undefined : '_blank'}>
+									<Icon name={s.icon} size="0.95rem" />
+									{s.label}
+								</a>
+							</li>
+						))
+					}
+				</ul>
+			</div>
+
+			<div class="footer-col">
+				<h2 class="label">Coordinates</h2>
+				<ul class="footer-meta">
+					<li><Icon name="pin" size="0.95rem" />{CONTACT.location}</li>
+					<li><Icon name="clock" size="0.95rem" />{CONTACT.timezone}</li>
+					<li><Icon name="mail" size="0.95rem" /><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></li>
+				</ul>
+				<p class="footer-status"><span class="footer-status__pulse" aria-hidden="true"></span>Available for new work</p>
+			</div>
+		</div>
+
+		<div class="footer-base">
+			<p>&copy; {year} Md. Musfiqur Rahaman. Built with Astro - no trackers, no cookie banner.</p>
+			<p class="mono footer-base__sig">designed &amp; engineered in Dhaka</p>
+		</div>
+	</div>
+</footer>
+
+<style>
+	.site-footer {
+		position: relative;
+		margin-block-start: var(--sp-9);
+		padding-block: var(--sp-8) var(--sp-6);
+		border-top: var(--hairline) solid var(--line);
+		background: linear-gradient(180deg, transparent, var(--surface));
+	}
+
+	.footer-grid {
+		display: grid;
+		gap: var(--sp-7) var(--sp-6);
+		grid-template-columns: 1fr;
+	}
+
+	@media (min-width: 40rem) {
+		.footer-grid {
+			grid-template-columns: repeat(3, 1fr);
+		}
+		.footer-brand {
+			grid-column: 1 / -1;
+		}
+	}
+
+	@media (min-width: 64rem) {
+		.footer-grid {
+			grid-template-columns: 1.6fr repeat(3, 1fr);
+		}
+		.footer-brand {
+			grid-column: auto;
+		}
+	}
+
+	.footer-brand__name {
+		font-family: var(--font-display);
+		font-size: var(--step-1);
+		font-weight: 600;
+		color: var(--ink-strong);
+	}
+
+	.footer-brand__line {
+		margin-block-start: 0.35rem;
+		max-width: 30ch;
+		color: var(--ink-muted);
+		font-size: var(--step--1);
+	}
+
+	.footer-roles {
+		list-style: none;
+		margin: var(--sp-4) 0 0;
+		padding: 0;
+		display: grid;
+		gap: 0.4rem;
+	}
+
+	.footer-roles li {
+		display: flex;
+		align-items: center;
+		gap: 0.55rem;
+		font-family: var(--font-mono);
+		font-size: var(--step--2);
+		color: var(--ink-faint);
+	}
+
+	.footer-roles__dot {
+		width: 6px;
+		height: 6px;
+		border-radius: 50%;
+		background: var(--accent);
+		box-shadow: 0 0 0 3px var(--accent-soft);
+	}
+
+	.footer-col h2 {
+		margin-block-end: var(--sp-3);
+	}
+
+	.footer-col ul {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		gap: 0.5rem;
+	}
+
+	.footer-col a {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		font-size: var(--step--1);
+		color: var(--ink-muted);
+		text-decoration: none;
+		transition: color var(--dur) var(--ease-out);
+	}
+
+	.footer-col a:hover {
+		color: var(--accent);
+	}
+
+	.footer-meta li {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		font-size: var(--step--1);
+		color: var(--ink-muted);
+	}
+
+	.footer-status {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		margin-block-start: var(--sp-4);
+		font-family: var(--font-mono);
+		font-size: var(--step--2);
+		color: var(--signal-lime);
+	}
+
+	.footer-status__pulse {
+		position: relative;
+		width: 7px;
+		height: 7px;
+		border-radius: 50%;
+		background: var(--signal-lime);
+	}
+
+	.footer-status__pulse::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		border-radius: 50%;
+		background: inherit;
+		animation: ping 2s var(--ease-out) infinite;
+	}
+
+	@keyframes ping {
+		0% {
+			transform: scale(1);
+			opacity: 0.7;
+		}
+		80%,
+		100% {
+			transform: scale(3);
+			opacity: 0;
+		}
+	}
+
+	.footer-base {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--sp-3);
+		justify-content: space-between;
+		align-items: center;
+		margin-block-start: var(--sp-7);
+		padding-block-start: var(--sp-4);
+		border-top: var(--hairline) solid var(--line);
+		font-size: var(--step--2);
+		color: var(--ink-faint);
+	}
+
+	.footer-base__sig {
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+	}
+</style>
