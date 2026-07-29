@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PostCard from '../../components/PostCard.astro';
 import SectionHead from '../../components/SectionHead.astro';
+import FilterTabs from '../../components/FilterTabs.astro';
 import Icon from '../../components/Icon.astro';
 import { ROLES } from '../../data/roles';
 import { graph, personSchema, websiteSchema, collectionSchema, breadcrumbSchema } from '../../lib/seo';
@@ -10,10 +11,15 @@ import { graph, personSchema, websiteSchema, collectionSchema, breadcrumbSchema 
 const posts = (await getCollection('blog')).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 
 const tags = [...new Set(posts.flatMap((p) => p.data.tags))].sort();
-const roleCounts = ROLES.map((r) => ({
-	role: r,
-	count: posts.filter((p) => p.data.primaryRole === r.id).length,
-})).filter((r) => r.count > 0);
+
+/** Discipline tabs, in the site's canonical role order, skipping empty ones. */
+const categories = ROLES.map((role) => ({
+	id: role.id,
+	label: role.short,
+	count: posts.filter((p) => p.data.primaryRole === role.id).length,
+})).filter((c) => c.count > 0);
+
+const totalMinutes = posts.reduce((sum, p) => sum + p.data.readingTime, 0);
 
 const title = 'Writing - engineering notes on systems that have to stay up';
 const description =
@@ -60,16 +66,10 @@ const jsonLd = graph([
 			/>
 
 			<div class="blog-index__meta" data-reveal>
-				<ul class="blog-index__roles">
-					{
-						roleCounts.map(({ role, count }) => (
-							<li data-role={role.id}>
-								<span class="blog-index__dot" />
-								{role.short}
-								<b>{count}</b>
-							</li>
-						))
-					}
+				<ul class="blog-index__stats">
+					<li><b>{posts.length}</b> articles</li>
+					<li><b>{categories.length}</b> disciplines</li>
+					<li><b>{totalMinutes}</b> minutes of reading</li>
 				</ul>
 				<a class="btn" href="/rss.xml">
 					<Icon name="rss" class="btn__icon" />
@@ -81,6 +81,15 @@ const jsonLd = graph([
 
 	<section class="section">
 		<div class="container container--wide">
+			<FilterTabs
+				id="writingFilter"
+				label="Filter articles by engineering discipline"
+				target=".blog-grid"
+				noun="articles"
+				nounSingular="article"
+				categories={categories}
+			/>
+
 			<div class="blog-grid">
 				{posts.map((post, i) => <PostCard post={post} index={i} />)}
 			</div>
@@ -111,35 +120,28 @@ const jsonLd = graph([
 		border-top: var(--hairline) solid var(--line);
 	}
 
-	.blog-index__roles {
+	.blog-index__stats {
 		display: flex;
 		flex-wrap: wrap;
-		gap: var(--sp-4);
+		gap: var(--sp-5);
 		list-style: none;
 		margin: 0;
 		padding: 0;
 	}
 
-	.blog-index__roles li {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.45rem;
+	.blog-index__stats li {
 		font-family: var(--font-mono);
 		font-size: var(--step--2);
-		letter-spacing: 0.06em;
+		letter-spacing: 0.08em;
 		text-transform: uppercase;
 		color: var(--ink-faint);
 	}
 
-	.blog-index__roles b {
+	.blog-index__stats b {
+		font-family: var(--font-display);
+		font-size: var(--step-1);
 		color: var(--accent);
-	}
-
-	.blog-index__dot {
-		width: 6px;
-		height: 6px;
-		border-radius: 50%;
-		background: var(--accent);
+		margin-inline-end: 0.35rem;
 	}
 
 	.blog-grid {

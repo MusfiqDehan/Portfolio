@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
 import SectionHead from '../../components/SectionHead.astro';
+import FilterTabs from '../../components/FilterTabs.astro';
 import Icon from '../../components/Icon.astro';
 import { ROLES } from '../../data/roles';
 import { graph, personSchema, websiteSchema, collectionSchema, breadcrumbSchema } from '../../lib/seo';
@@ -29,6 +30,13 @@ const jsonLd = graph([
 ]);
 
 const totalStack = new Set(projects.flatMap((p) => p.data.stack)).size;
+
+/** Discipline tabs, in the site's canonical role order, skipping empty ones. */
+const categories = ROLES.map((role) => ({
+	id: role.id,
+	label: role.short,
+	count: projects.filter((p) => p.data.primaryRole === role.id).length,
+})).filter((c) => c.count > 0);
 ---
 
 <BaseLayout
@@ -66,6 +74,15 @@ const totalStack = new Set(projects.flatMap((p) => p.data.stack)).size;
 
 	<section class="section">
 		<div class="container container--wide">
+			<FilterTabs
+				id="workFilter"
+				label="Filter work by engineering discipline"
+				target=".plist"
+				noun="case studies"
+				nounSingular="case study"
+				categories={categories}
+			/>
+
 			<div class="plist">
 				{projects.map((p, i) => <ProjectCard project={p} index={i} featured={i === 0} />)}
 			</div>

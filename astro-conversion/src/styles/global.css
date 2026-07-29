@@ -558,6 +558,27 @@ html:not(.js) [data-reveal] {
 }
 
 /* ==========================================================================
+   Filtered grids
+   Cards are flex/grid containers, so the UA's `[hidden] { display: none }`
+   loses on specificity and has to be restated.
+   ========================================================================== */
+
+[hidden] {
+	display: none !important;
+}
+
+.is-filter-swapping > *:not([hidden]) {
+	animation: filterIn 0.36s var(--ease-out) backwards;
+}
+
+@keyframes filterIn {
+	from {
+		opacity: 0;
+		transform: translateY(10px) scale(0.985);
+	}
+}
+
+/* ==========================================================================
    Utilities
    ========================================================================== */
 
