@@ -1,0 +1,174 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostCard from '../../components/PostCard.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import Icon from '../../components/Icon.astro';
+import { ROLES } from '../../data/roles';
+import { graph, personSchema, websiteSchema, collectionSchema, breadcrumbSchema } from '../../lib/seo';
+
+const posts = (await getCollection('blog')).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+const tags = [...new Set(posts.flatMap((p) => p.data.tags))].sort();
+const roleCounts = ROLES.map((r) => ({
+	role: r,
+	count: posts.filter((p) => p.data.primaryRole === r.id).length,
+})).filter((r) => r.count > 0);
+
+const title = 'Writing - engineering notes on systems that have to stay up';
+const description =
+	'Long-form engineering write-ups by Md. Musfiqur Rahaman: PostgreSQL work queues with SKIP LOCKED, Redis Streams delivery guarantees, schema-per-tenant multi-tenancy, offline-first sync with idempotent replay, deduplication pipelines, LLM guardrails and release automation.';
+
+const jsonLd = graph([
+	personSchema(),
+	websiteSchema(),
+	collectionSchema({
+		name: 'Engineering writing',
+		description,
+		url: '/blog',
+		items: posts.map((p) => ({ name: p.data.title, url: `/blog/${p.id}` })),
+	}),
+	breadcrumbSchema([
+		{ name: 'Home', url: '/' },
+		{ name: 'Writing', url: '/blog' },
+	]),
+]);
+---
+
+<BaseLayout
+	title={title}
+	description={description}
+	keywords={[
+		'software engineering blog',
+		'PostgreSQL SKIP LOCKED',
+		'Redis Streams tutorial',
+		'multi-tenant architecture',
+		'LLM engineering',
+		'Django performance',
+		'Musfiqur Rahaman blog',
+	]}
+	image="/og/blog.png"
+	jsonLd={jsonLd}
+>
+	<section class="section page-head">
+		<div class="container container--wide">
+			<SectionHead
+				index="Writing"
+				title="Notes from inside the systems"
+				lede="No tutorials on things I have not run. Every article here comes out of a decision I had to make, defend, and then live with in production."
+				level={1}
+			/>
+
+			<div class="blog-index__meta" data-reveal>
+				<ul class="blog-index__roles">
+					{
+						roleCounts.map(({ role, count }) => (
+							<li data-role={role.id}>
+								<span class="blog-index__dot" />
+								{role.short}
+								<b>{count}</b>
+							</li>
+						))
+					}
+				</ul>
+				<a class="btn" href="/rss.xml">
+					<Icon name="rss" class="btn__icon" />
+					Subscribe via RSS
+				</a>
+			</div>
+		</div>
+	</section>
+
+	<section class="section">
+		<div class="container container--wide">
+			<div class="blog-grid">
+				{posts.map((post, i) => <PostCard post={post} index={i} />)}
+			</div>
+
+			<div class="blog-tags" data-reveal>
+				<h2 class="label">Topics covered</h2>
+				<ul class="chip-row">
+					{tags.map((t) => <li class="chip">{t}</li>)}
+				</ul>
+			</div>
+		</div>
+	</section>
+</BaseLayout>
+
+<style>
+	.page-head {
+		padding-block-start: var(--sp-8);
+		padding-block-end: var(--sp-7);
+	}
+
+	.blog-index__meta {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--sp-4);
+		padding-block-start: var(--sp-4);
+		border-top: var(--hairline) solid var(--line);
+	}
+
+	.blog-index__roles {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--sp-4);
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	.blog-index__roles li {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.45rem;
+		font-family: var(--font-mono);
+		font-size: var(--step--2);
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		color: var(--ink-faint);
+	}
+
+	.blog-index__roles b {
+		color: var(--accent);
+	}
+
+	.blog-index__dot {
+		width: 6px;
+		height: 6px;
+		border-radius: 50%;
+		background: var(--accent);
+	}
+
+	.blog-grid {
+		display: grid;
+		gap: var(--sp-4);
+		grid-template-columns: 1fr;
+	}
+
+	@media (min-width: 44rem) {
+		.blog-grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+
+	@media (min-width: 72rem) {
+		.blog-grid {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+	}
+
+	.blog-tags {
+		margin-block-start: var(--sp-7);
+		padding-block-start: var(--sp-5);
+		border-top: var(--hairline) solid var(--line);
+	}
+
+	.blog-tags ul {
+		margin-block-start: var(--sp-3);
+		list-style: none;
+		padding: 0;
+	}
+</style>
