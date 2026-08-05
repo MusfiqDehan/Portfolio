@@ -131,7 +131,7 @@ const jsonLd = graph([
 				</div>
 
 				<div class="rail-block">
-					<h2 class="label">What I did</h2>
+					<h2 class="label">What it delivered</h2>
 					<ul class="rail-list">
 						{d.highlights.map((h) => <li>{h}</li>)}
 					</ul>
@@ -158,7 +158,7 @@ const jsonLd = graph([
 					d.demo.length > 0 && (
 						<div class="rail-block rail-demo">
 							<h2 class="label">Demo access</h2>
-							<p class="rail-demo__note">Shared deliberately - sandbox accounts on demo data.</p>
+							<p class="rail-demo__note">Shared deliberately - real accounts on demo data, so you can look rather than take my word for it.</p>
 							{d.demo.map((demo) => (
 								<div class="rail-demo__row">
 									<span class="rail-demo__role">{demo.role}</span>
@@ -180,7 +180,7 @@ const jsonLd = graph([
 			related.length > 0 && (
 				<section class="section project__related">
 					<div class="container container--wide">
-						<h2 class="section-head__title">Deep dives from this project</h2>
+						<h2 class="section-head__title">The engineering behind it, in detail</h2>
 						<div class="related-grid">
 							{related.map((p, i) => (
 								<PostCard post={p} index={i} />
