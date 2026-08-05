@@ -24,7 +24,7 @@ type Card = {
 
 // Accents resolved to hex here: sharp rasterises without a CSS cascade.
 const HEX: Record<string, string> = {
-	fullstack: '#8b5cf6',
+	fullstack: '#a78bfa',
 	backend: '#22d3ee',
 	ai: '#f472b6',
 	devops: '#fbbf24',
