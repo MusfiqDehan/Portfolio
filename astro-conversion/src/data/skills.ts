@@ -19,38 +19,38 @@ export const SKILL_GROUPS: SkillGroup[] = [
 	{
 		id: 'languages',
 		label: 'Languages',
-		blurb: 'Python is home; the rest are chosen per surface.',
+		blurb: 'Python is home. Everything else is picked because it fits the job, not because it is fashionable.',
 		skills: [
-			{ name: 'Python', weight: 4, roles: ['backend', 'ai', 'software', 'fullstack'], note: 'Primary language, 3+ yrs in production' },
+			{ name: 'Python', weight: 4, roles: ['backend', 'ai', 'software', 'fullstack'], note: 'Primary language, 3+ years in production' },
 			{ name: 'JavaScript', weight: 3, roles: ['fullstack', 'software'] },
 			{ name: 'TypeScript', weight: 3, roles: ['fullstack', 'software'] },
 			{ name: 'Bash', weight: 3, roles: ['devops'] },
-			{ name: 'C++', weight: 2, roles: ['software'], note: 'Algorithms & competitive practice' },
+			{ name: 'C++', weight: 2, roles: ['software'], note: 'Algorithms and problem-solving practice' },
 			{ name: 'SQL', weight: 4, roles: ['backend', 'ai'] },
 		],
 	},
 	{
 		id: 'backend',
 		label: 'Backend & APIs',
-		blurb: 'Where most of the hard problems actually live.',
+		blurb: 'The engine room - where correctness, speed and cost are actually decided.',
 		skills: [
-			{ name: 'Django', weight: 4, roles: ['backend', 'fullstack'], note: 'Multi-tenant SaaS, schema-per-tenant' },
+			{ name: 'Django', weight: 4, roles: ['backend', 'fullstack'], note: 'Powers SaaS platforms serving many customer companies' },
 			{ name: 'Django REST Framework', weight: 4, roles: ['backend', 'fullstack'] },
-			{ name: 'FastAPI', weight: 4, roles: ['backend', 'ai'], note: 'Async crawl + inference services' },
+			{ name: 'FastAPI', weight: 4, roles: ['backend', 'ai'], note: 'High-throughput data and AI services' },
 			{ name: 'Flask', weight: 2, roles: ['backend'] },
-			{ name: 'WebSocket', weight: 3, roles: ['backend', 'fullstack'], note: 'Live notifications & activity feeds' },
+			{ name: 'WebSocket', weight: 3, roles: ['backend', 'fullstack'], note: 'Live updates without users hitting refresh' },
 			{ name: 'Celery', weight: 4, roles: ['backend', 'devops'] },
-			{ name: 'Redis Streams', weight: 4, roles: ['backend'], note: 'Consumer groups, DLQ, reclaim' },
+			{ name: 'Redis Streams', weight: 4, roles: ['backend'], note: 'Retries and recovery so no job is silently lost' },
 			{ name: 'RabbitMQ', weight: 2, roles: ['backend', 'devops'] },
 		],
 	},
 	{
 		id: 'data',
 		label: 'Data & Storage',
-		blurb: 'Postgres first. Reach for another engine only when Postgres says no.',
+		blurb: 'PostgreSQL first. Fewer moving parts means fewer things to break, and a smaller bill.',
 		skills: [
-			{ name: 'PostgreSQL', weight: 4, roles: ['backend', 'ai', 'devops'], note: 'SKIP LOCKED queues, schema isolation' },
-			{ name: 'pgvector', weight: 3, roles: ['ai', 'backend'], note: 'Versioned BGE-M3 embeddings' },
+			{ name: 'PostgreSQL', weight: 4, roles: ['backend', 'ai', 'devops'], note: 'Job queues and customer isolation without extra services' },
+			{ name: 'pgvector', weight: 3, roles: ['ai', 'backend'], note: 'Search by meaning, inside the main database' },
 			{ name: 'Redis', weight: 4, roles: ['backend', 'devops'] },
 			{ name: 'PgBouncer', weight: 3, roles: ['devops', 'backend'] },
 			{ name: 'MySQL', weight: 2, roles: ['backend'] },
@@ -61,12 +61,12 @@ export const SKILL_GROUPS: SkillGroup[] = [
 	{
 		id: 'ai',
 		label: 'AI Engineering',
-		blurb: 'Model calls treated like any other unreliable network dependency.',
+		blurb: 'AI treated as a component that can fail - checked, budgeted and never trusted blindly.',
 		skills: [
 			{ name: 'LangChain', weight: 3, roles: ['ai'] },
 			{ name: 'LangGraph', weight: 3, roles: ['ai'] },
 			{ name: 'CrewAI', weight: 2, roles: ['ai'] },
-			{ name: 'Gemini API', weight: 3, roles: ['ai'], note: 'Agentic contact management' },
+			{ name: 'Gemini API', weight: 3, roles: ['ai'], note: 'Natural-language and voice control of customer data' },
 			{ name: 'Ollama', weight: 2, roles: ['ai'] },
 			{ name: 'BGE-M3 Embeddings', weight: 3, roles: ['ai'] },
 			{ name: 'Scikit-learn', weight: 3, roles: ['ai'] },
@@ -78,11 +78,11 @@ export const SKILL_GROUPS: SkillGroup[] = [
 	{
 		id: 'frontend',
 		label: 'Frontend',
-		blurb: 'Enough craft to ship the whole slice without a hand-off.',
+		blurb: 'Enough front-end craft to deliver the finished feature, not just the half users cannot see.',
 		skills: [
 			{ name: 'React', weight: 3, roles: ['fullstack'] },
 			{ name: 'Next.js', weight: 3, roles: ['fullstack'] },
-			{ name: 'React Native', weight: 3, roles: ['fullstack'], note: 'Member-facing mobile app' },
+			{ name: 'React Native', weight: 3, roles: ['fullstack'], note: 'Customer-facing mobile app on the same backend' },
 			{ name: 'TailwindCSS', weight: 3, roles: ['fullstack'] },
 			{ name: 'HTML & CSS', weight: 4, roles: ['fullstack'] },
 			{ name: 'Bootstrap', weight: 2, roles: ['fullstack'] },
@@ -91,10 +91,10 @@ export const SKILL_GROUPS: SkillGroup[] = [
 	{
 		id: 'automation',
 		label: 'Automation & Scraping',
-		blurb: 'Politeness budgets, SSRF guards and a browser only when HTTP fails.',
+		blurb: 'Collecting data at scale without getting blocked, sued, or billed for a browser you did not need.',
 		skills: [
 			{ name: 'Scrapy', weight: 4, roles: ['ai', 'backend'] },
-			{ name: 'Playwright', weight: 3, roles: ['ai', 'backend'], note: 'Fallback renderer for JS-heavy sources' },
+			{ name: 'Playwright', weight: 3, roles: ['ai', 'backend'], note: 'Used only where cheaper methods fail, to keep costs down' },
 			{ name: 'Selenium', weight: 2, roles: ['backend'] },
 			{ name: 'Beautiful Soup', weight: 3, roles: ['backend', 'ai'] },
 			{ name: 'n8n', weight: 2, roles: ['devops', 'ai'] },
@@ -103,7 +103,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
 	{
 		id: 'cloud',
 		label: 'Cloud & DevOps',
-		blurb: 'From merged commit to running container, with a way back.',
+		blurb: 'From approved change to live for customers - and back again in one command if needed.',
 		skills: [
 			{ name: 'Docker', weight: 4, roles: ['devops'] },
 			{ name: 'GitHub Actions', weight: 4, roles: ['devops', 'software'] },
@@ -120,7 +120,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
 	{
 		id: 'practice',
 		label: 'Practice & Process',
-		blurb: 'The habits that make a second engineer possible.',
+		blurb: 'The habits that let a second, third and fourth engineer join without slowing everything down.',
 		skills: [
 			{ name: 'SDLC', weight: 3, roles: ['software'] },
 			{ name: 'AIDLC', weight: 3, roles: ['software', 'ai'] },
