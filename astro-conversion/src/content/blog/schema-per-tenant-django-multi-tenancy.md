@@ -1,12 +1,12 @@
 ---
 title: 'Schema-per-Tenant Django: Isolation You Cannot Forget to Apply'
-description: Row-level tenancy is one missing WHERE clause away from a data breach. Schema-per-tenant moves isolation from something developers remember into something the database enforces - and here is what it costs.
+description: 'Sharing one database between customers is one forgotten filter away from showing one client another client''s data. Giving each customer their own separate space moves that safety from something developers must remember into something the database enforces - and here is exactly what it costs.'
 pubDate: 2026-04-14
 kicker: Architecture
 primaryRole: backend
 motif: tenant
 tags: [Django, PostgreSQL, Multi-Tenancy, SaaS, RBAC, Architecture]
-readingTime: 11
+readingTime: 12
 featured: true
 relatedProject: fitssort
 keywords:
@@ -18,6 +18,20 @@ keywords:
     django tenant migrations,
     rbac subscription plans,
   ]
+---
+
+## The short version
+
+**In everyday terms.** When one product serves many customer companies, all of their data usually lives in the same database, kept apart by the software remembering to ask for the right customer every single time. That works until somebody forgets once. The failure is the worst kind in business software: one client seeing another client's records.
+
+The alternative is to give each customer their own separate space inside the database. Then the question is not "did we remember to filter?" - the other customer's records are simply not visible from where the query is running.
+
+**Why a business should care.** For products sold to other businesses, data separation is usually a contractual promise and a question on every security review. Structural separation is also what makes per-customer branding, custom web addresses and restoring a single customer's backup practical rather than theoretical - all of which are things a sales team can actually sell.
+
+**And what it costs, honestly:** every change to the data structure has to run once per customer, connections need more careful management, and this approach stops being sensible somewhere in the low thousands of customers.
+
+**What follows** is the full accounting - how it works, what breaks, and how to decide which model fits your product.
+
 ---
 
 There are three ways to isolate tenants in a SaaS product, and the industry mostly picks the first one because it is the easiest to start with.
