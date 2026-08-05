@@ -48,7 +48,7 @@ export const ARCH_NODES: ArchNode[] = [
 		w: 164,
 		h: 108,
 		glyph: 'browser',
-		detail: 'Next.js dashboards, React Native app and third-party API consumers hitting one contract.',
+		detail: 'Everything a customer touches - the web dashboard, the phone app, and partner systems - all served by one backend, so they can never disagree with each other.',
 	},
 	{
 		id: 'edge',
@@ -59,7 +59,7 @@ export const ARCH_NODES: ArchNode[] = [
 		w: 164,
 		h: 108,
 		glyph: 'shield',
-		detail: 'TLS, routing, per-tenant custom domains, rate limits and health-gated rolling releases.',
+		detail: 'The front door. Handles security, gives each customer their own web address, absorbs traffic spikes, and lets new versions go live without anyone seeing an error page.',
 	},
 	{
 		id: 'api',
@@ -70,7 +70,7 @@ export const ARCH_NODES: ArchNode[] = [
 		w: 170,
 		h: 108,
 		glyph: 'server',
-		detail: 'Domain-modelled REST resources, RBAC resolved against plan + role + resource, WebSocket fan-out.',
+		detail: 'The rulebook. Decides who is allowed to see and change what, based on the plan a customer pays for and the job the person does - and pushes live updates instead of making users refresh.',
 	},
 	{
 		id: 'cache',
@@ -81,7 +81,7 @@ export const ARCH_NODES: ArchNode[] = [
 		w: 170,
 		h: 96,
 		glyph: 'gear',
-		detail: 'Hot state, politeness budgets, distributed locks and pooled connections under load.',
+		detail: 'Short-term memory. Keeps frequently used answers ready and stops the database being asked the same question thousands of times - the reason more users fit on the same hardware.',
 	},
 	{
 		id: 'queue',
@@ -92,7 +92,7 @@ export const ARCH_NODES: ArchNode[] = [
 		w: 176,
 		h: 108,
 		glyph: 'stream',
-		detail: 'Consumer groups, delayed retries, dead-letter queues and stale-message reclaim. At-least-once, handled idempotently.',
+		detail: 'The waiting line for slow work - reports, emails, imports. Failures retry automatically, and anything that truly cannot be processed is parked where a human can see it rather than silently dropped.',
 	},
 	{
 		id: 'worker',
@@ -103,7 +103,7 @@ export const ARCH_NODES: ArchNode[] = [
 		w: 176,
 		h: 96,
 		glyph: 'gear',
-		detail: 'HTTP-first crawling with a browser fallback, robots/SSRF guards and conditional recrawl on ETag/304.',
+		detail: 'The staff who do the heavy lifting in the background - gathering data, generating documents, processing batches - so nobody sits watching a loading spinner.',
 	},
 	{
 		id: 'llm',
@@ -114,7 +114,7 @@ export const ARCH_NODES: ArchNode[] = [
 		w: 176,
 		h: 96,
 		glyph: 'spark',
-		detail: 'Schema-validated extraction, provider fallback, cost tracking and versioned embeddings.',
+		detail: 'Where AI runs. Its output is checked before anything is saved, spend is tracked per request, and if one provider goes down another takes over.',
 	},
 	{
 		id: 'db',
@@ -125,7 +125,7 @@ export const ARCH_NODES: ArchNode[] = [
 		w: 172,
 		h: 108,
 		glyph: 'db',
-		detail: 'Isolated tenant schemas, lease-based work queues via FOR UPDATE SKIP LOCKED, transactional truth.',
+		detail: 'The single source of truth for money, stock and attendance. Each customer company is stored in its own isolated space, so one customer\'s data cannot appear in another\'s reports.',
 	},
 	{
 		id: 'vector',
@@ -136,7 +136,7 @@ export const ARCH_NODES: ArchNode[] = [
 		w: 172,
 		h: 96,
 		glyph: 'vector',
-		detail: 'Embedding index behind SimHash banding, so semantic comparison only runs on real near-duplicates.',
+		detail: 'Search that understands meaning, so users find the right record even when they do not remember the exact wording.',
 	},
 	{
 		id: 'obs',
@@ -147,7 +147,7 @@ export const ARCH_NODES: ArchNode[] = [
 		w: 172,
 		h: 96,
 		glyph: 'chart',
-		detail: 'Queue depth, stage latency and error budgets - the signals that predict an incident before users do.',
+		detail: 'The dashboard that warns the team a problem is forming - usually before a customer notices, and long before anyone raises a support ticket.',
 	},
 ];
 
