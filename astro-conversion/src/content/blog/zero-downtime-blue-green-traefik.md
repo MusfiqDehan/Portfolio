@@ -1,12 +1,12 @@
 ---
 title: 'Never Stop the Old Container First'
-description: A plain docker compose up costs you a minute of 502s, because recreate means stop then start. Here is the blue-green pipeline - GitHub Actions, rsync, Compose overlays and Traefik as the load balancer - that ships to a single VPS without a user ever seeing a failed request.
+description: 'A routine deploy costs about a minute of failed requests, because "update" quietly means stop-then-start. Here is the pipeline that ships to a single server without a customer ever seeing an error - no Kubernetes, no second load balancer, and a rollback that is the same path as the deploy.'
 pubDate: 2026-07-30
 kicker: DevOps
 primaryRole: devops
 motif: infra
 tags: [Docker, Traefik, GitHub Actions, CI/CD, Zero Downtime, Deployment]
-readingTime: 14
+readingTime: 15
 keywords:
   [
     zero downtime deployment,
@@ -17,6 +17,18 @@ keywords:
     rolling deploy without kubernetes,
     expand contract migrations,
   ]
+---
+
+## The short version
+
+**In everyday terms.** The standard way to release a new version stops the running one before starting the replacement. In between - thirty seconds, sometimes a minute - the site is simply down. On a brochure site nobody notices. On anything that takes money, that window will eventually catch a real payment.
+
+The fix is to start the new version alongside the old one, prove it healthy, move traffic across, and only then retire the old one. Nobody sees a thing.
+
+**Why a business should care.** This changes when teams are willing to release. Deployments that cause visible errors get scheduled for late nights and weekends, batched up, and postponed - which makes each release larger and riskier than the last. Deployments nobody notices happen on a Tuesday afternoon, which is how fixes reach customers in days instead of weeks. The rollback path is the deploy path, so going back is routine rather than an emergency.
+
+**What follows** is the whole pipeline - quality gate, delivery, container overlays and the proxy that makes the switchover free - on a single server, without Kubernetes.
+
 ---
 
 Every deployment guide starts with the happy path. This one starts with the gap.
