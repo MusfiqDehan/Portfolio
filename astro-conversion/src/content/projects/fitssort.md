@@ -1,7 +1,7 @@
 ---
 title: FitsSort
-tagline: Multi-tenant, multi-branch SaaS for health and fitness businesses - web, mobile and turnstile.
-summary: A schema-per-tenant Django SaaS running 10k+ daily active users across isolated tenant databases, custom domains, branch-level access control, ZKTeco biometric attendance and zero-downtime deploys.
+tagline: Software that runs a whole gym chain - memberships, billing, staff and door access - for 10,000+ people a day.
+summary: A SaaS platform used daily by 10,000+ gym members across multiple businesses and branches. Each customer company gets its own isolated data and web address, members check in with a fingerprint on hardware the gym already owns, and new versions ship without the product ever going offline.
 period: 2024 - Present
 startISO: '2024-02'
 status: live
@@ -27,19 +27,18 @@ stack:
     PgBouncer,
   ]
 highlights:
-  - Schema-per-tenant SaaS platform with isolated data, custom domains and tenant-specific administration.
-  - Subscription-driven feature management and RBAC authorization resolved across plans, roles and API resources.
-  - Branch-level data isolation enforcing secure multi-location operations and staff access control.
-  - ZKTeco biometric device integration for automated attendance tracking and real-time member verification.
-  - Membership, attendance, billing, trainer and operational management workflows for fitness businesses.
-  - Real-time notifications and activity updates over WebSocket instead of polling.
-  - Performance and reliability work for 10k+ DAU using Redis, PgBouncer, Docker and zero-downtime deployments.
-  - Production infrastructure on Traefik, Nginx and Cloudflare with automated deployment pipelines.
+  - Serves 10,000+ daily users across multiple gym businesses - growth absorbed through caching and query work rather than a bigger hosting bill.
+  - Each customer company runs on its own isolated database space and its own branded web address, so one client's data can never surface in another's reports.
+  - Members check in with a fingerprint on the ZKTeco hardware gyms already own, removing a hardware purchase from the sales conversation.
+  - Staff see only their own branch; head office sees everything - enforced by the system rather than by trusting people to filter correctly.
+  - What a customer can use is decided by the plan they pay for, so upgrades and downgrades take effect instantly without an engineer being involved.
+  - Front desk, member app and management dashboard all run on one backend, so the app never tells a member something different from the website.
+  - New versions go live with no downtime and no maintenance window - releases stopped being an out-of-hours event.
 metrics:
-  - { value: '10k+', label: 'daily active users' }
-  - { value: '1 schema', label: 'per tenant' }
-  - { value: '3', label: 'clients on one API' }
-  - { value: '0s', label: 'deploy downtime' }
+  - { value: '10k+', label: 'people using it every day' }
+  - { value: '0s', label: 'downtime when shipping updates' }
+  - { value: '3 clients', label: 'web, mobile and turnstile, one backend' }
+  - { value: 'No new hardware', label: 'gyms keep the devices they own' }
 links:
   - { label: 'Live', href: 'https://fitssort.com', kind: live }
   - { label: 'Tenant demo', href: 'https://super-gym.fitssort.com', kind: live }
@@ -63,45 +62,69 @@ featured: true
 order: 3
 ---
 
+## In plain terms
+
+FitsSort is the software a gym chain runs its business on: who is a member, what they paid for, which branch they belong to, whether they came in today, and what the trainers are owed.
+
+Several separate gym businesses use the same platform at the same time, each with their own branding, their own web address, and data none of the others can reach. Members walk up to a fingerprint reader the gym already owned and are through the door in a second. The owner opens a dashboard and sees today's check-ins as they happen.
+
+**Why it matters commercially:** the gym replaces a spreadsheet, a card machine and a lot of arguing about who came in when. And because every customer company runs on shared infrastructure, the platform can sign a new gym without buying anything new.
+
 ## The problem
 
 A gym chain is not one business. It is a head office, several branches, staff who belong to exactly one of them, trainers who float between two, and members who bought a plan at one location and expect it to work at another.
 
-Model that badly and every query in the system needs a `WHERE branch_id = ...` that someone will eventually forget. Model it well and the isolation is structural - impossible to forget because it isn't a filter at all.
+Model that badly and every question the software asks the database needs a "…and only for this branch" clause that someone will eventually forget. Forget it once and a receptionist in Dhanmondi is looking at Gulshan's revenue - or worse, a rival gym's. That is not a bug report; that is a lost contract.
 
-FitsSort is a SaaS platform for that shape of business, serving a web dashboard, a React Native member app and biometric hardware from one Django API.
+Model it well and the separation is structural: impossible to forget, because it is not something anyone has to remember.
 
-## Isolation in two dimensions
+FitsSort is a platform for that shape of business, serving a web dashboard, a member phone app and biometric hardware from one system.
 
-**Between tenants: separate PostgreSQL schemas.** Each customer gets their own schema in a shared cluster. The request's host - including custom domains - resolves to a tenant, which sets the search path for the life of the request. A missing filter can't leak another customer's data because the other customer's tables are not on the path.
+## Keeping customers apart, in two dimensions
 
-**Inside a tenant: branch scoping.** Within a schema, branch access is enforced at the queryset layer rather than the view layer. Views ask for "the members I can see"; the scoping layer decides what that means for the caller's role and branch assignment.
+**Between businesses: each gets its own database schema.** Every customer company gets its own separate space inside a shared database cluster. The web address a visitor arrives on - including a gym's own custom domain - decides which space is opened, for that request only. A missing filter cannot leak another company's data because the other company's tables are not visible at all.
 
-Authorization is then a three-way resolution - the subscription plan says which features exist, the role says which actions are permitted, and the resource says which records are in reach. Any one of those denying is a deny. I wrote about the trade-offs in [Schema-per-Tenant Django](/blog/schema-per-tenant-django-multi-tenancy).
+For the business, this is the difference between "we are careful" and "it cannot happen". It is also what makes custom-domain branding possible: a gym can put the product on their own web address without anyone building them a separate copy of the system.
+
+**Inside a business: branch scoping.** Within one company, branch access is enforced deep in the data layer rather than screen by screen. Screens ask for "the members I am allowed to see"; the system decides what that means based on the person's role and which branch they work at. A curious staff member editing the web address in their browser gets a refusal, not another branch's payroll.
+
+Permissions then resolve three ways at once: the subscription plan says which features exist, the role says which actions are allowed, and the record says whether it is in reach. Any one of them saying no means no. I wrote about the trade-offs of this approach in [Schema-per-Tenant Django](/blog/schema-per-tenant-django-multi-tenancy).
 
 ## Talking to the turnstile
 
-Attendance is the feature customers actually judge the product on, and it runs on ZKTeco biometric devices sitting on a gym's local network - not on the internet, not reachable from a cloud API.
+Attendance is the feature customers actually judge the product on, and it runs on ZKTeco fingerprint terminals sitting on a gym's local network - not on the internet, and not reachable from a cloud service.
 
-The bridge is a small LAN agent that speaks the device protocol locally and syncs upstream. It buffers when the connection drops, deduplicates on re-sync, and treats the device clock as untrusted. Attendance records carry both the device timestamp and the server receive time, because those disagree more often than you would like, and payroll depends on knowing which one you used.
+The bridge is a small program that runs on the gym's own network, speaks to the device the only way the device understands, and forwards the results upstream. It stores events locally when the internet drops, avoids sending anything twice when the connection returns, and treats the device's own clock as unreliable. Every record carries both the time the device claimed and the time the server received it - because those disagree more often than you would expect, and payroll depends on knowing which one was used.
 
-That agent is its own project - [ZKTeco LAN Agent](/projects/zkteco-lan-agent) - because the cheaper terminals customers already own cannot reach a cloud API at all, and telling them to buy new hardware was not an option.
+That bridge is its own project - [ZKTeco LAN Agent](/projects/zkteco-lan-agent) - and it exists for a commercial reason: the cheaper terminals customers already own cannot reach a cloud service at all, and telling a prospective client to re-equip every branch before they can start is not a sentence that closes a deal.
 
-That attendance data feeds a configurable engine covering late arrivals, leave, overtime and payroll integration - rules that differ per branch, per role, and occasionally per employee.
+The attendance data then feeds a rules engine covering late arrivals, leave, overtime and payroll - rules that differ per branch, per role, and occasionally per employee. The outcome for the customer is that the argument about someone's hours is settled by a record, not by memory.
 
-## Holding 10k+ DAU
+## Holding 10,000+ daily users without a bigger bill
 
-Scaling this platform was mostly about refusing to add hardware first:
+Growth is only good news if serving it stays affordable. Scaling this platform was mostly about refusing to buy hardware first:
 
-- **PgBouncer** in transaction mode. Django's connection-per-request model plus multiple workers exhausts Postgres connections long before it exhausts CPU.
-- **Redis** for session state, hot reads and the dashboard aggregates that were previously recomputed per page load.
-- **Query work before capacity.** The usual suspects - N+1s across membership and attendance, missing composite indexes on the branch/date pairs every report filters by.
-- **WebSocket over polling.** Live check-in feeds and notifications push; they don't ask every five seconds.
+- **Connection pooling (PgBouncer).** The application was exhausting its database connections long before it ran out of processing power - a queue forming at a door that was needlessly narrow. Pooling widened the door for free.
+- **Caching (Redis).** Dashboard figures that were being recalculated from scratch on every page view are now computed once and reused. Pages that felt slow became instant.
+- **Fixing the queries before adding capacity.** The usual culprits: reports asking the database a thousand small questions instead of one, and missing indexes on exactly the branch-and-date combination every report filters by.
+- **Live updates instead of constant polling.** The check-in feed pushes new arrivals to the screen rather than asking the server every five seconds whether anything has changed - less server load and a more responsive product at the same time.
 
-## Deployment
+The full breakdown is in [Holding 10k Daily Users Before You Buy a Bigger Server](/blog/holding-10k-dau-before-you-scale-up).
 
-Traefik terminates TLS and routes per-tenant custom domains; Nginx serves static assets; Cloudflare fronts the whole thing. Releases are rolling container swaps with health gating, so a bad build fails its health check and never receives traffic. Rollback is redeploying the previous tag - deliberately boring.
+## Shipping without going offline
+
+New versions start up and prove they are healthy before a single member is sent to them; the old version is retired only afterwards. Nobody sees a maintenance page, and nothing has to happen at 2am. Going back to the previous version is redeploying the previous release - deliberately boring, because rollback should never require thinking.
+
+The result is cultural as much as technical: fixes and features reach customers in days instead of waiting for a safe window.
+
+## The result
+
+- **10,000+ people a day** rely on it, and growth was absorbed by engineering work rather than a larger infrastructure bill.
+- **No downtime during releases**, so improvements reach customers continuously instead of in nervous batches.
+- **A new gym can be onboarded** onto the existing platform with its own branding and its own domain - no separate installation to maintain.
+- **Existing biometric hardware works**, which removed a capital cost from the buying decision.
+- **Members get one consistent experience** across the front desk, their phone and the door.
 
 ## What it demonstrates
 
-This is the project where the full-stack label is literal: schema design, API, permission model, React dashboard, React Native app, hardware integration and the deployment pipeline underneath. And the constraint that shaped every one of those layers was the same - a mistake in one tenant must never become a mistake in another.
+This is the project where "full stack" is literal: the data design, the backend, the permission model, the management dashboard, the member phone app, the hardware integration and the deployment pipeline underneath it all. Every one of those layers was shaped by the same constraint - a mistake made in one customer's account must never become a problem in another's.
