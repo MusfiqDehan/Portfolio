@@ -1,12 +1,12 @@
 ---
 title: 'Selling With the Wi-Fi Down: An Offline-First POS in Tauri 2.0'
-description: A till that stops working when the internet does is a till that loses money. Here is the outbox-plus-idempotency contract that lets a Tauri desktop POS sell offline and replay safely into a Django backend - without double-charging anyone.
+description: 'A till that stops working when the internet does is a till that loses money. Here is the contract that lets a desktop point of sale keep selling through an outage and reconcile exactly once when the connection returns - without ever charging a customer twice or losing a sale from the books.'
 pubDate: 2026-07-29
 kicker: Full stack
 primaryRole: fullstack
 motif: stream
 tags: [Tauri, React, SQLite, Django, Offline-First, Idempotency, PostgreSQL]
-readingTime: 12
+readingTime: 13
 featured: true
 relatedProject: sortorium
 keywords:
@@ -19,6 +19,18 @@ keywords:
     pos offline sync,
     react tauri desktop,
   ]
+---
+
+## The short version
+
+**In everyday terms.** A shop's internet goes down. The customer is standing at the counter with cash. The till has to take the money anyway - and when the connection comes back, that sale has to reach head office exactly once. Not zero times, which is missing revenue. Not twice, which is a customer refund and a very bad review.
+
+**Why a business should care.** In retail an hour offline is an hour of turned-away customers, and connectivity is not something a shop owner controls. Making the till work offline converts a problem the business cannot fix into one it does not have to care about. The catch is that a device selling without checking with head office can go out of step with it - so the design has to say clearly what happens when it does.
+
+**The trade-off, stated honestly:** stock figures shown offline may be briefly wrong, and that was chosen deliberately. Refusing sales whenever the till is uncertain is exactly the failure the product exists to prevent. The safeguards are visible rather than clever: an offline indicator the cashier can see, and a list of sales that failed to sync which somebody must resolve.
+
+**What follows** is the outbox-and-unique-key contract in full, including the crash windows and what I would change.
+
 ---
 
 The requirement arrived as one sentence from a shop owner: *"When the internet goes, the till still has to work."*
