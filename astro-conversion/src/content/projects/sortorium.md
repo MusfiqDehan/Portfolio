@@ -1,7 +1,7 @@
 ---
 title: Sortorium
-tagline: Multi-tenant POS and ERP SaaS with an offline-first desktop till that keeps selling when the internet does not.
-summary: A schema-per-tenant Django ERP with feature-keyed RBAC, multi-product subscription billing, branch-scoped inventory with atomic checkout, and a Tauri 2.0 + React desktop POS that sells offline and replays through an idempotent sync outbox.
+tagline: Retail software with a till that keeps taking money when the internet goes down.
+summary: A point-of-sale and business management platform for retail chains. Shops keep selling through internet outages and every offline sale reconciles exactly once when the connection returns - no lost revenue, no double charges, no overselling stock two cashiers are both holding.
 period: 2025 - Present
 startISO: '2025-08'
 status: live
@@ -26,17 +26,17 @@ stack:
     SSLCommerz,
   ]
 highlights:
-  - Schema-per-tenant PostgreSQL isolation with a public platform schema, tenant-scoped operational schemas and automated provisioning.
-  - Feature-keyed RBAC driven by one registry - the same feature key and level gate the DRF permission class and the React route guard.
-  - Multi-product subscription billing with a public-schema catalogue, per-tenant package limits and SSLCommerz payment flows.
-  - Branch-scoped inventory where catalogue is tenant-wide but stock, sales and staff access are per branch, enforced server-side on every write.
-  - Atomic checkout under row locks with idempotency keys, so concurrent cashiers cannot oversell and retried requests cannot double-charge.
-  - Offline-first Tauri 2.0 desktop POS with a local SQLite cache, FIFO sync outbox and replay that preserves the original idempotency key.
+  - Shops keep selling during internet outages - queues never stop moving, and no sale is lost to a connection the business does not control.
+  - Offline sales reconcile exactly once when the connection returns, so a customer is never charged twice and no takings go missing from the books.
+  - Two cashiers scanning the last item in stock cannot both sell it - the second is told immediately instead of the shop discovering it at stock-take.
+  - Each retail business runs in its own isolated data space, and each shop sees only its own stock, sales and staff.
+  - Permissions are described once and enforced everywhere, so a new role takes minutes to define and forgetting one locks a page rather than exposing it.
+  - Subscription billing and local card payments through SSLCommerz, with duplicate payment callbacks settling the same invoice instead of creating a second one.
 metrics:
-  - { value: 'Schema/tenant', label: 'PostgreSQL isolation' }
-  - { value: 'Offline-first', label: 'Tauri desktop till' }
-  - { value: 'Idempotent', label: 'checkout replay' }
-  - { value: 'Branch-scoped', label: 'stock and RBAC' }
+  - { value: 'Keeps selling', label: 'when the internet drops' }
+  - { value: 'No double charges', label: 'on retried or replayed sales' }
+  - { value: 'No overselling', label: 'with concurrent cashiers' }
+  - { value: 'Per-shop', label: 'stock, staff and takings' }
 links:
   - { label: 'Live', href: 'https://sortorium.com', kind: live }
   - { label: 'Backend', href: 'https://github.com/MusfiqDehan/PoS-ERP-System-Backend', kind: code }
@@ -58,65 +58,70 @@ featured: true
 order: 2
 ---
 
+## In plain terms
+
+Sortorium is the software a shop uses to sell things and the software the head office uses to run the shops: the till at the counter, the stock behind it, the staff who work there, and the reports the owner reads on Sunday night.
+
+Its defining feature is unglamorous and worth real money: **when the internet goes down, the till keeps working.** The cashier carries on scanning and taking payment. When the connection comes back, every sale made during the outage is sent up and recorded exactly once - not zero times, and not twice.
+
+**Why it matters commercially:** in a shop, an hour offline is an hour of refused customers. Retail internet in Bangladesh is not something a shop owner controls, and "sorry, our system is down" is a sentence that sends people to the shop next door.
+
 ## The problem
 
-A point of sale is the least forgiving surface in business software. Every other screen in an ERP can show a spinner and be forgiven. The till cannot: there is a customer holding cash, a queue behind them, and a shop whose revenue for the next ten minutes depends entirely on whether the software agrees to take the money.
+A point of sale is the least forgiving screen in business software. Every other page in a business system can show a loading spinner and be forgiven. The till cannot: there is a customer holding cash, a queue behind them, and a shop whose revenue for the next ten minutes depends entirely on whether the software agrees to take the money.
 
-Sortorium is a multi-tenant POS and ERP platform for retail businesses, and it has to hold four constraints at once that individually push in opposite directions:
+Sortorium has to hold four promises at once, and they pull against each other:
 
-- **Tenants must not see each other.** Separate businesses share one cluster.
-- **Branches must not see each other.** Inside one business, a cashier at one shop has no business reading another shop's stock or takings.
-- **Stock must not go negative.** Two cashiers scanning the last unit is a normal Tuesday, not an edge case.
-- **The till must keep selling offline.** Retail internet in Bangladesh is not a guarantee, and "sorry, the system is down" is not an acceptable output.
+- **Separate businesses must not see each other.** Several retail companies share one platform.
+- **Separate shops must not see each other.** Inside one company, a cashier has no business reading another branch's stock or takings.
+- **Stock must not go negative.** Two cashiers scanning the last unit is a normal Tuesday, not a rare edge case.
+- **The till must keep selling offline.** Connectivity is not a guarantee, and lost sales are the one failure the product exists to prevent.
 
-The last one is what makes this interesting, because offline-first is fundamentally in tension with the other three. Everything below is the accounting of that tension.
+The last promise is what makes this genuinely hard, because selling offline means acting without knowing the current truth. Everything below is the accounting of that tension.
 
-## Isolation in two dimensions
+## Keeping businesses and shops apart
 
-**Between tenants: schema-per-tenant PostgreSQL.** Built on `django-tenants`, with a hard split between a *public* schema holding platform-level concerns - the product catalogue you can subscribe to, the tenant registry, subscription records - and a *tenant* schema per customer holding everything operational. The request resolves a tenant from the hostname or an explicit `X-Tenant-Subdomain` header and sets the search path for its lifetime. Tenants carry UUID identifiers rather than sequential integers, so a tenant ID in a URL leaks neither existence nor ordering.
+**Between businesses: a separate database space each.** There is a hard split between platform-level information - the subscription packages on offer, the list of customer companies - and each company's own operational data. A request resolves which company it belongs to from the web address it arrived on, and sees only that company's data for the rest of its life. Company identifiers are random rather than sequential, so a number in a web address reveals neither how many customers exist nor who came first.
 
-The rule that keeps this honest: **no cross-schema foreign keys.** The moment a tenant table points at another tenant's row, the isolation is decorative. Anything genuinely shared lives in `public` and is read, never joined across.
+The rule that keeps this honest: **no direct links across the boundary.** The moment one company's records point at another's, the separation is decorative rather than real. Anything genuinely shared lives in the platform space and is read, never joined across.
 
-I wrote up the trade-offs of this approach - the migration multiplication, the connection-pool discipline, the catalog pressure - in [Schema-per-Tenant Django](/blog/schema-per-tenant-django-multi-tenancy).
+I wrote up the costs of this approach - more migrations to run, more connections to manage - in [Schema-per-Tenant Django](/blog/schema-per-tenant-django-multi-tenancy).
 
-**Inside a tenant: branch scoping.** A retail business is a head office and several shops. The product catalogue is tenant-wide - a SKU means the same thing everywhere - but `StockLevel`, sales, and staff assignment are per branch. Every write that touches branch data passes through an explicit access assertion rather than a filter someone might forget:
+**Inside a business: per-shop scoping.** A retail company is a head office and several shops. The product catalogue is company-wide - a barcode means the same thing everywhere - but stock levels, sales and staff assignment belong to a specific shop. Every change that touches shop data passes an explicit permission check rather than a filter someone might forget:
 
 ```python
 def assert_user_branch_access(user, branch_id):
-    scope = resolve_branch_scope(user)      # None == tenant admin, unrestricted
+    scope = resolve_branch_scope(user)      # None == head office, unrestricted
     if scope is not None and branch_id not in scope:
         raise PermissionDenied("PERMISSION_DENIED")
 ```
 
-The threat model here is not hypothetical. A branch-assigned cashier who edits `?branch=` in a request, or a desktop client whose payload is tampered with, must be rejected by the server - not merely hidden by the UI. Frontend scoping is a convenience; the assertion is the control.
+The threat is not hypothetical. A cashier who edits a shop identifier in a web request, or a desktop till whose data has been tampered with, must be refused by the server - not merely hidden by the interface. What the user sees is a convenience; the server-side check is the actual control.
 
-## Permissions keyed on features, not roles
+## Permissions described once, enforced everywhere
 
-The naive version of authorisation is `if user.role == "manager"`. It works until the third customer asks for a role that does not exist yet, and then it is scattered across two hundred views.
+The naive approach to permissions is a chain of "if this person is a manager…". It works until the third customer asks for a role that does not exist yet - and by then the logic is scattered across two hundred screens.
 
-Sortorium instead has a **feature registry**: every capability in the product is a key (`pos`, `inventory`, `reports`, `billing`) with a level (`view`, `edit`, `full`). Roles are compositions of feature grants, seeded from the registry. The backend gates with a DRF permission class:
+Sortorium instead keeps a single register of every capability in the product (`pos`, `inventory`, `reports`, `billing`) with a level for each (`view`, `edit`, `full`). Roles are built by composing those grants. The backend enforces it:
 
 ```python
 class SaleViewSet(ModelViewSet):
     permission_classes = [HasFeaturePermission.require("pos", "edit")]
 ```
 
-The frontend gates the same key through a `PermissionGuard` component and a `ROUTE_PERMISSIONS` map, so a route, its sidebar entry and its API all derive from one declaration. Adding a page means adding a registry entry, not remembering to add a check in three places.
+…and the interface hides or shows the matching page from the same register, so a page, its menu entry and its data access all come from one declaration.
 
-The property that matters: **default deny.** A feature key with no grant resolves to no access, so forgetting to wire a permission produces a locked page - a visible bug - rather than an open one.
+Two business outcomes follow. Defining a new role for a customer takes minutes rather than a release cycle. And because anything not explicitly granted resolves to **no access**, forgetting to wire up a permission produces a locked page - a visible, reportable bug - rather than an open one nobody notices until it is a breach.
 
-## Billing across the schema boundary
+## Billing across the boundary
 
-Subscription billing is where multi-tenancy stops being an abstraction and starts being money. The split I settled on:
+Subscription billing is where multi-tenancy stops being an abstraction and starts being money. Platform-level records - packages, limits, whether a customer is on trial, active or overdue - live on the platform side. Each company's own payment gateway credentials live on theirs, because those are their secrets.
 
-- **Public schema:** the platform product catalogue, packages, limits, and each tenant's subscription state (`trial`, `active`, `past_due`).
-- **Tenant schema:** the tenant's own payment gateway credentials, because those are the tenant's secrets and belong on their side of the wall.
+Payments run through SSLCommerz, and payment notifications are treated as something that **can and will arrive more than once**. A duplicated notification settles the same invoice instead of creating a second one, which is the difference between correct books and a customer support conversation. Package limits are enforced in one place, so a limit applies whether the action came from the dashboard, the desktop till or the API.
 
-Payments run through SSLCommerz. Callbacks and webhooks are treated as **at-least-once and replayable**, which means the transaction handler is keyed and idempotent - a duplicated callback settles the same invoice, it does not create a second one. Package limits are enforced at the service layer rather than the serializer, so a limit applies whether the write arrives from the dashboard, the desktop till or the API.
+## Checkout: the moment everything else exists to protect
 
-## Checkout: the transaction everything else protects
-
-Checkout is one atomic block, and the order of operations inside it is the whole design:
+Taking payment is a single all-or-nothing operation, and the order of steps inside it is the whole design:
 
 ```python
 @transaction.atomic
@@ -139,31 +144,41 @@ def checkout(*, user, branch_id, lines, payments, idempotency_key):
     return sale
 ```
 
-Two different problems, two different mechanisms, and conflating them is the classic mistake:
+Two different business problems, two different mechanisms - and confusing them is the classic mistake:
 
-- **`select_for_update` solves concurrency.** Two cashiers, one unit of stock. The second transaction waits for the first, then sees the true quantity and fails cleanly with `INSUFFICIENT_STOCK`. Pessimistic locking is right here because POS checkouts are short and contend on a handful of hot SKUs - a conflict means "the other cashier got it", not "merge our edits".
-- **The idempotency key solves retries.** Same request twice - a timeout, a double-click, an outbox re-drain after a crash - resolves to the same sale. The key is a database uniqueness constraint, not a `filter().first()` on trust: the second concurrent insert loses on `IntegrityError` and is handled by fetching the winner.
+- **Locking solves two people at once.** Two cashiers, one unit of stock. The second transaction waits for the first, then sees the true quantity and fails cleanly with a clear message. The cashier tells the customer straight away instead of the shop finding out at stock-take.
+- **A unique request key solves retries.** The same sale submitted twice - a timeout, a double-click, a resend after a crash - resolves to the same single sale. Nobody is charged twice; stock is never deducted twice.
 
-Branch A's lock does not block branch B, because `StockLevel` is per branch. That is the payoff of the two-tier data model.
+Because stock is held per shop, one branch's busy checkout never slows another's. That is the payoff of the two-tier data model.
 
 ## The offline till
 
-The desktop client is **Tauri 2.0 with a React front end** and a local SQLite database. Choosing Tauri over Electron was mostly about what a shop actually runs: a small binary, modest memory, and a Rust process that owns the local database and the credentials rather than shipping a browser to do it.
+The desktop till is a small, fast native application with its own local database. The choice was driven by what a shop actually runs: a modest computer that also has a browser and a spreadsheet open.
 
-The design rule is one sentence: **the client proposes, the server decides.**
+The design rule is one sentence: **the till proposes, the server decides.**
 
-Online, the client is a thin shell over the API. Offline, a `SyncEngine` serves reads from the SQLite cache and writes the completed sale - the full `POST /pos/checkout/` payload plus a client-generated UUID `idempotency_key` - into a `checkout_outbox` table with status `pending`. Local stock decrements are *optimistic display only*; the server remains the authority.
+Online, the till is a thin window onto the platform. Offline, it serves what it already knows from its local copy and writes each completed sale - the full request, plus a unique key generated on the spot - into a local outbox marked as pending. Local stock figures shown to the cashier are a best guess for display; the server remains the authority.
 
-On reconnect, `pushOutbox()` drains the queue FIFO and posts each row's payload **unchanged**, original key included. The server's idempotency check turns every duplicate into a no-op that returns the original sale. If stock genuinely ran out online while the till was offline, the row is marked `failed` with the server's reason and surfaced to the cashier - it is never silently dropped, because a deleted row is a sale nobody can audit.
+On reconnect, the outbox is drained in order and each pending sale is sent **unchanged**, original key included. The server's duplicate check turns every repeat into a no-op that returns the original sale. If an item genuinely sold out online while the till was offline, that row is marked failed with the server's reason and shown to the cashier - never silently dropped, because a deleted sale is a sale nobody can audit.
 
-Cache and outbox rows are keyed by tenant subdomain and branch, and wiped on tenant switch, so one tenant's pending sales can never post under another tenant's token.
+Local data is tied to the specific business and shop and wiped when either changes, so one company's pending sales can never be posted under another's account.
 
 The full design - key lifecycle, crash windows, conflict handling and what I would change - is written up in [Selling With the Wi-Fi Down](/blog/offline-first-pos-tauri-sync-outbox).
 
-## The trade-off I accepted
+## The trade-off I accepted, deliberately
 
-**Availability over local accuracy.** Offline stock figures can be wrong, and I chose that deliberately: the alternative was blocking sales whenever the till was uncertain, which is exactly the failure the product exists to prevent. The mitigations are honesty rather than cleverness - a visible offline banner, an explicit failed-sync queue the cashier must resolve, and a fast pull on reconnect.
+**Staying open beats being perfectly accurate.** Offline stock numbers can be briefly wrong, and I chose that on purpose: the alternative was refusing sales whenever the till was uncertain, which is exactly the failure the product exists to prevent.
+
+The mitigations are honesty rather than cleverness - a visible offline indicator, an explicit list of sales that failed to sync which the cashier must resolve, and a fast refresh the moment the connection returns. The shop is never misled about what the system knows.
+
+## The result
+
+- **Sales continue through internet outages**, so revenue depends on the shop being open rather than on the connection being up.
+- **Every offline sale lands exactly once** - no lost takings at close of day, no customer charged twice.
+- **Overselling is prevented at the moment of sale**, not discovered at stock-take.
+- **A new retail customer** joins the existing platform with isolated data and their own branding, no separate installation to maintain.
+- **New staff roles take minutes** to define, and a forgotten permission fails safely closed.
 
 ## What it demonstrates
 
-Four hard problems that have to hold simultaneously: tenant isolation enforced by the database rather than by discipline, authorisation that composes instead of branching on role names, transactional correctness under real concurrency, and a distributed-systems contract - outbox plus idempotency - stretched across a desktop client, a flaky network and a Django service.
+Four hard problems that all have to hold at the same time: customer separation enforced by the database rather than by discipline, permissions that compose instead of branching on job titles, correctness when two people act in the same second, and a reliable agreement between a desktop till, an unreliable network and a server - the kind of work that decides whether retail software is trusted with the money.

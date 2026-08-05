@@ -1,7 +1,7 @@
 ---
 title: NewsCrawl
-tagline: A distributed, multilingual news intelligence system that survives its own workers dying.
-summary: A crash-safe distributed crawler and AI intelligence pipeline for Bangla and English news - lease-based URL frontier on PostgreSQL, four-stage deduplication, Redis Streams processing plane, and pgvector semantic search.
+tagline: Reads the news in Bangla and English all day, removes the duplicates, and answers questions about what it found.
+summary: A system that continuously collects news in two languages, recognises when six outlets have republished the same story, and makes the result searchable by meaning rather than keywords - built so a crashed machine or a failed AI provider delays the work by minutes instead of losing it.
 period: 2025 - Present
 startISO: '2025-06'
 status: live
@@ -25,16 +25,18 @@ stack:
     Grafana,
   ]
 highlights:
-  - Crash-safe, lease-based URL frontier on PostgreSQL using FOR UPDATE SKIP LOCKED, with priority scheduling, exponential backoff and lease reaping for distributed workers.
-  - Four-stage deduplication (URL hash → content hash → SimHash banding → BGE-M3 semantic check) that short-circuits expensive stages and preserves reversible duplicate links.
-  - At-least-once Redis Streams processing plane with consumer groups, delayed retries, dead-letter queues and stale-message reclaim across cleaning → LLM → embedding workers.
-  - Multilingual (Bangla + English) intelligence pipeline with schema-validated LLM extraction, provider fallback, cost tracking and versioned BGE-M3 embeddings served through pgvector.
-  - Hybrid crawl stack - Scrapy HTTP-first with a Playwright fallback - using shared Redis politeness budgets, robots/SSRF guards and conditional recrawl on ETag/304.
+  - Collects news continuously in Bangla and English, so a reader or analyst sees one coherent picture instead of two separate feeds.
+  - Recognises the same story republished by different outlets and shows it once - roughly nine in ten duplicates are caught by checks that cost almost nothing to run.
+  - A machine crashing mid-job costs minutes of delay, not lost work - unfinished jobs return to the queue automatically.
+  - AI spend is tracked per article, so "is this source worth reading?" is a number rather than an opinion.
+  - If one AI provider rate-limits or goes down, the pipeline moves to another instead of stopping.
+  - Search understands meaning, so a question finds the right article even when it uses none of the article's words.
+  - Runs on the database it already had rather than adding a separate queueing service - fewer moving parts, lower running cost.
 metrics:
-  - { value: '4-stage', label: 'dedup pipeline' }
-  - { value: '2', label: 'languages end to end' }
-  - { value: 'SKIP LOCKED', label: 'no external queue' }
-  - { value: '≥1', label: 'delivery, idempotent' }
+  - { value: '~90%', label: 'of duplicates removed at near-zero cost' }
+  - { value: '2 languages', label: 'Bangla and English, one pipeline' }
+  - { value: 'No lost work', label: 'when a machine dies mid-job' }
+  - { value: 'Per-article', label: 'AI cost tracked and visible' }
 links:
   - { label: 'Source', href: 'https://github.com/MusfiqDehan/NewsCrawl-Intelligence-Platform', kind: code }
   - { label: 'Live', href: 'https://newscrawl.musfiqdehan.com', kind: live }
@@ -54,17 +56,25 @@ featured: true
 order: 1
 ---
 
+## In plain terms
+
+NewsCrawl reads the news so a person does not have to. It visits news sites continuously in both Bangla and English, pulls out what each article is actually about, notices when six outlets have published the same story with slightly different wording, and keeps only one copy - with the others linked to it.
+
+The result is searchable by meaning: you can ask about a topic in your own words and find the relevant coverage even if the article never used those words.
+
+**Why this shape of system matters beyond news:** any business that monitors competitors, tracks regulation, watches its own press coverage or ingests supplier feeds has the same three problems - collecting reliably, not paying to process the same thing twice, and finding things later without knowing the exact wording.
+
 ## The problem
 
-News crawling looks like a scraping problem for about a week. Then it becomes a distributed systems problem.
+News crawling looks like a simple data-collection problem for about a week. Then it becomes a distributed systems problem.
 
-The moment more than one worker is fetching, four things go wrong at once. Two workers grab the same URL. A worker dies mid-fetch and its URLs are lost - or worse, locked forever. The same story, republished by six outlets with slightly different wording, enters the index six times. And an LLM call that costs real money gets retried on content that was already processed.
+The moment more than one machine is doing the work, four things go wrong at once. Two machines grab the same article. A machine dies halfway through and its work is either lost or locked away forever. The same story, republished by six outlets, enters the index six times and clutters every result. And an AI call that costs real money gets spent again on content that was already processed.
 
-NewsCrawl is my answer to all four, built as a system I could actually reason about at 2am.
+Each of those has a direct cost - wasted infrastructure, wasted AI budget, and a product that shows the same story six times to a user who wanted one. NewsCrawl is my answer to all four, built as a system I could reason about at 2am.
 
-## Frontier: leases, not locks
+## Work that survives its own workers dying
 
-The scheduler is a PostgreSQL table, not a queue service. Workers claim work with a single statement:
+Instead of adding a separate queueing service, the schedule lives in the main database. A machine claims a batch of work on a **timed lease** - the equivalent of taking a job from the board and writing your name and a return-by time on it.
 
 ```sql
 UPDATE frontier
@@ -82,50 +92,66 @@ WHERE  id IN (
 RETURNING id, url, source_id;
 ```
 
-`FOR UPDATE SKIP LOCKED` is doing the heavy lifting. Two workers running this concurrently never collide - the second simply skips the rows the first has locked and takes the next batch. No Redlock, no external broker, no coordination service to operate.
+Two machines running this at the same instant never collide - the second simply skips whatever the first has already claimed and takes the next batch.
 
-The lease is what makes it crash-safe. A worker that dies never releases anything; a reaper sweeps expired leases back to `ready` with exponential backoff on `next_attempt_at`, so a systematically failing source degrades into slow retries instead of a hot loop. The cost of a hard crash is bounded by one lease interval.
+The lease is what makes it crash-safe. A machine that dies never hands anything back, so a sweeper returns expired leases to the queue and tries them again later - with increasing delays, so a site that is genuinely down degrades into patient retries rather than a hammering loop.
 
-I wrote up the full design in [Leases Over Locks](/blog/lease-based-url-frontier-postgres).
+**Two practical wins from this:** a hard crash costs one lease interval rather than a day of collection, and the architecture stays one system smaller. Not running a separate message broker means one less thing to license, monitor, patch and be woken up by. The full design is in [Leases Over Locks](/blog/lease-based-url-frontier-postgres).
 
-## Deduplication that respects its own cost budget
+## Removing duplicates without paying to compare everything
 
-The naive approach - embed everything, compare everything - is quadratic and expensive. So dedup is a cascade, ordered by cost, and each stage only sees what the previous one couldn't resolve:
+The obvious approach - analyse every article with AI and compare every pair - gets expensive faster than it gets accurate. So duplicate detection is a cascade ordered by cost, and each stage only sees what the previous one could not settle:
 
 | Stage | Catches | Cost |
 | --- | --- | --- |
-| Normalised URL hash | Re-crawls, tracking-param variants | Index lookup |
-| Raw content hash | Byte-identical syndication | Index lookup |
-| SimHash banding | Near-duplicates, edited headlines | Banded lookup |
-| BGE-M3 cosine | Same story, independently written | Vector search |
+| Normalised web address | Re-visits, tracking-link variants | Index lookup |
+| Exact content fingerprint | Byte-identical republication | Index lookup |
+| Near-match fingerprint | Edited headlines, small rewrites | Banded lookup |
+| Meaning comparison | The same story, independently written | Vector search |
 
-Roughly nine in ten duplicates die in the first two stages, which cost a single index lookup each. Only genuinely ambiguous pairs reach the embedding comparison.
+Roughly nine in ten duplicates die in the first two stages, each of which costs a single index lookup. Only genuinely ambiguous pairs ever reach the expensive comparison. **In budget terms: the costly method runs on the small remainder where it actually changes the answer.**
 
-The important design decision: duplicates are **linked, not deleted**. Every suppressed document keeps a pointer to its canonical version and the stage that made the call. When a threshold turns out to be wrong - and thresholds are always wrong at first - the merge is reversible instead of a data-loss incident.
+The important design decision: duplicates are **linked, not deleted**. Every suppressed article keeps a pointer to the version it was merged into and a record of which stage made the call. When a threshold turns out to be wrong - and thresholds are always wrong at first - correcting it is an adjustment rather than a data-loss incident. Reversibility is what makes it safe to tune the system in production.
 
-## The processing plane
+The full method is written up in [Four Stages of Deduplication](/blog/four-stage-deduplication-pipeline).
 
-Cleaning, LLM extraction and embedding run as separate Redis Streams consumer groups. Each stage reads from its own stream, acknowledges on success, and writes to the next.
+## The processing line
 
-At-least-once delivery is the guarantee, so duplicate delivery is a certainty, not an edge case. Every handler is keyed on a deterministic content id and writes with an upsert. Failures get delayed retries with backoff; messages that exhaust their attempts land in a dead-letter stream with the full error context attached. A reclaim pass picks up messages pending longer than the stage's visibility window - the stream equivalent of lease reaping.
+Cleaning, AI extraction and indexing run as separate stages, each reading from its own queue and handing on to the next. Failures retry with growing delays, and anything that exhausts its attempts is parked with the full error attached - visible to a human rather than silently discarded.
 
-## The model layer
+Because the delivery guarantee is "at least once", the same instruction arriving twice is a certainty rather than an edge case. Every stage is written so a repeat produces the same result. A stalled message is picked up again after its window expires, so a stage that dies mid-work does not leave an article stuck forever.
 
-LLM extraction is treated like any other unreliable network dependency:
+The plain-language version: **nothing is quietly lost, and nothing is quietly done twice.** Details in [At-Least-Once Is a Promise You Have to Keep](/blog/at-least-once-redis-streams).
 
-- **Schema-validated output.** Every response is parsed against a declared schema. Invalid output triggers a repair retry, never an unchecked database write.
-- **Provider fallback.** When the primary provider rate-limits, the pipeline degrades to a secondary rather than stalling.
-- **Cost accounting.** Tokens and cost are recorded per call and per document, so "is this source worth crawling?" is a query, not a guess.
-- **Versioned embeddings.** Every vector carries its model version. Re-embedding on a model upgrade is a backfill, not a migration cliff.
+## Treating AI as a supplier, not an oracle
 
-Bangla and English run through the same pipeline. Getting that right meant choosing thresholds that survive very different tokenisation and morphology - BGE-M3 was picked specifically because it holds up across both scripts.
+AI extraction is engineered like any other unreliable external service:
 
-## Fetching politely
+- **Checked before it is trusted.** Every response is validated against a declared structure. Malformed output triggers a correction retry - it is never saved and discovered later by a user.
+- **A second supplier ready.** When the primary provider rate-limits, the pipeline moves to another instead of stalling. Availability stops depending on one vendor's capacity.
+- **Costed per item.** Tokens and spend are recorded per call and per article, so "is this source worth crawling?" is a query rather than a guess - and the monthly AI bill is predictable before it arrives.
+- **Upgradeable without a rebuild.** Every stored meaning-vector records which model produced it, so upgrading the model is a gradual backfill rather than a stop-the-world migration.
 
-Scrapy handles HTTP-first fetching; Playwright is the fallback for sources that only render on the client. Both share a Redis-backed politeness budget keyed per host, so the browser path can't accidentally hammer a site the HTTP path was being careful with.
+Bangla and English run through the same pipeline. Getting that right meant choosing thresholds and a model that survive two very different writing systems - which is what lets one product serve a bilingual audience instead of two half-products.
 
-Every outbound URL passes robots and SSRF guards before a socket opens. Recrawls send conditional headers and treat a `304` as a free confirmation that nothing changed - the cheapest possible crawl.
+More on the guardrails: [Let the Agent Propose, Not Write](/blog/let-the-agent-propose-not-write).
+
+## Collecting politely
+
+Fetching is HTTP-first, with a full browser used only for sites that refuse to work otherwise - browsers are dramatically more expensive to run, so they are a fallback, not a default. Both paths share one per-site rate budget, so the expensive path cannot accidentally hammer a site the cheap path was being careful with.
+
+Every outbound request is checked against the site's own rules and against safety guards before a connection opens. When re-visiting, the system asks "has this changed since I last looked?" and treats "no" as a free confirmation - the cheapest possible visit.
+
+This is reputational as much as technical: a collector that behaves badly gets blocked, and a blocked collector collects nothing.
+
+## The result
+
+- **~90% of duplicate content** is removed by checks that cost an index lookup, keeping the expensive analysis for the cases that need it.
+- **A crashed machine costs minutes**, not a lost day of collection and a manual clean-up.
+- **AI spend is visible per article**, which turns "how much does this cost to run?" into a number.
+- **One provider failing does not stop the product.**
+- **Bangla and English readers** get one coherent picture instead of two disconnected feeds.
 
 ## What it demonstrates
 
-The interesting parts of this project are all failure-mode design: what happens when a worker dies, when a provider rate-limits, when a threshold is wrong, when the same story arrives six times. The happy path was a weekend. Everything since has been making the unhappy paths boring.
+The interesting parts of this project are all failure-mode design: what happens when a machine dies, when a provider rate-limits, when a threshold is wrong, when the same story arrives six times. The happy path was a weekend. Everything since has been making the unhappy paths boring - which is exactly what a business is paying for when it asks for something reliable.

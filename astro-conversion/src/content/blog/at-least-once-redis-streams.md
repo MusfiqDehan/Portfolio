@@ -1,12 +1,12 @@
 ---
 title: 'At-Least-Once Is a Promise You Have to Keep'
-description: Redis Streams consumer groups give you delivery guarantees; they do not give you correctness. What idempotent handlers, delayed retries, dead-letter streams and stale-message reclaim actually look like in production.
+description: 'Retries are what stop a system losing work - and what make it do the same work twice. This is how to get the reliability without the duplicates: handlers safe to re-run, retries that back off, a dead-letter queue you can actually triage, and recovery for messages a crashed worker left behind.'
 pubDate: 2026-05-06
 kicker: Backend
 primaryRole: backend
 motif: stream
 tags: [Redis, Streams, Reliability, Python, Idempotency, Queues]
-readingTime: 9
+readingTime: 10
 relatedProject: newscrawl
 keywords:
   [
@@ -17,6 +17,16 @@ keywords:
     at least once delivery,
     stale message reclaim,
   ]
+---
+
+## The short version
+
+**In everyday terms.** When a computer hands a job to another computer, it can guarantee the job arrives, or it can guarantee the job arrives only once - not both. Every serious queueing system chooses "arrives at least once", which means the same instruction will sometimes be carried out twice. The fix is not a better queue; it is writing each job so that doing it twice produces exactly the same result as doing it once.
+
+**Why a business should care.** This is the machinery that decides whether a retry sends a customer a second invoice, counts a shift twice on a payslip, or quietly drops an order nobody notices until the month-end reconciliation. Get it right and failures become delays. Get it wrong and failures become disputes.
+
+**What follows** is the production detail: idempotent handlers, delayed retries, dead-letter streams and reclaiming stalled messages.
+
 ---
 
 "At-least-once delivery" is written in documentation as a guarantee. Read it again as a warning: **your handler will run more than once on the same message, and the system is telling you in advance so you cannot claim surprise.**

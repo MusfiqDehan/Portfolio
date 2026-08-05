@@ -1,12 +1,12 @@
 ---
 title: 'Leases Over Locks: A Crash-Safe Work Queue in PostgreSQL'
-description: How FOR UPDATE SKIP LOCKED plus expiring leases gives you a distributed, crash-safe work queue without adding a broker to your architecture - with the reaper, backoff and priority scheduling that make it production-grade.
+description: 'How to get a crash-safe job queue out of the database you already run, instead of adding another service to operate, monitor and be woken up by. Workers claim jobs on a timed lease, so a machine dying halfway through costs minutes of delay rather than lost work.'
 pubDate: 2026-06-18
 kicker: Distributed systems
 primaryRole: backend
 motif: frontier
 tags: [PostgreSQL, Distributed Systems, Queues, Python, Concurrency]
-readingTime: 9
+readingTime: 10
 featured: true
 relatedProject: newscrawl
 keywords:
@@ -18,6 +18,18 @@ keywords:
     distributed crawler,
     postgres as a queue,
   ]
+---
+
+## The short version
+
+**In everyday terms.** Any system doing work in the background needs a way to hand jobs out to several machines without two of them grabbing the same job, and without work vanishing if a machine dies mid-task. The usual advice is to install a dedicated queueing product. The approach here uses the database that is already running.
+
+Think of it as a job board where you take a card, write your name on it and a time by which you will be finished. If that time passes with nothing handed back, the card returns to the board automatically and someone else picks it up.
+
+**Why a business should care.** Every additional piece of infrastructure has an ongoing cost: it has to be paid for, kept up to date, backed up, monitored, and understood by whoever is on call at 3am. Removing one from the design is a permanent saving. And because a crash returns work to the queue automatically, nobody spends a morning working out what was lost.
+
+**What follows** is the SQL that makes concurrent claims safe, the recovery process, retry backoff, and an honest list of when you should reach for a real broker instead.
+
 ---
 
 The first thing people tell you when you say "I'm using Postgres as a queue" is that you shouldn't. The second thing, usually, is a suggestion to add RabbitMQ.

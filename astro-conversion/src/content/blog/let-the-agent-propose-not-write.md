@@ -1,12 +1,12 @@
 ---
 title: 'Let the Agent Propose, Not Write'
-description: The single boundary that separates an LLM feature you can point at production data from a demo you cannot - plus schema-validated extraction, provider fallback and cost accounting as engineering concerns rather than prompt concerns.
+description: 'The single boundary that separates an AI feature you can safely point at real customer data from a demo you cannot: the model proposes, the application decides. Plus validated output, provider failover and cost tracking treated as engineering problems rather than prompting problems.'
 pubDate: 2026-01-29
 kicker: AI engineering
 primaryRole: ai
 motif: agent
 tags: [LLM, Agents, Gemini, LangChain, Reliability, Architecture]
-readingTime: 9
+readingTime: 10
 featured: true
 relatedProject: ecamp
 keywords:
@@ -18,6 +18,18 @@ keywords:
     llm cost tracking,
     safe ai tool calling,
   ]
+---
+
+## The short version
+
+**In everyday terms.** AI assistants are impressive right up until they misunderstand something. If a misunderstanding results in a change that has already been made to real records, you do not have a feature - you have a way of generating incidents with a friendly interface.
+
+The fix is a single rule: **the AI is allowed to suggest, never to act.** It prepares a precise, structured request; ordinary software then checks that request against the same permission rules a human would face, and only then carries it out. A misunderstood instruction becomes a rejected suggestion instead of a corrupted customer list.
+
+**Why a business should care.** This is what makes an AI feature launchable rather than permanently stuck in a demo. It also makes the behaviour auditable: every action has a record of what was asked, what was proposed, and what was allowed. Three related concerns get the same treatment - output is validated before it is stored, a second provider takes over when the first fails, and spend is tracked per request so the monthly cost is knowable in advance.
+
+**What follows** is how that boundary is implemented, and what happens at each point it is tested.
+
 ---
 
 The demo is always impressive. You say "add everyone who opened the March campaign to a new segment and tag them warm," and it happens.

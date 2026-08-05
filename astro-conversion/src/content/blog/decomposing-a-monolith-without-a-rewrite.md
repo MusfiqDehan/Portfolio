@@ -1,12 +1,12 @@
 ---
 title: 'Decomposing a Monolith Without a Rewrite'
-description: Seams before services. How to extract modular services from a legacy monolith incrementally - with the data ownership rule, the strangler pattern, and an honest list of what you give up the moment a function call becomes a network call.
+description: 'Splitting a large codebase is usually sold as a rewrite and delivered as a disaster. Here is how to do it piece by piece while the product keeps shipping to customers - plus an honest account of what independent deployment actually costs you in return.'
 pubDate: 2026-07-08
 kicker: Architecture
 primaryRole: software
 motif: mesh
 tags: [Architecture, Microservices, Django, Refactoring, Leadership, Docker]
-readingTime: 10
+readingTime: 11
 featured: true
 keywords:
   [
@@ -17,6 +17,16 @@ keywords:
     data ownership boundary,
     django modularization,
   ]
+---
+
+## The short version
+
+**In everyday terms.** Most business software eventually becomes one large, tangled program where changing anything risks breaking something unrelated. The usual proposal is to rebuild it from scratch. Rebuilds routinely run over time, deliver nothing for a year, and end up reproducing the old bugs. The alternative is to lift out one well-chosen piece at a time while the product keeps running and customers keep getting updates.
+
+**Why a business should care.** The point is not "microservices". The point is that teams stop blocking each other, a busy part of the system can be given more capacity without paying to scale everything, and a failure in one area stops taking the whole product down. If none of those three is your actual pain, splitting up is an expensive answer to a question nobody asked.
+
+**What follows** is how to find the real seams, the data-ownership rule that keeps them honest, and the costs you take on the moment a simple function call becomes a network call.
+
 ---
 
 Every proposal to break up a monolith starts the same way: a diagram with six neat boxes and arrows between them. Every one I have seen fail did so for the same reason - the boxes were drawn around *what the team wished the system looked like*, not around the seams that were actually there.

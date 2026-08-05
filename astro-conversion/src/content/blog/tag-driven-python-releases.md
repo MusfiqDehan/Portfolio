@@ -1,12 +1,12 @@
 ---
 title: 'A Release Should Be One Git Tag'
-description: Every manual step in a release is a step someone will skip at 11pm. How tag-driven CI, generated changelogs, semantic versioning and Poetry lockfiles turned publishing a Python package into a single command.
+description: 'Every manual step in a release is a step somebody skips at 11pm - and the skipped step is the one customers find. How a forty-minute checklist became one command, with version numbers, release notes, builds and publishing all produced by automation.'
 pubDate: 2025-12-11
 kicker: Engineering practice
 primaryRole: software
 motif: package
 tags: [Python, Poetry, GitHub Actions, CI/CD, Open Source, Versioning]
-readingTime: 8
+readingTime: 9
 relatedProject: Data Preprocessors
 keywords:
   [
@@ -17,6 +17,18 @@ keywords:
     conventional commits changelog,
     trusted publishing pypi,
   ]
+---
+
+## The short version
+
+**In everyday terms.** Releasing software used to mean a checklist: update the version number in two places, write the release notes, build it, upload it, tag it. Every item on that list is something a tired person will eventually skip, and the skipped item is discovered by users.
+
+Now the whole release is one command. Everything else - tests, version number, release notes, packaging, publishing to three places - is produced automatically from the work that was already done.
+
+**Why a business should care.** Releases that are painful get postponed, and postponed releases arrive as large risky batches instead of small safe ones. Making a release cheap is what lets fixes reach customers the same week they are written. Automatic version numbering also tells users whether an update is routine or risky, which is precisely what a customer needs to know before accepting it.
+
+**What follows** is the pipeline itself, and why the same machinery is what a production deployment needs.
+
 ---
 
 The first release of [Data Preprocessors](/projects/Data Preprocessors) took me about forty minutes. Bump the version in `pyproject.toml`. Remember to bump it in `__init__.py` too. Write the changelog. Build. Realise the build included a stale artefact from last time. Clean. Rebuild. Upload. Tag the commit. Push the tag.

@@ -1,12 +1,12 @@
 ---
 title: 'Four Stages of Deduplication: Spend Your Compute Where It Matters'
-description: A cost-ordered cascade - URL hash, content hash, SimHash banding, then BGE-M3 semantic comparison - that kills the vast majority of duplicates with an index lookup and reserves embeddings for genuinely ambiguous pairs.
+description: 'The expensive way to find duplicates is to compare everything using AI. Ordering the checks cheapest-first removes roughly nine in ten duplicates with a simple lookup and saves the costly comparison for the small remainder - the same quality of result, at a fraction of the running cost.'
 pubDate: 2026-05-27
 kicker: AI engineering
 primaryRole: ai
 motif: dedupe
 tags: [Deduplication, SimHash, Embeddings, pgvector, Multilingual NLP, PostgreSQL]
-readingTime: 10
+readingTime: 11
 featured: true
 relatedProject: newscrawl
 keywords:
@@ -18,6 +18,18 @@ keywords:
     content deduplication pipeline,
     multilingual dedup,
   ]
+---
+
+## The short version
+
+**In everyday terms.** When you collect content from many sources, the same item shows up again and again in slightly different wording. Removing the repeats is easy to do badly: comparing everything against everything using AI works, but the cost grows far faster than the collection does.
+
+**Why a business should care.** This is a direct line on the infrastructure bill, and a direct line on product quality. Cheap checks - has this exact web address been seen, is this text byte-for-byte identical - catch the overwhelming majority for the price of a database lookup. The expensive comparison then runs only where it can actually change the answer. The same principle applies far beyond duplicates: it is how you keep AI features affordable at scale.
+
+**One decision worth stealing:** duplicates are linked, never deleted. When a threshold turns out to be wrong - and the first one always is - correcting it is an adjustment rather than a data-loss incident.
+
+**What follows** is the four-stage cascade in detail, with the thresholds and the failure modes.
+
 ---
 
 Ask someone to deduplicate a document corpus today and there's a good chance the answer is "embed everything and cluster." It works. It also costs more than it needs to by a factor I find hard to justify, and it fails in a specific, embarrassing way: it will happily decide that two different match reports about two different football games are the same story, because in embedding space they nearly are.

@@ -4,9 +4,9 @@ export const SITE = {
 	shortName: 'Musfiq',
 	handle: 'musfiqdehan',
 	title: 'Md. Musfiqur Rahaman - Full Stack, Backend, AI & DevOps Engineer',
-	tagline: 'I design and operate the systems behind the product.',
+	tagline: 'I build software that keeps working when the business depends on it.',
 	description:
-		'Md. Musfiqur Rahaman is a Full Stack Software Engineer in Dhaka, Bangladesh with 3+ years building multi-tenant SaaS, distributed crawlers and AI pipelines with Python, Django, FastAPI, PostgreSQL, Redis, Docker and AWS.',
+		'Md. Musfiqur Rahaman is a Senior Full Stack Software Engineer in Dhaka, Bangladesh. He builds SaaS platforms that serve 10,000+ daily users without downtime, sell offline when the internet drops, and onboard a new customer in a pipeline run instead of a working day - using Python, Django, FastAPI, PostgreSQL, Redis, Docker and AWS.',
 	locale: 'en_US',
 	lang: 'en',
 	themeColor: '#070B14',
@@ -22,7 +22,7 @@ export const CONTACT = {
 	country: 'Bangladesh',
 	countryCode: 'BD',
 	timezone: 'Asia/Dhaka (UTC+6)',
-	availability: 'Open to Software / Backend / DevOps / AI Engineering conversations',
+	availability: 'Open to work - backend, platform, AI and full stack engineering',
 } as const;
 
 export type SocialLink = {
@@ -50,11 +50,11 @@ export type NavItem = {
 };
 
 export const NAV: NavItem[] = [
-	{ label: 'Home', href: '/', hint: 'The system at a glance', icon: 'home' },
-	{ label: 'Work', href: '/projects', hint: 'Systems I designed and shipped', icon: 'briefcase' },
-	{ label: 'About', href: '/about', hint: 'How I got here', icon: 'user' },
-	{ label: 'Resume', href: '/resume', hint: 'Roles, stack, education', icon: 'book', short: 'CV' },
-	{ label: 'Writing', href: '/blog', hint: 'Engineering notes', icon: 'pen' },
+	{ label: 'Home', href: '/', hint: 'What I build, and what it changes', icon: 'home' },
+	{ label: 'Work', href: '/projects', hint: 'The problem, the fix, the result', icon: 'briefcase' },
+	{ label: 'About', href: '/about', hint: 'How I work, and why', icon: 'user' },
+	{ label: 'Resume', href: '/resume', hint: 'Experience, skills, education', icon: 'book', short: 'CV' },
+	{ label: 'Writing', href: '/blog', hint: 'Lessons paid for in production', icon: 'pen' },
 	{ label: 'Contact', href: '/contact', hint: 'Start a conversation', icon: 'mail' },
 ];
 

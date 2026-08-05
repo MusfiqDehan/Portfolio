@@ -23,7 +23,7 @@ const totalMinutes = posts.reduce((sum, p) => sum + p.data.readingTime, 0);
 
 const title = 'Writing - engineering notes on systems that have to stay up';
 const description =
-	'Long-form engineering write-ups by Md. Musfiqur Rahaman: PostgreSQL work queues with SKIP LOCKED, Redis Streams delivery guarantees, schema-per-tenant multi-tenancy, offline-first sync with idempotent replay, deduplication pipelines, LLM guardrails, zero-downtime blue-green deploys and release automation.';
+	'Engineering write-ups by Md. Musfiqur Rahaman, each opening with a plain-language explanation of the problem and what it costs a business, then going deep: crash-safe job queues in PostgreSQL, delivery guarantees that never double-charge, keeping customer data separate by design, selling offline and reconciling exactly once, cutting AI costs by ordering checks cheapest-first, safe AI guardrails, zero-downtime deploys and one-command releases.';
 
 const jsonLd = graph([
 	personSchema(),
@@ -60,8 +60,8 @@ const jsonLd = graph([
 		<div class="container container--wide">
 			<SectionHead
 				index="Writing"
-				title="Notes from inside the systems"
-				lede="No tutorials on things I have not run. Every article here comes out of a decision I had to make, defend, and then live with in production."
+				title="Lessons that cost something to learn"
+				lede="No tutorials on things I have not run. Every article comes out of a decision I had to make, defend and then live with in production - and every one starts with a plain-language summary of the problem and why it costs money, before the technical detail begins."
 				level={1}
 			/>
 

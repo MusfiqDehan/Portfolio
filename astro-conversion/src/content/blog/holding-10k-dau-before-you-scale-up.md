@@ -1,12 +1,12 @@
 ---
 title: 'Holding 10k Daily Users Before You Buy a Bigger Server'
-description: Connection exhaustion, N+1 queries, missing composite indexes and recomputed dashboards - the four things that actually limited a Django SaaS, and why PgBouncer came before hardware.
+description: 'A platform went from a few hundred to 10,000+ daily users without a bigger server. Four fixes did all the work - and buying hardware first would have hidden every one of them while the monthly bill kept growing.'
 pubDate: 2026-03-19
 kicker: DevOps
 primaryRole: devops
 motif: pool
 tags: [PostgreSQL, PgBouncer, Django, Performance, Redis, Deployment]
-readingTime: 10
+readingTime: 11
 relatedProject: fitssort
 keywords:
   [
@@ -17,6 +17,18 @@ keywords:
     zero downtime deploy,
     scaling django saas,
   ]
+---
+
+## The short version
+
+**In everyday terms.** When software gets slow, the reflex is to rent a bigger machine. It usually works for a few months, costs more every month afterwards, and teaches you nothing about why it was slow - so you do it again next quarter.
+
+**Why a business should care.** This platform absorbed roughly twenty times the users on the same hardware. Four causes were responsible, and none of them was a genuine shortage of computing power: a self-inflicted limit on database connections, reports asking the database a thousand small questions instead of one, missing indexes on exactly the search everybody performs, and dashboard figures being recalculated from scratch on every page view.
+
+**The lesson for anyone approving an infrastructure budget:** "we need a bigger server" is sometimes true, but it is worth asking which of these four it is first. Each was a day of work that has kept paying every month since.
+
+**What follows** is the diagnosis and fix for each, in the order they mattered.
+
 ---
 
 The instinct when a platform slows down is to make the server bigger. It works, briefly, and it teaches you nothing - which means you will be doing it again next quarter.
