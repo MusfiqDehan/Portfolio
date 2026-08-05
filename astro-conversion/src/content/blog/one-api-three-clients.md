@@ -1,12 +1,12 @@
 ---
 title: 'One API, Three Clients: A Dashboard, a Phone and a Turnstile'
-description: What changes when the same backend has to serve a React dashboard, a React Native app and a biometric device on a gym LAN - untrusted clocks, offline buffers, and why the hardware client reshaped the API contract.
+description: 'What changes when one backend must serve a web dashboard, a phone app, and a fingerprint terminal that cannot be updated, cannot be trusted about time and is usually offline. The most awkward client turned out to be the best specification the API ever got.'
 pubDate: 2026-02-24
 kicker: Full stack
 primaryRole: fullstack
 motif: device
 tags: [API Design, Django, React Native, IoT, Offline Sync, WebSocket]
-readingTime: 9
+readingTime: 10
 relatedProject: fitssort
 keywords:
   [
@@ -17,6 +17,16 @@ keywords:
     react native api contract,
     lan agent bridge,
   ]
+---
+
+## The short version
+
+**In everyday terms.** Most software is designed for one kind of user on one kind of screen. This system serves three at once: a manager on a dashboard, a member on a phone, and a fingerprint reader on a wall. The reader is the difficult one - it cannot be updated, its clock is often wrong, and it spends real portions of the day disconnected.
+
+**Why a business should care.** Designing for the most constrained client made the whole product better. Because the device might send the same event twice, every write became safe to repeat - which also protects the phone app when a member taps a button twice on a bad connection. Because the device cannot be updated, the system can only add to its interface and never remove, which means old versions of the mobile app keep working after a release. The awkward client paid for reliability everywhere else.
+
+**What follows** is the concrete design: the three clients' conflicting assumptions, why the hardware reshaped the contract, and how untrusted clocks are handled.
+
 ---
 
 Most API design advice assumes one consumer: a web frontend built by the same team, in the same sprint, deployable at the same moment.
