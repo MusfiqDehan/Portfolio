@@ -30,31 +30,31 @@ export const ROLES: Role[] = [
 		accent: '#8B5CF6',
 		accentSoft: 'rgba(139, 92, 246, 0.16)',
 		glyph: 'layers',
-		headline: 'One person, the whole vertical slice.',
+		headline: 'One engineer, from the idea to the thing customers use.',
 		summary:
-			'I take a feature from an ambiguous requirement to a deployed, observable slice - schema, API, UI state, background jobs and the release that carries it. Three products in production, two of them multi-tenant SaaS with a web app and a mobile client on the same API.',
+			'Give me a business problem described in plain language and I hand back a working, deployed feature - the database behind it, the interface people click, the automation that runs overnight, and the release that puts it live. Fewer hand-offs means fewer misunderstandings and a shorter path from decision to revenue. Four products in production, three of them serving several customer companies from one system.',
 		nodes: ['client', 'edge', 'api', 'db'],
 		capabilities: [
 			{
-				title: 'Product-shaped API design',
+				title: 'Interfaces built around the business, not the database',
 				detail:
-					'RESTful resources modelled on the domain, not the ORM - versioned, paginated, permission-aware, and documented well enough that the frontend team never has to read my code.',
+					'I model the product the way the people running it describe it, so a request like "let branch managers see last month, not last year" is a small change rather than a rewrite. The API is versioned, documented and permission-aware, so other teams build on it without waiting on me.',
 			},
 			{
-				title: 'React & Next.js front ends on my own contracts',
+				title: 'Web and mobile from one codebase-side contract',
 				detail:
-					'Dashboards, onboarding flows and admin surfaces in React, Next.js and React Native, wired to WebSocket channels for live state instead of polling.',
+					'Dashboards, onboarding flows and admin screens in React, Next.js and React Native - one backend serving all of them. Half the maintenance cost, and no drift where the app tells a customer something different from the website.',
 			},
 			{
-				title: 'Requirement → architecture → delivery',
+				title: 'Requirement to release, with nothing lost in between',
 				detail:
-					'I sit in the requirements conversation, translate it into a data model and a delivery plan, then own it end to end. That loop is why I lead junior engineers today.',
+					'I sit in the requirements conversation, turn it into a data model and a delivery plan, then stay responsible for it in production. Being in that loop end to end is why I now lead junior engineers through the same process.',
 			},
 		],
 		proof: [
-			{ metric: '3', label: 'production platforms owned end to end' },
-			{ metric: 'Web + Mobile', label: 'clients served from one Django API', project: 'fitssort' },
-			{ metric: '10k+', label: 'daily active users supported', project: 'fitssort' },
+			{ metric: '4', label: 'products taken from idea to live customers' },
+			{ metric: '1 API', label: 'serving web, mobile and hardware alike', project: 'fitssort' },
+			{ metric: '10k+', label: 'people using it every day', project: 'fitssort' },
 		],
 		stack: ['Django', 'DRF', 'FastAPI', 'React', 'Next.js', 'React Native', 'TypeScript', 'PostgreSQL', 'WebSocket'],
 	},
@@ -65,36 +65,36 @@ export const ROLES: Role[] = [
 		accent: '#22D3EE',
 		accentSoft: 'rgba(34, 211, 238, 0.16)',
 		glyph: 'server',
-		headline: 'Correctness under concurrency is the whole job.',
+		headline: 'The part nobody sees, and nobody forgives when it is wrong.',
 		summary:
-			'Most of my hardest work lives below the API: lease-based work queues, at-least-once stream processing, schema-per-tenant isolation, and the transactional edges where those meet. I reach for Postgres primitives before I reach for another service.',
+			'Sales figures, attendance records, stock counts, payments - these are the numbers a business argues about. My job is making sure they are right when two people act at the same second, when a server dies halfway through a job, and when the same instruction arrives twice. Customers never notice this work; they only notice its absence.',
 		nodes: ['api', 'queue', 'worker', 'db', 'cache'],
 		capabilities: [
 			{
-				title: 'Distributed work coordination',
+				title: 'Work that finishes even when a server does not',
 				detail:
-					'A crash-safe URL frontier on PostgreSQL using FOR UPDATE SKIP LOCKED - priority scheduling, exponential backoff, lease expiry and reaping, so a worker dying mid-fetch costs one lease instead of the queue.',
+					'Jobs are claimed on a timed lease instead of being handed out and forgotten. If the machine processing one crashes, the job returns to the queue automatically and another picks it up. The business impact: a crash costs a few minutes of delay, not a lost day of processing and a manual clean-up.',
 			},
 			{
-				title: 'At-least-once messaging that actually holds',
+				title: 'Nothing processed twice, nothing quietly lost',
 				detail:
-					'Redis Streams with consumer groups, delayed retries, dead-letter queues and stale-message reclaim across cleaning → LLM → embedding stages. Idempotent handlers, because at-least-once means duplicates are a certainty.',
+					'Every step in a pipeline retries on failure, backs off when a source is struggling, and parks whatever it truly cannot handle where a human can see it. Each step is written so a repeated message produces the same result - which is why a retry never double-charges a customer or double-counts a shift.',
 			},
 			{
-				title: 'Multi-tenant data isolation',
+				title: 'One customer can never see another customer',
 				detail:
-					'Schema-per-tenant Postgres with custom domains, plus branch-level scoping inside each tenant and RBAC that resolves against plan, role and resource together.',
+					'Each client company gets its own isolated database schema and its own domain, with per-branch access inside it. Isolation is enforced by the database rather than by a filter a developer has to remember - so the worst kind of incident in shared software becomes structurally impossible rather than merely unlikely.',
 			},
 			{
-				title: 'Integration surface',
+				title: 'Payment and vendor integrations that stay swappable',
 				detail:
-					'SSLCommerz, Stripe, Twilio, Google OAuth, AWS SES webhooks and ZKTeco biometric hardware - each behind an interface so the vendor stays swappable.',
+					'SSLCommerz, Stripe, Twilio, Google OAuth, AWS SES and ZKTeco biometric hardware, each behind a common interface. Changing provider - for price, coverage or an outage - is a configuration change instead of a project.',
 			},
 		],
 		proof: [
-			{ metric: 'SKIP LOCKED', label: 'lease-based frontier, no external queue', project: 'newscrawl' },
-			{ metric: '4-stage', label: 'deduplication pipeline that short-circuits', project: 'newscrawl' },
-			{ metric: 'Schema/tenant', label: 'isolation with custom domains', project: 'fitssort' },
+			{ metric: 'No lost work', label: 'when a worker crashes mid-job', project: 'newscrawl' },
+			{ metric: '~90%', label: 'of duplicate content removed at near-zero cost', project: 'newscrawl' },
+			{ metric: 'Structural', label: 'customer isolation, enforced by the database', project: 'fitssort' },
 		],
 		stack: ['Python', 'Django', 'DRF', 'FastAPI', 'PostgreSQL', 'Redis Streams', 'Celery', 'RabbitMQ', 'pgvector', 'WebSocket'],
 	},
@@ -105,41 +105,41 @@ export const ROLES: Role[] = [
 		accent: '#F472B6',
 		accentSoft: 'rgba(244, 114, 182, 0.16)',
 		glyph: 'spark',
-		headline: 'LLMs are unreliable subsystems. I engineer around that.',
+		headline: 'AI features you can safely point at real customer data.',
 		summary:
-			'My NLP background is academic - a Bengali↔English word alignment thesis on multilingual BERT - but my LLM work is operational: schema-validated extraction, provider fallback, cost tracking, versioned embeddings and semantic search that has to answer in production latency.',
+			'Most AI demos work once and fall over in production, because a language model is confident even when it is wrong. I build the boundary around it: the model suggests, the application checks and decides. That is the difference between a feature a company can actually launch and one that stays a prototype. My research background is NLP - a Bengali–English word alignment thesis - and my production work is making models behave like dependable software.',
 		nodes: ['worker', 'llm', 'vector', 'db'],
 		capabilities: [
 			{
-				title: 'Schema-validated extraction',
+				title: 'The model proposes; the application decides',
 				detail:
-					'Every model call returns against a declared schema. Invalid output is a retry with repair context, not a 500 - and never an unchecked write to the database.',
+					'An AI assistant can read a request like "tag everyone who opened the March campaign as warm" and prepare the change - but it never writes to the database itself. The application validates the proposal and applies the same permission rules a human would face. A misunderstood instruction becomes a rejected suggestion, not a corrupted customer list.',
 			},
 			{
-				title: 'Provider fallback & cost accounting',
+				title: 'Output that is checked before it is trusted',
 				detail:
-					'Multi-provider routing with automatic failover and per-call token/cost tracking, so a rate limit degrades quality instead of taking the pipeline down.',
+					'Every model response is validated against a declared structure. Anything malformed is retried with correction rather than saved and discovered later by a customer. Bad AI output stops at the door instead of quietly polluting reports.',
 			},
 			{
-				title: 'Semantic search on pgvector',
+				title: 'One provider failing does not stop the product',
 				detail:
-					'Versioned BGE-M3 embeddings served through pgvector, with SimHash banding in front so the expensive semantic comparison only runs on genuine near-duplicates.',
+					'Model calls route across multiple providers with automatic failover, so a rate limit or outage slows the pipeline instead of taking the feature offline. Token spend is recorded per call and per document, so "what does this feature cost us per month?" is a query rather than a guess.',
 			},
 			{
-				title: 'Agentic interfaces with guardrails',
+				title: 'Search that understands meaning, not just keywords',
 				detail:
-					'Gemini-powered contact management driven by natural language and voice, where the agent proposes structured operations and the application layer validates and executes them.',
+					'Semantic search over stored content, with cheap filters in front so the expensive comparison only runs where it can change the answer. Users find the right item when they do not know the exact words; the infrastructure bill stays flat.',
 			},
 			{
-				title: 'Multilingual by design',
+				title: 'Bangla and English in the same pipeline',
 				detail:
-					'Bangla and English through the same pipeline - tokenisation, dedup thresholds and embeddings all chosen to survive script and morphology differences.',
+					'One system handling both languages end to end - extraction, duplicate detection and search - which matters for any product serving a market where customers switch scripts mid-sentence.',
 			},
 		],
 		proof: [
-			{ metric: 'BGE-M3', label: 'versioned embeddings + pgvector search', project: 'newscrawl' },
-			{ metric: 'Bangla + EN', label: 'multilingual extraction pipeline', project: 'newscrawl' },
-			{ metric: 'Gemini', label: 'agentic contact management', project: 'ecamp' },
+			{ metric: 'Never writes', label: 'the AI proposes, the app authorises', project: 'ecamp' },
+			{ metric: '2 languages', label: 'through one pipeline, Bangla and English', project: 'newscrawl' },
+			{ metric: 'Per-call', label: 'AI cost tracked, so spend is predictable', project: 'newscrawl' },
 		],
 		stack: ['LangChain', 'LangGraph', 'CrewAI', 'Gemini API', 'Ollama', 'BGE-M3', 'pgvector', 'Scikit-learn', 'Pandas', 'NumPy'],
 	},
@@ -150,40 +150,41 @@ export const ROLES: Role[] = [
 		accent: '#FBBF24',
 		accentSoft: 'rgba(251, 191, 36, 0.16)',
 		glyph: 'infra',
-		headline: 'If I built it, I can deploy it, watch it and roll it back.',
+		headline: 'Release on a Tuesday afternoon, not at midnight.',
 		summary:
-			'I own the path from a merged commit to a running container behind Traefik and Cloudflare - multi-tenant provisioning included. Zero-downtime is a deployment property I design for, not a thing I hope for.',
+			'Teams postpone releases because releases hurt - the site blinks, someone has to babysit it, and rolling back is a panic. I remove that cost. New versions go out while customers keep using the product, a bad build never receives traffic, and going back to the previous version is one command. Shipping stops being an event and becomes a habit, which is how features reach customers faster.',
 		nodes: ['edge', 'cache', 'api', 'worker', 'obs'],
 		capabilities: [
 			{
-				title: 'Multi-tenant CI/CD',
+				title: 'Releases customers never notice',
 				detail:
-					'GitHub Actions pipelines that provision, migrate and release per tenant across VPS, AWS and other cloud targets - so onboarding a customer is a pipeline run, not an afternoon.',
+					'The new version starts and proves itself healthy before a single user is sent to it; the old one is retired only afterwards. No maintenance windows, no 502 errors, no out-of-hours deployments - and a rollback is redeploying the previous version, deliberately boring.',
 			},
 			{
-				title: 'Zero-downtime releases',
+				title: 'A new customer live in a pipeline run, not a working day',
 				detail:
-					'Rolling container swaps behind Traefik and Nginx with health gating, so a bad build never becomes a bad request.',
+					'Automated pipelines provision, migrate and release each customer environment across VPS, AWS and other clouds. Onboarding stops competing with engineering time, which makes selling to the next customer cheaper than selling to the last one.',
 			},
 			{
-				title: 'Capacity engineering',
+				title: 'More users on the hardware you already pay for',
 				detail:
-					'PgBouncer for connection pressure, Redis for read amplification and hot state, and query-level work before hardware - 10k+ DAU held without over-provisioning.',
+					'Connection pooling, caching and query work come before bigger servers. On one platform that carried growth to 10,000+ daily users without an infrastructure upgrade - the cheapest capacity is the capacity you stop wasting.',
 			},
 			{
-				title: 'Observability',
-				detail: 'Prometheus and Grafana wired to the queue depths and stage latencies that actually predict incidents.',
+				title: 'Problems found before customers report them',
+				detail:
+					'Dashboards track the few numbers that actually predict an incident - queue backlog, stage latency, error rates. The team hears about a slowdown from a chart, not from a support ticket or an angry tweet.',
 			},
 			{
-				title: 'Release automation for packages',
+				title: 'Shipping software as a one-command job',
 				detail:
-					'Tag-driven semantic versioning with generated changelogs, publishing to PyPI, GitHub Packages and Docker Hub from one workflow.',
+					'Tagging a release triggers everything else: tests, version numbering, changelog, and publishing to every distribution channel. Nothing depends on someone remembering a step at 11pm.',
 			},
 		],
 		proof: [
-			{ metric: 'Zero-downtime', label: 'deploys behind Traefik + Nginx', project: 'fitssort' },
-			{ metric: 'Multi-tenant', label: 'CI/CD provisioning pipelines' },
-			{ metric: 'Prometheus', label: 'metrics on every pipeline stage', project: 'newscrawl' },
+			{ metric: '0s', label: 'downtime during a release', project: 'fitssort' },
+			{ metric: '1 pipeline run', label: 'to stand up a new customer environment' },
+			{ metric: 'Before support', label: 'incidents caught by dashboards first', project: 'newscrawl' },
 		],
 		stack: ['Docker', 'GitHub Actions', 'Traefik', 'Nginx', 'Cloudflare', 'AWS', 'Redis', 'PgBouncer', 'Prometheus', 'Grafana', 'Linux', 'Bash'],
 	},
@@ -194,36 +195,36 @@ export const ROLES: Role[] = [
 		accent: '#A3E635',
 		accentSoft: 'rgba(163, 230, 53, 0.16)',
 		glyph: 'craft',
-		headline: 'The part that outlives the sprint.',
+		headline: 'Work that still makes sense after I have left the room.',
 		summary:
-			'Reusable abstractions, written-down architecture, tests where they earn their keep, and mentoring so decisions survive me. A Master\'s in IT alongside full-time delivery, and an open-source package on PyPI that forced me to take versioning seriously.',
+			'Software gets expensive when only one person understands it. I build so the opposite is true: shared building blocks that make the fifth feature cheaper than the first, architecture written down where the team can read it, and juniors coached until they can make the decision without me. The commercial version of that sentence is lower key-person risk and a shorter ramp-up for every new hire.',
 		nodes: ['client', 'api', 'worker', 'db', 'obs'],
 		capabilities: [
 			{
-				title: 'Abstractions that get reused',
+				title: 'The fifth feature costs less than the first',
 				detail:
-					'Shared components and common layers extracted across projects - the reason feature three in a codebase costs less than feature one.',
+					'Shared components and common layers extracted across projects, so each new requirement reuses proven parts instead of adding another variation to maintain. Delivery gets faster over the life of a product rather than slower.',
 			},
 			{
-				title: 'Technical leadership',
+				title: 'Growing the engineers around me',
 				detail:
-					'Leading junior engineers, reviewing designs before code, and running knowledge-sharing so the architecture lives in more than one head.',
+					'Leading junior developers, reviewing designs before code is written, and running knowledge-sharing sessions - so good decisions get repeated by the team instead of re-explained by me.',
 			},
 			{
-				title: 'Documentation as infrastructure',
+				title: 'Documentation that removes the bus factor',
 				detail:
-					'Architecture docs and decision records maintained alongside the code - onboarding time is a measurable engineering output.',
+					'Architecture notes and decision records kept next to the code. A new engineer becomes productive in days rather than weeks, and nobody has to reverse-engineer why something was built the way it was.',
 			},
 			{
-				title: 'Open source discipline',
+				title: 'Open source held to a public standard',
 				detail:
-					'Data Preprocessors on PyPI: semantic versioning, automated changelogs, reproducible Poetry builds, published to three registries.',
+					'Data Preprocessors on PyPI: strict versioning, automatic changelogs and reproducible builds, published to three channels. When strangers depend on your code, sloppy releases become other people\'s outages - a discipline I now apply to internal systems too.',
 			},
 		],
 		proof: [
-			{ metric: 'PyPI', label: 'published open-source package', project: 'Data Preprocessors' },
+			{ metric: 'Public', label: 'package other developers install and rely on', project: 'Data Preprocessors' },
 			{ metric: 'Mentoring', label: 'junior engineers across two companies' },
-			{ metric: "Master's", label: 'in IT, University of Dhaka' },
+			{ metric: "Master's", label: 'in IT while shipping full time, University of Dhaka' },
 		],
 		stack: ['Python', 'TypeScript', 'C++', 'Git', 'TDD', 'Agile', 'SDLC', 'Poetry', 'Jira', 'GitHub Projects'],
 	},
