@@ -6,24 +6,28 @@ import { graph, personSchema, websiteSchema, breadcrumbSchema, faqSchema } from 
 
 const title = 'Contact - start a conversation about backend, platform or AI work';
 const description =
-	'Get in touch with Md. Musfiqur Rahaman, Senior Full Stack Software Engineer in Dhaka, Bangladesh. Open to senior backend, platform and AI engineering roles, full time or contract.';
+	'Get in touch with Md. Musfiqur Rahaman, Senior Full Stack Software Engineer in Dhaka, Bangladesh. Open to senior backend, platform, AI and full stack engineering, full time or contract. Tell him what the system does and where it hurts, and expect a concrete answer within a day.';
 
 const faqs = [
 	{
 		q: 'What kind of work are you looking for?',
-		a: 'Senior backend, platform or AI engineering - full time or contract. The systems I do my best work on are the ones with real concurrency, multi-tenancy or delivery-guarantee problems underneath them.',
+		a: 'Senior backend, platform, AI or full stack engineering - full time or contract. I do my best work on products where being wrong is expensive: money moving, stock counted, hours recorded, or many customer companies sharing one platform.',
 	},
 	{
 		q: 'Do you work with distributed teams?',
-		a: 'Yes. I am based in Dhaka on UTC+6 and work regularly with teams across Asia, Europe and North America. I overlap comfortably with European mornings and Asian working hours.',
+		a: 'Yes. I am based in Dhaka on UTC+6 and work regularly with teams across Asia, Europe and North America. I overlap comfortably with European mornings and the full Asian working day, and I have been doing it for most of my career.',
 	},
 	{
 		q: 'How quickly do you reply?',
 		a: 'Usually within a day. Email is the most reliable way to reach me.',
 	},
 	{
+		q: 'I am not technical. Can you explain what you would do?',
+		a: 'Yes - that is most of the job. Every case study and article on this site opens with a plain-language summary of the problem and why it costs money, before any technical detail. I would talk to you the same way.',
+	},
+	{
 		q: 'Can you share more about work under NDA?',
-		a: 'I can walk through the architecture and the decisions in a conversation, without the client-identifying detail. Most of what is interesting about a system is not confidential.',
+		a: 'Yes. I can walk through the architecture, the decisions and the outcomes in a conversation without any client-identifying detail. Most of what is interesting about a system is not the part that is confidential.',
 	},
 ];
 
@@ -43,7 +47,7 @@ const channels = [
 		label: 'Email',
 		value: CONTACT.email,
 		href: `mailto:${CONTACT.email}`,
-		note: 'Best for anything substantial. I read every message.',
+		note: 'Best for anything substantial. I read every message and reply to all of them.',
 		primary: true,
 	},
 	{
@@ -51,14 +55,14 @@ const channels = [
 		label: 'LinkedIn',
 		value: 'in/musfiqdehan',
 		href: 'https://linkedin.com/in/musfiqdehan',
-		note: 'Fine for a first hello or a role you want to sound out.',
+		note: 'Fine for a first hello, or a role you want to sound out before committing.',
 	},
 	{
 		icon: 'github' as const,
 		label: 'GitHub',
 		value: '@musfiqdehan',
 		href: 'https://github.com/musfiqdehan',
-		note: 'Code, packages and the occasional issue thread.',
+		note: 'The code itself, plus packages other developers install.',
 	},
 	{
 		icon: 'phone' as const,
@@ -70,9 +74,9 @@ const channels = [
 ];
 
 const brief = [
-	'What the system does, and who depends on it',
-	'The part that is currently painful',
-	'Stack and rough scale - users, requests, data volume',
+	'What the system does, and who depends on it working',
+	'The part that currently hurts - and roughly what it costs you',
+	'Rough scale: how many users, how much data, how fast it is growing',
 	'Timeline, and whether this is contract or permanent',
 ];
 ---
@@ -95,10 +99,11 @@ const brief = [
 			<div class="contact-hero">
 				<div>
 					<span class="section-head__index">Contact</span>
-					<h1 class="contact-hero__title">Tell me what has to stay up.</h1>
+					<h1 class="contact-hero__title">Tell me what has to stay up, and what it costs when it does not.</h1>
 					<p class="contact-hero__lede">
-						{CONTACT.availability}. Contract or permanent, and I am comfortable working across time zones - I have
-						been doing it for most of my career.
+						{CONTACT.availability}. Contract or permanent. Describe the problem in whatever language you use for it -
+						business or technical - and I will answer in the same one. I work across time zones and have done for
+						most of my career.
 					</p>
 					<p class="contact-hero__status">
 						<span class="contact-hero__dot" aria-hidden="true"></span>
@@ -149,8 +154,9 @@ const brief = [
 					<span class="label label--accent">Makes my reply useful</span>
 					<h2>Four lines is plenty</h2>
 					<p>
-						You do not need a formal brief. If your message covers these, I can usually tell you something concrete
-						straight away instead of asking three rounds of questions.
+						You do not need a formal brief, and you do not need to write it in technical language. If your message
+						covers these four things, I can usually tell you something concrete straight away instead of asking
+						three rounds of questions.
 					</p>
 					<ol class="brief__list">
 						{brief.map((b) => <li>{b}</li>)}
