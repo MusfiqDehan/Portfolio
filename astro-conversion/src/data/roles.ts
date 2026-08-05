@@ -27,8 +27,8 @@ export const ROLES: Role[] = [
 		id: 'fullstack',
 		label: 'Full Stack Software Engineer',
 		short: 'Full Stack',
-		accent: '#8B5CF6',
-		accentSoft: 'rgba(139, 92, 246, 0.16)',
+		accent: '#A78BFA',
+		accentSoft: 'rgba(167, 139, 250, 0.16)',
 		glyph: 'layers',
 		headline: 'One engineer, from the idea to the thing customers use.',
 		summary:
