@@ -19,19 +19,23 @@ const latest = posts.slice(0, 3);
 const faqs = [
 	{
 		q: 'What does Md. Musfiqur Rahaman do?',
-		a: 'He is a Senior Full Stack Software Engineer in Dhaka, Bangladesh with 3+ years of experience building scalable backend systems, multi-tenant SaaS platforms, distributed crawlers and AI pipelines using Python, Django, FastAPI, PostgreSQL, Redis, Docker and AWS.',
+		a: 'He builds the software businesses run on. His platforms serve 10,000+ people a day, keep shop tills selling through internet outages, set up a new customer company in a single automated run, and ship new versions without ever going offline. He is a Senior Full Stack Software Engineer in Dhaka, Bangladesh with 3+ years in production, working in Python, Django, FastAPI, PostgreSQL, Redis, Docker and AWS.',
+	},
+	{
+		q: 'What kinds of problems does he solve?',
+		a: "Products that have to stay available, stay correct and stay affordable as they grow. In practice: keeping each customer company's data separate so one client can never see another's; making sure a crash or a retry never loses a sale or charges someone twice; carrying growth on existing hardware instead of a bigger bill; and shipping AI features that are safe to point at real customer data.",
 	},
 	{
 		q: 'Which engineering roles does he cover?',
-		a: 'Full Stack Software Engineer, Backend Engineer, AI Engineer, DevOps Engineer and Software Engineer - from API and data model design through LLM pipelines to CI/CD, containers and zero-downtime deployment.',
+		a: 'Full Stack, Backend, AI, DevOps and Software Engineering - meaning he can take a business requirement, design the system, build the interface people use, connect the AI and run the deployment that puts it live. Fewer hand-offs, and one person accountable from idea to production.',
 	},
 	{
 		q: 'What is his core technology stack?',
-		a: 'Python, Django, Django REST Framework, FastAPI, PostgreSQL with pgvector, Redis and Redis Streams, Celery, Docker, Traefik, Nginx, AWS, React, Next.js, React Native, LangChain and LangGraph.',
+		a: 'Python, Django, Django REST Framework, FastAPI, PostgreSQL with pgvector, Redis and Redis Streams, Celery, Docker, Traefik, Nginx, AWS, React, Next.js, React Native, LangChain and LangGraph. The tools change; the outcomes they are chosen for do not.',
 	},
 	{
 		q: 'Is he available for new roles or freelance work?',
-		a: 'Yes - he is open to senior backend, platform and AI engineering conversations, and can be reached at musfiqdehan@gmail.com.',
+		a: 'Yes - open to senior backend, platform, AI and full stack engineering, full time or contract. Email musfiqdehan@gmail.com; replies usually come within a day.',
 	},
 ];
 
@@ -48,10 +52,18 @@ const past = EXPERIENCE.flatMap((company) => company.positions.map((position) =>
 		'Md. Musfiqur Rahaman',
 		'musfiqdehan',
 		'Full Stack Software Engineer Bangladesh',
+		'Full Stack Developer Bangladesh',
+		'Full Stack Developer',
 		'Backend Engineer Dhaka',
 		'AI Engineer',
 		'DevOps Engineer',
 		'Django developer',
+		'Python developer',
+		'Python developer Bangladesh',
+		'Python developer APAC',
+		'Python engineer',
+		'Python engineer Dhaka',
+		'Python engineer APAC',
 		'FastAPI developer',
 		'multi-tenant SaaS engineer',
 		'Python engineer Dhaka',
@@ -69,8 +81,8 @@ const past = EXPERIENCE.flatMap((company) => company.positions.map((position) =>
 		<div class="container container--wide">
 			<SectionHead
 				index="02 / Selected work"
-				title="Systems, not screenshots"
-				lede="Platforms where the interesting part was never the UI. Each case study is written the way I would explain it in a design review."
+				title="What I built, and what changed because of it"
+				lede="Each of these is a case study: the business problem, the decision I made, and the result it produced. Every one opens with a plain-language summary, then goes as deep as you want to go."
 				id="work-title"
 			/>
 
@@ -80,7 +92,7 @@ const past = EXPERIENCE.flatMap((company) => company.positions.map((position) =>
 
 			<div class="section-foot" data-reveal>
 				<a class="btn" href="/projects">
-					All work
+					All case studies
 					<Icon name="arrow-right" class="btn__icon" />
 				</a>
 			</div>
@@ -93,7 +105,7 @@ const past = EXPERIENCE.flatMap((company) => company.positions.map((position) =>
 			<SectionHead
 				index="03 / Track record"
 				title="Where the experience came from"
-				lede="Four years climbing the same ladder from a different rung each time - intern, associate, engineer, senior."
+				lede="Intern to senior in four years across three companies - each step earned by shipping something the business could point at."
 				id="track-title"
 			/>
 
@@ -141,8 +153,8 @@ const past = EXPERIENCE.flatMap((company) => company.positions.map((position) =>
 		<div class="container container--wide">
 			<SectionHead
 				index="04 / Writing"
-				title="Notes from inside the systems"
-				lede="Long-form engineering write-ups on the decisions that actually mattered - concurrency, isolation, delivery guarantees and where LLMs belong."
+				title="Lessons that cost something to learn"
+				lede="Write-ups on decisions I had to make, defend and then live with in production. Each opens by explaining the problem in plain language - and what it costs a business - before the technical detail begins."
 				id="writing-title"
 			/>
 
@@ -169,10 +181,11 @@ const past = EXPERIENCE.flatMap((company) => company.positions.map((position) =>
 			<div class="cta panel ticked" data-reveal data-spotlight>
 				<div class="cta__body">
 					<span class="label label--accent">Open to work</span>
-					<h2 class="cta__title" id="cta-title">If you are building something that has to stay up, let's talk.</h2>
+					<h2 class="cta__title" id="cta-title">If it has to stay up and stay correct, let's talk.</h2>
 					<p class="cta__lede">
-						Senior backend, platform, or AI engineering - full time or contract. I reply to everything, usually
-						within a day.
+						Senior backend, platform, AI or full stack engineering - full time or contract. Tell me what the system
+						does and where it currently hurts, and I will usually have something concrete to say straight back. I
+						reply to everything, normally within a day.
 					</p>
 					<div class="cta__actions">
 						<a class="btn btn--primary" href={`mailto:${CONTACT.email}`} data-magnetic>
