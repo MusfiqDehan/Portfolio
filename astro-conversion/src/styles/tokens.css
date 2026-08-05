@@ -51,17 +51,28 @@
 	--dur: 260ms;
 	--dur-slow: 520ms;
 
-	/* --- Signal palette (constant across themes) --------------------------- */
+	/*
+	 * Signal palette. Every value here is used as *text* somewhere (labels,
+	 * metrics, chips), so each is chosen to clear WCAG AA 4.5:1 against the
+	 * darkest surface of its theme - and, since chips paint the same hue at
+	 * low alpha behind that text, against its own tint as well.
+	 * Light-theme overrides live in the [data-theme='light'] block below.
+	 */
 	--signal-cyan: #22d3ee;
-	--signal-violet: #8b5cf6;
+	--signal-violet: #a78bfa;
 	--signal-pink: #f472b6;
 	--signal-amber: #fbbf24;
 	--signal-lime: #a3e635;
 
-	/* Default accent - overridden per-role by the Role Console. */
+	/*
+	 * Default accent - overridden per-role by the Role Console.
+	 * soft/line are derived from --accent rather than hard-coded per role, so a
+	 * theme switch retints the tints too. Hard-coded rgba here was the old bug:
+	 * the light theme kept the dark theme's bright tints behind its dark ink.
+	 */
 	--accent: var(--signal-cyan);
-	--accent-soft: rgba(34, 211, 238, 0.14);
-	--accent-line: rgba(34, 211, 238, 0.42);
+	--accent-soft: color-mix(in srgb, var(--accent) 14%, transparent);
+	--accent-line: color-mix(in srgb, var(--accent) 45%, transparent);
 
 	color-scheme: dark;
 }
@@ -81,7 +92,9 @@
 	--ink: #e8edf7;
 	--ink-strong: #ffffff;
 	--ink-muted: #97a3ba;
-	--ink-faint: #64708a;
+	/* 5.05:1 on the darkest surface. The old #64708a sat at 3.67 and carried
+	   every mono label, caption and meta line on the site. */
+	--ink-faint: #7d89a3;
 
 	--line: rgba(255, 255, 255, 0.09);
 	--line-strong: rgba(255, 255, 255, 0.16);
@@ -113,7 +126,8 @@
 	--ink: #17203a;
 	--ink-strong: #060b18;
 	--ink-muted: #56617c;
-	--ink-faint: #8a94aa;
+	/* 4.74:1 on the darkest paper surface. The old #8a94aa sat at 2.64. */
+	--ink-faint: #5d6679;
 
 	--line: rgba(11, 18, 32, 0.12);
 	--line-strong: rgba(11, 18, 32, 0.22);
@@ -128,43 +142,56 @@
 	--code-bg: #f7f7f4;
 	--selection: rgba(34, 150, 190, 0.24);
 
-	/* Signals dimmed slightly so they stay legible on paper. */
-	--signal-cyan: #0891b2;
-	--signal-violet: #7c3aed;
-	--signal-pink: #db2777;
-	--signal-amber: #b45309;
-	--signal-lime: #4d7c0f;
+	/*
+	 * Signals deepened to printing-ink weight so they stay legible on paper.
+	 * Each clears 4.5:1 both on the page and on its own 16% tint (chips).
+	 * The previous set ran 3.19-4.55 and failed as small text.
+	 */
+	--signal-cyan: #0a6178;
+	--signal-violet: #6d28d9;
+	--signal-pink: #9d174d;
+	--signal-amber: #92400e;
+	--signal-lime: #3f6212;
 
 	--accent: var(--signal-cyan);
-	--accent-soft: rgba(8, 145, 178, 0.12);
-	--accent-line: rgba(8, 145, 178, 0.4);
+	--accent-soft: color-mix(in srgb, var(--accent) 12%, transparent);
+	--accent-line: color-mix(in srgb, var(--accent) 40%, transparent);
 
 	color-scheme: light;
 }
 
-/* Per-role accent classes - applied to any scope to retint it. */
+/*
+ * Per-role accent classes - applied to any scope to retint it.
+ *
+ * soft/line are re-declared here rather than inherited: a custom property
+ * containing var() resolves on the element that declares it, so the :root
+ * definitions would keep :root's --accent no matter what a role scope sets.
+ * Deriving from --accent in the same block is what makes these follow both the
+ * role and the active theme - previously they were hard-coded rgba of the dark
+ * palette, so light-theme chips painted dark ink on a bright tint.
+ */
 [data-role='fullstack'] {
 	--accent: var(--signal-violet);
-	--accent-soft: rgba(139, 92, 246, 0.16);
-	--accent-line: rgba(139, 92, 246, 0.45);
+	--accent-soft: color-mix(in srgb, var(--signal-violet) 16%, transparent);
+	--accent-line: color-mix(in srgb, var(--signal-violet) 45%, transparent);
 }
 [data-role='backend'] {
 	--accent: var(--signal-cyan);
-	--accent-soft: rgba(34, 211, 238, 0.16);
-	--accent-line: rgba(34, 211, 238, 0.45);
+	--accent-soft: color-mix(in srgb, var(--signal-cyan) 16%, transparent);
+	--accent-line: color-mix(in srgb, var(--signal-cyan) 45%, transparent);
 }
 [data-role='ai'] {
 	--accent: var(--signal-pink);
-	--accent-soft: rgba(244, 114, 182, 0.16);
-	--accent-line: rgba(244, 114, 182, 0.45);
+	--accent-soft: color-mix(in srgb, var(--signal-pink) 16%, transparent);
+	--accent-line: color-mix(in srgb, var(--signal-pink) 45%, transparent);
 }
 [data-role='devops'] {
 	--accent: var(--signal-amber);
-	--accent-soft: rgba(251, 191, 36, 0.16);
-	--accent-line: rgba(251, 191, 36, 0.45);
+	--accent-soft: color-mix(in srgb, var(--signal-amber) 16%, transparent);
+	--accent-line: color-mix(in srgb, var(--signal-amber) 45%, transparent);
 }
 [data-role='software'] {
 	--accent: var(--signal-lime);
-	--accent-soft: rgba(163, 230, 53, 0.16);
-	--accent-line: rgba(163, 230, 53, 0.45);
+	--accent-soft: color-mix(in srgb, var(--signal-lime) 16%, transparent);
+	--accent-line: color-mix(in srgb, var(--signal-lime) 45%, transparent);
 }
