@@ -16,9 +16,9 @@ import { graph, personSchema, websiteSchema, profilePageSchema, breadcrumbSchema
  */
 const FIGURE_SIZES = '(min-width: 60rem) 34vw, (min-width: 34rem) 26rem, calc(100vw - 2rem)';
 
-const title = 'About - how I got from a BSc thesis to running production systems';
+const title = 'About - how I work, and why it produces systems that stay up';
 const description =
-	'Md. Musfiqur Rahaman: Senior Full Stack Software Engineer in Dhaka. NLP research on Bengali–English word alignment, four years of production engineering across three companies, and a Master\'s in IT alongside full-time delivery.';
+	'Md. Musfiqur Rahaman: Senior Full Stack Software Engineer in Dhaka. Six working principles learned the expensive way, four years of production engineering across three companies, NLP research on Bengali–English word alignment, and a Master\'s in IT carried alongside full-time delivery.';
 
 const jsonLd = graph([
 	personSchema(),
@@ -32,56 +32,56 @@ const jsonLd = graph([
 
 const principles = [
 	{
-		title: 'Design for the failure, not the demo',
-		body: 'The happy path is a weekend. What takes real engineering is deciding what happens when a worker dies mid-task, a provider rate-limits, or the same message arrives twice. I start there now.',
+		title: 'Design for the bad day, not the demo',
+		body: 'Anything works when nothing goes wrong. The engineering is in deciding what happens when a machine dies mid-job, a supplier rate-limits you, or the same instruction arrives twice. Doing that up front is why my systems degrade into delays instead of into incidents - and why nobody gets a 2am phone call about them.',
 	},
 	{
-		title: 'Make isolation structural',
-		body: 'Anything that depends on a developer remembering a filter will eventually be forgotten. Schema-per-tenant, queryset-level scoping, content-derived idempotency keys - put correctness where it cannot be skipped.',
+		title: 'Make safety structural, not remembered',
+		body: 'Anything that depends on a developer remembering a rule will eventually be forgotten, usually under deadline. So I put correctness where it cannot be skipped - separation enforced by the database, permissions that default to denied. The result is that the most expensive kind of mistake stops being possible rather than merely unlikely.',
 	},
 	{
-		title: 'Spend compute where it changes the answer',
-		body: 'Cost-order your pipeline. Cheap checks absorb the volume; the expensive method only sees the residue that genuinely needs it. This applies to deduplication, authorization and LLM calls alike.',
+		title: 'Spend money where it changes the answer',
+		body: 'Order your checks by what they cost. Cheap ones absorb the volume; the expensive method only ever sees the small remainder that genuinely needs it. That is how a pipeline handles ten times the work without ten times the bill - and it applies equally to duplicate detection, permission checks and AI calls.',
 	},
 	{
 		title: 'Reversible beats clever',
-		body: 'Link duplicates instead of deleting them. Deploy the previous tag instead of hot-fixing. Every threshold I have ever picked was wrong the first time, so I make being wrong cheap.',
+		body: 'Link duplicates instead of deleting them. Redeploy the previous version instead of hot-fixing under pressure. Every threshold I have ever chosen was wrong the first time, so I make being wrong cheap to correct. Teams move faster when a mistake is a five-minute fix rather than a data-recovery project.',
 	},
 	{
-		title: 'The model proposes; the application decides',
-		body: 'LLMs are excellent at intent and unqualified for authority. Schema-validated proposals, permission checks the agent cannot bypass, and a blast-radius ceiling - that boundary is what makes AI features shippable.',
+		title: 'The AI proposes; the application decides',
+		body: 'Language models are excellent at understanding what someone meant and unqualified to decide whether they are allowed to do it. Keeping that boundary sharp - a validated proposal, permission checks the model cannot bypass, a ceiling on how much one instruction can change - is what makes an AI feature launchable instead of permanently stuck in a demo.',
 	},
 	{
-		title: 'Write it down or it dies with you',
-		body: 'Architecture docs, decision records and mentoring are not overhead. They are the difference between a system one person can run and a system a team can own.',
+		title: 'Write it down, or it leaves when I do',
+		body: 'Architecture notes, decision records and mentoring are not overhead. They are the difference between a system one person can run and a system a company owns. Practically, it means new engineers become useful in days, and no single resignation puts a product at risk.',
 	},
 ];
 
 const timeline = [
 	{
 		year: '2018',
-		title: 'Started CSE at North South University',
-		body: 'Four years that ended in a thesis on Bengali-to-English word alignment using transformer-based multilingual BERT - my first real encounter with the gap between a model that works in a notebook and one that works.',
+		title: 'Started Computer Science at North South University',
+		body: 'Four years that ended in a research thesis on translating between Bengali and English at the word level. It was my first real encounter with the gap between a model that works in a demo and one that works when other people depend on it - the gap I have been closing ever since.',
 	},
 	{
 		year: '2023',
 		title: 'Interned at NSU StartUps Next, and started a Master\'s',
-		body: 'Built the incubator\'s own platform while advising the startups inside it, and began an MSc in IT at IIT, University of Dhaka - which I have been carrying alongside full-time engineering ever since.',
+		body: 'Built the incubator\'s own platform while advising the startups inside it - shipping against requirements that changed weekly, which is where I learned to design for change rather than resent it. Began an MSc in IT at the University of Dhaka, carried alongside full-time engineering ever since.',
 	},
 	{
 		year: '2024',
 		title: 'Associate Engineer → Software Engineer at Nimusoft',
-		body: 'Went from executing tickets to shaping systems in under a year: requirements with leadership, architecture decisions, and end-to-end ownership across several products. Started leading juniors.',
+		body: 'Went from executing tickets to shaping systems in under a year: sitting with leadership while requirements were still vague, turning them into architecture, and owning the result across several products. Started leading junior developers, and started extracting the shared building blocks that made later projects cheaper.',
 	},
 	{
 		year: '2025',
 		title: 'Full Stack Engineer at TechForing',
-		body: 'Communication infrastructure across email, push, SMS and WhatsApp; a multi-branch attendance engine with payroll integration; and integrations with SSLCommerz, Stripe, Twilio and Google OAuth.',
+		body: 'Built the layer that reaches customers - email, push, SMS and WhatsApp - and the attendance engine that feeds payroll across multiple branches, replacing manual timesheet reconciliation. Added payments and sign-in through SSLCommerz, Stripe, Twilio and Google, so customers could pay locally or internationally.',
 	},
 	{
 		year: '2026',
 		title: 'Senior Full Stack Engineer',
-		body: 'Technical leadership, monolith-to-microservices decomposition, multi-tenant CI/CD provisioning, and AI-driven workflows in the internal development loop. Master\'s thesis shipping as a production platform.',
+		body: 'Now removing what slows a product company down: breaking a monolith into services teams can ship independently, turning customer onboarding into an automated pipeline instead of a day of engineering time, and putting AI to work inside the development process. My Master\'s thesis is running in production as a real platform.',
 	},
 ];
 ---
@@ -107,17 +107,20 @@ const timeline = [
 				<div class="about-hero__text">
 					<span class="section-head__index">About</span>
 					<h1 class="about-hero__title">
-						I started with a model that worked in a notebook. Then I had to make things work at 3am.
+						I build the software a business cannot afford to have go wrong.
 					</h1>
 					<p class="about-hero__lede">
-						I am a Senior Full Stack Software Engineer in {CONTACT.location}. Most of what I do sits underneath the
-						product - data models, work queues, delivery guarantees, tenancy boundaries and the pipelines that carry
-						everything between them. I also ship the UI and the deployment, because the person who designed the
-						contract should be the person who finds out it was wrong.
+						I am a Senior Full Stack Software Engineer in {CONTACT.location}. The products I work on hold the things
+						companies argue about - money taken, stock sold, hours worked, messages sent - so most of my job is
+						making sure those records are right even when a machine dies, a supplier fails, or two people act in the
+						same second. I also build the interfaces people use and run the deployments, because the person who
+						designed something should be the one who finds out it was wrong.
 					</p>
 					<p class="about-hero__lede">
-						Four years ago that meant Django views. Today it means deciding whether a lease should be five minutes
-						or fifteen, and knowing what breaks either way.
+						In practice that has meant a platform serving 10,000+ people a day without a bigger server, shop tills
+						that keep selling through internet outages, and releases customers never notice. Below is how I work,
+						how I got here, and the same experience described five different ways depending on which job title you
+						were searching for.
 					</p>
 
 					<div class="about-hero__actions">
@@ -166,7 +169,7 @@ const timeline = [
 			<SectionHead
 				index="01 / How I work"
 				title="Six things I actually believe"
-				lede="Each of these cost me something to learn. They show up in every system on this site."
+				lede="Each of these cost me something to learn, and each has a business consequence. They show up in every system on this site."
 				id="principles-title"
 			/>
 
@@ -187,7 +190,7 @@ const timeline = [
 	<!-- ================= Timeline ================= -->
 	<section class="section" aria-labelledby="path-title">
 		<div class="container container--wide">
-			<SectionHead index="02 / The path" title="How it actually went" id="path-title" />
+			<SectionHead index="02 / The path" title="How it actually went" lede="Five years, described by what each step let me build rather than by the job title on the offer letter." id="path-title" />
 
 			<ol class="path">
 				{
@@ -211,8 +214,8 @@ const timeline = [
 		<div class="container container--wide">
 			<SectionHead
 				index="03 / Lenses"
-				title="The same work, five ways"
-				lede="Recruiters search for titles; systems do not have them. Here is how my work maps onto the labels you are probably searching for."
+				title="The same work, described five ways"
+				lede="Job titles slice the same work differently, and a system does not care which one you use. Here is what I actually do, mapped onto the labels you are probably searching for."
 				id="lenses-title"
 			/>
 
@@ -230,6 +233,7 @@ const timeline = [
 
 			<div class="study" data-reveal>
 				<h3 class="study__title">Still studying, deliberately</h3>
+				<p class="study__lede">Both degrees were taken while working full time, and the research fed straight back into the products - the Master's thesis is running in production today.</p>
 				<div class="study__grid">
 					{
 						EDUCATION.map((e) => (
@@ -258,8 +262,9 @@ const timeline = [
 					<span class="label label--accent">Elsewhere</span>
 					<h2>Code, conversation, or a cold email - all fine.</h2>
 					<p>
-						I read everything that comes in. If you are debugging something in this territory and want a second
-						opinion, that counts as a reason to write.
+						I read everything that comes in. If you are weighing a decision in this territory and want a
+						second opinion - an architecture, a hiring brief, or a hosting bill that keeps growing - that
+						counts as a reason to write.
 					</p>
 				</div>
 				<ul class="elsewhere__links">
@@ -541,6 +546,13 @@ const timeline = [
 
 	.study__title {
 		font-size: var(--step-2);
+	}
+
+	.study__lede {
+		margin-block-start: var(--sp-3);
+		max-width: 62ch;
+		font-size: var(--step--1);
+		color: var(--ink-muted);
 	}
 
 	.study__grid {
