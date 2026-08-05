@@ -45,11 +45,13 @@ export function buildLlmsTxt(projects: Projects, posts: Posts, generatedAt: Date
 	out.push(`# ${SITE.name} — Full Stack, Backend, AI and DevOps Engineer`);
 	out.push('');
 	out.push(
-		`> Senior Full Stack Software Engineer based in ${CONTACT.location}, with 3+ years building`,
-		`> multi-tenant SaaS platforms, distributed crawlers, streaming pipelines and the AI layers on`,
-		`> top of them. Works across the whole vertical slice — data model and API through to CI/CD,`,
-		`> containers and zero-downtime deployment. Primary stack: Python, Django, Django REST Framework,`,
-		`> FastAPI, PostgreSQL, Redis, Celery, Docker, AWS, React and Next.js.`
+		`> Senior Full Stack Software Engineer based in ${CONTACT.location}, with 3+ years running systems`,
+		`> in production. Builds the software businesses depend on: platforms serving 10,000+ people a day`,
+		`> without a bigger server, retail tills that keep selling through internet outages, bulk email that`,
+		`> never sends twice, and customer onboarding automated down to a single pipeline run. Works across`,
+		`> the whole slice — data model and API through to CI/CD, containers and zero-downtime deployment.`,
+		`> Primary stack: Python, Django, Django REST Framework, FastAPI, PostgreSQL, Redis, Celery, Docker,`,
+		`> AWS, React and Next.js.`
 	);
 	out.push('');
 	out.push(
@@ -79,10 +81,10 @@ export function buildLlmsTxt(projects: Projects, posts: Posts, generatedAt: Date
 	out.push('## Pages');
 	out.push('');
 	out.push(`- [Home](${abs('/')}): Overview, the interactive role console, and a live architecture diagram of the systems he builds.`);
-	out.push(`- [Work](${abs('/projects')}): Index of ${projects.length} engineering case studies.`);
-	out.push(`- [About](${abs('/about')}): Background, engineering principles, and career timeline from an NLP thesis to production systems.`);
+	out.push(`- [Work](${abs('/projects')}): ${projects.length} engineering case studies, each written as problem, solution and measurable result, opening with a plain-language summary.`);
+	out.push(`- [About](${abs('/about')}): Working principles and their business consequences, career timeline, and the same experience mapped onto five job titles.`);
 	out.push(`- [Resume](${abs('/resume')}): Full employment history, a role-filterable skill matrix, and education.`);
-	out.push(`- [Writing](${abs('/blog')}): Index of ${posts.length} long-form engineering articles.`);
+	out.push(`- [Writing](${abs('/blog')}): ${posts.length} long-form engineering articles, each opening with a plain-language explanation of the problem and what it costs a business.`);
 	out.push(`- [Contact](${abs('/contact')}): Contact channels, working preferences, and FAQ.`);
 	out.push('');
 
