@@ -1,5 +1,5 @@
 ---
-title: FitsSort
+title: FitPulse
 tagline: Software that runs a whole gym chain - memberships, billing, staff and door access - for 10,000+ people a day.
 summary: A SaaS platform used daily by 10,000+ gym members across multiple businesses and branches. Each customer company gets its own isolated data and web address, members check in with a fingerprint on hardware the gym already owns, and new versions ship without the product ever going offline.
 period: 2024 - Present
@@ -40,8 +40,8 @@ metrics:
   - { value: '3 clients', label: 'web, mobile and turnstile, one backend' }
   - { value: 'No new hardware', label: 'gyms keep the devices they own' }
 links:
-  - { label: 'Live', href: 'https://fitssort.com', kind: live }
-  - { label: 'Tenant demo', href: 'https://super-gym.fitssort.com', kind: live }
+  - { label: 'Live', href: 'https://fitness.musfiqdehan.com', kind: live }
+  - { label: 'Tenant demo', href: 'https://demo.fitness.musfiqdehan.com', kind: live }
   - { label: 'Backend', href: 'https://github.com/MusfiqDehan/Fitness-Management-System-Backend', kind: code }
   - { label: 'Frontend', href: 'https://github.com/MusfiqDehan/Fitness-Management-System-Frontend', kind: code }
   - { label: 'Mobile', href: 'https://github.com/MusfiqDehan/Gym-Membership-Mobile-App', kind: code }
@@ -64,7 +64,7 @@ order: 3
 
 ## In plain terms
 
-FitsSort is the software a gym chain runs its business on: who is a member, what they paid for, which branch they belong to, whether they came in today, and what the trainers are owed.
+FitPulse is the software a gym chain runs its business on: who is a member, what they paid for, which branch they belong to, whether they came in today, and what the trainers are owed.
 
 Several separate gym businesses use the same platform at the same time, each with their own branding, their own web address, and data none of the others can reach. Members walk up to a fingerprint reader the gym already owned and are through the door in a second. The owner opens a dashboard and sees today's check-ins as they happen.
 
@@ -78,7 +78,7 @@ Model that badly and every question the software asks the database needs a "…a
 
 Model it well and the separation is structural: impossible to forget, because it is not something anyone has to remember.
 
-FitsSort is a platform for that shape of business, serving a web dashboard, a member phone app and biometric hardware from one system.
+FitPulse is a platform for that shape of business, serving a web dashboard, a member phone app and biometric hardware from one system.
 
 ## Keeping customers apart, in two dimensions
 

@@ -7,7 +7,7 @@ primaryRole: devops
 motif: pool
 tags: [PostgreSQL, PgBouncer, Django, Performance, Redis, Deployment]
 readingTime: 11
-relatedProject: fitssort
+relatedProject: fitpulse
 keywords:
   [
     pgbouncer transaction pooling,
@@ -33,7 +33,7 @@ keywords:
 
 The instinct when a platform slows down is to make the server bigger. It works, briefly, and it teaches you nothing - which means you will be doing it again next quarter.
 
-[FitsSort](/projects/fitssort) went from a few hundred to over ten thousand daily active users without a proportional increase in hardware. Four things did the work, in order of how much they mattered.
+[FitPulse](/projects/fitpulse) went from a few hundred to over ten thousand daily active users without a proportional increase in hardware. Four things did the work, in order of how much they mattered.
 
 ## 1. Connection exhaustion, which is not load
 

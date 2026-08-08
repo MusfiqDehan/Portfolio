@@ -8,7 +8,7 @@ motif: stream
 tags: [Tauri, React, SQLite, Django, Offline-First, Idempotency, PostgreSQL]
 readingTime: 13
 featured: true
-relatedProject: sortorium
+relatedProject: supermart
 keywords:
   [
     offline first desktop app,
@@ -37,7 +37,7 @@ The requirement arrived as one sentence from a shop owner: *"When the internet g
 
 That sentence is a distributed systems problem wearing retail clothes. The moment a client can commit a sale without the server, you have two writers, an unreliable link, and money on the line. Every classic failure mode shows up: duplicate writes, lost writes, stale reads, and the special horror of charging a customer twice for one basket of groceries.
 
-This is how the [Sortorium](/projects/sortorium) desktop POS handles it - a Tauri 2.0 shell around a React front end, a local SQLite database, and a Django backend that refuses to be lied to.
+This is how the [SuperMart](/projects/supermart) desktop POS handles it - a Tauri 2.0 shell around a React front end, a local SQLite database, and a Django backend that refuses to be lied to.
 
 ## Why a desktop app at all
 
