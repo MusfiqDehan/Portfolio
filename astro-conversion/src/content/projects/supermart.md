@@ -1,5 +1,5 @@
 ---
-title: Sortorium
+title: SuperMart
 tagline: Retail software with a till that keeps taking money when the internet goes down.
 summary: A point-of-sale and business management platform for retail chains. Shops keep selling through internet outages and every offline sale reconciles exactly once when the connection returns - no lost revenue, no double charges, no overselling stock two cashiers are both holding.
 period: 2025 - Present
@@ -38,7 +38,7 @@ metrics:
   - { value: 'No overselling', label: 'with concurrent cashiers' }
   - { value: 'Per-shop', label: 'stock, staff and takings' }
 links:
-  - { label: 'Live', href: 'https://sortorium.com', kind: live }
+  - { label: 'Live', href: 'https://supermart.com', kind: live }
   - { label: 'Backend', href: 'https://github.com/MusfiqDehan/PoS-ERP-System-Backend', kind: code }
   - { label: 'Frontend', href: 'https://github.com/MusfiqDehan/PoS-ERP-System-Frontend', kind: code }
   - { label: 'Desktop', href: 'https://github.com/MusfiqDehan/POS-Offline-Desktop-Application', kind: code }
@@ -60,7 +60,7 @@ order: 2
 
 ## In plain terms
 
-Sortorium is the software a shop uses to sell things and the software the head office uses to run the shops: the till at the counter, the stock behind it, the staff who work there, and the reports the owner reads on Sunday night.
+SuperMart is the software a shop uses to sell things and the software the head office uses to run the shops: the till at the counter, the stock behind it, the staff who work there, and the reports the owner reads on Sunday night.
 
 Its defining feature is unglamorous and worth real money: **when the internet goes down, the till keeps working.** The cashier carries on scanning and taking payment. When the connection comes back, every sale made during the outage is sent up and recorded exactly once - not zero times, and not twice.
 
@@ -70,7 +70,7 @@ Its defining feature is unglamorous and worth real money: **when the internet go
 
 A point of sale is the least forgiving screen in business software. Every other page in a business system can show a loading spinner and be forgiven. The till cannot: there is a customer holding cash, a queue behind them, and a shop whose revenue for the next ten minutes depends entirely on whether the software agrees to take the money.
 
-Sortorium has to hold four promises at once, and they pull against each other:
+SuperMart has to hold four promises at once, and they pull against each other:
 
 - **Separate businesses must not see each other.** Several retail companies share one platform.
 - **Separate shops must not see each other.** Inside one company, a cashier has no business reading another branch's stock or takings.
@@ -102,7 +102,7 @@ The threat is not hypothetical. A cashier who edits a shop identifier in a web r
 
 The naive approach to permissions is a chain of "if this person is a manager…". It works until the third customer asks for a role that does not exist yet - and by then the logic is scattered across two hundred screens.
 
-Sortorium instead keeps a single register of every capability in the product (`pos`, `inventory`, `reports`, `billing`) with a level for each (`view`, `edit`, `full`). Roles are built by composing those grants. The backend enforces it:
+SuperMart instead keeps a single register of every capability in the product (`pos`, `inventory`, `reports`, `billing`) with a level for each (`view`, `edit`, `full`). Roles are built by composing those grants. The backend enforces it:
 
 ```python
 class SaleViewSet(ModelViewSet):
