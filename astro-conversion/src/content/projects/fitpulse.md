@@ -40,8 +40,8 @@ metrics:
   - { value: '3 clients', label: 'web, mobile and turnstile, one backend' }
   - { value: 'No new hardware', label: 'gyms keep the devices they own' }
 links:
-  - { label: 'Live', href: 'https://fitpulse.com', kind: live }
-  - { label: 'Tenant demo', href: 'https://super-gym.fitpulse.com', kind: live }
+  - { label: 'Live', href: 'https://fitness.musfiqdehan.com', kind: live }
+  - { label: 'Tenant demo', href: 'https://demo.fitness.musfiqdehan.com', kind: live }
   - { label: 'Backend', href: 'https://github.com/MusfiqDehan/Fitness-Management-System-Backend', kind: code }
   - { label: 'Frontend', href: 'https://github.com/MusfiqDehan/Fitness-Management-System-Frontend', kind: code }
   - { label: 'Mobile', href: 'https://github.com/MusfiqDehan/Gym-Membership-Mobile-App', kind: code }
