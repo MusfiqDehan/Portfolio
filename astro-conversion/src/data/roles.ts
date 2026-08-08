@@ -53,8 +53,8 @@ export const ROLES: Role[] = [
 		],
 		proof: [
 			{ metric: '4', label: 'products taken from idea to live customers' },
-			{ metric: '1 API', label: 'serving web, mobile and hardware alike', project: 'fitssort' },
-			{ metric: '10k+', label: 'people using it every day', project: 'fitssort' },
+			{ metric: '1 API', label: 'serving web, mobile and hardware alike', project: 'fitpulse' },
+			{ metric: '10k+', label: 'people using it every day', project: 'fitpulse' },
 		],
 		stack: ['Django', 'DRF', 'FastAPI', 'React', 'Next.js', 'React Native', 'TypeScript', 'PostgreSQL', 'WebSocket'],
 	},
@@ -94,7 +94,7 @@ export const ROLES: Role[] = [
 		proof: [
 			{ metric: 'No lost work', label: 'when a worker crashes mid-job', project: 'newscrawl' },
 			{ metric: '~90%', label: 'of duplicate content removed at near-zero cost', project: 'newscrawl' },
-			{ metric: 'Structural', label: 'customer isolation, enforced by the database', project: 'fitssort' },
+			{ metric: 'Structural', label: 'customer isolation, enforced by the database', project: 'fitpulse' },
 		],
 		stack: ['Python', 'Django', 'DRF', 'FastAPI', 'PostgreSQL', 'Redis Streams', 'Celery', 'RabbitMQ', 'pgvector', 'WebSocket'],
 	},
@@ -182,7 +182,7 @@ export const ROLES: Role[] = [
 			},
 		],
 		proof: [
-			{ metric: '0s', label: 'downtime during a release', project: 'fitssort' },
+			{ metric: '0s', label: 'downtime during a release', project: 'fitpulse' },
 			{ metric: '1 pipeline run', label: 'to stand up a new customer environment' },
 			{ metric: 'Before support', label: 'incidents caught by dashboards first', project: 'newscrawl' },
 		],
