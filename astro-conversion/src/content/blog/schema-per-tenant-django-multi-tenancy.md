@@ -8,7 +8,7 @@ motif: tenant
 tags: [Django, PostgreSQL, Multi-Tenancy, SaaS, RBAC, Architecture]
 readingTime: 12
 featured: true
-relatedProject: fitssort
+relatedProject: fitpulse
 keywords:
   [
     django multi tenant,
@@ -42,7 +42,7 @@ There are three ways to isolate tenants in a SaaS product, and the industry most
 
 **Schema-per-tenant.** One database, one connection pool, a PostgreSQL schema per tenant. Isolation comes from the search path, so the query does not have to remember anything.
 
-[FitsSort](/projects/fitssort) uses the third. Here is the honest accounting.
+[FitPulse](/projects/fitpulse) uses the third. Here is the honest accounting.
 
 ## How it works
 
