@@ -38,7 +38,8 @@ metrics:
   - { value: 'No overselling', label: 'with concurrent cashiers' }
   - { value: 'Per-shop', label: 'stock, staff and takings' }
 links:
-  - { label: 'Live', href: 'https://supermart.com', kind: live }
+  - { label: 'Live', href: 'https://shop.musfiqdehan.com', kind: live }
+  - { label: 'Tenant demo', href: 'https://demo.shop.musfiqdehan.com', kind: live }
   - { label: 'Backend', href: 'https://github.com/MusfiqDehan/PoS-ERP-System-Backend', kind: code }
   - { label: 'Frontend', href: 'https://github.com/MusfiqDehan/PoS-ERP-System-Frontend', kind: code }
   - { label: 'Desktop', href: 'https://github.com/MusfiqDehan/POS-Offline-Desktop-Application', kind: code }
