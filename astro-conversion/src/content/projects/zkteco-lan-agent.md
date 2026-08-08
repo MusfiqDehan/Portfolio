@@ -66,7 +66,7 @@ ZKTeco terminals come in two families that are completely different to integrate
 
 The expensive ones support **ADMS**: the device itself opens a connection to a cloud server and pushes attendance events as they happen. The cheaper and older ones - sold as *Ethernet* or *PC Connection* models - do not. They speak a private protocol on the local network and wait for a PC to come and collect. They cannot reach the internet, and no configuration screen will change that.
 
-That is a commercial problem before it is a technical one. [FitsSort](/projects/fitssort) is a cloud product, and its customers are gyms that already own the cheap devices. "Buy new hardware for every branch before you can use our attendance module" is not a sentence that closes a deal - it turns a subscription decision into a capital expenditure decision, with an approval process attached.
+That is a commercial problem before it is a technical one. [FitPulse](/projects/fitpulse) is a cloud product, and its customers are gyms that already own the cheap devices. "Buy new hardware for every branch before you can use our attendance module" is not a sentence that closes a deal - it turns a subscription decision into a capital expenditure decision, with an approval process attached.
 
 ## The design decision that pays off for years
 
@@ -75,7 +75,7 @@ The obvious implementation is a second server endpoint - one for modern devices,
 I did the opposite. **The agent imitates the protocol, not the device.** It reports events in exactly the format the server already accepts:
 
 ```
-[ ZKTeco device ] --TCP/4370, ZK protocol--> [ LAN Agent ] --ADMS HTTP--> [ FitsSort ]
+[ ZKTeco device ] --TCP/4370, ZK protocol--> [ LAN Agent ] --ADMS HTTP--> [ FitPulse ]
      (Ethernet only)                          (laptop / Pi)              (unchanged)
 ```
 
@@ -85,7 +85,7 @@ The payoff shows up in maintenance rather than in the first release. Every futur
 
 ## Never lose a punch
 
-The link from a gym's office laptop to a cloud service is not reliable, so this has the same problem the [offline till](/projects/sortorium) has, in a different shape: events happen in the physical world before the server hears about them.
+The link from a gym's office laptop to a cloud service is not reliable, so this has the same problem the [offline till](/projects/supermart) has, in a different shape: events happen in the physical world before the server hears about them.
 
 Two rules carry the design.
 
