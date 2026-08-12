@@ -45,7 +45,7 @@ export function buildLlmsTxt(projects: Projects, posts: Posts, generatedAt: Date
 	out.push(`# ${SITE.name} — Full Stack, Backend, AI and DevOps Engineer`);
 	out.push('');
 	out.push(
-		`> Senior Full Stack Software Engineer based in ${CONTACT.location}, with 3+ years running systems`,
+		`> Senior Full Stack Software Engineer based in ${CONTACT.location}, with 5+ years running systems`,
 		`> in production. Builds the software businesses depend on: platforms serving 10,000+ people a day`,
 		`> without a bigger server, retail tills that keep selling through internet outages, bulk email that`,
 		`> never sends twice, and customer onboarding automated down to a single pipeline run. Works across`,

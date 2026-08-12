@@ -43,7 +43,7 @@ export const getStaticPaths: GetStaticPaths = async () => {
 			accentHex: HEX.backend,
 			kicker: 'Full stack · Backend · AI · DevOps',
 			title: 'I design and operate the systems behind the product.',
-			subtitle: '3+ years building multi-tenant SaaS, distributed pipelines and AI infrastructure.',
+			subtitle: '5+ years building multi-tenant SaaS, distributed pipelines and AI infrastructure.',
 		},
 		{
 			route: 'projects',
