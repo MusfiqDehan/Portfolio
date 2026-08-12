@@ -21,7 +21,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
 		label: 'Languages',
 		blurb: 'Python is home. Everything else is picked because it fits the job, not because it is fashionable.',
 		skills: [
-			{ name: 'Python', weight: 4, roles: ['backend', 'ai', 'software', 'fullstack'], note: 'Primary language, 3+ years in production' },
+			{ name: 'Python', weight: 4, roles: ['backend', 'ai', 'software', 'fullstack'], note: 'Primary language, 5+ years in production' },
 			{ name: 'JavaScript', weight: 3, roles: ['fullstack', 'software'] },
 			{ name: 'TypeScript', weight: 3, roles: ['fullstack', 'software'] },
 			{ name: 'Bash', weight: 3, roles: ['devops'] },
