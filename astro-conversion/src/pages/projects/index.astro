@@ -12,7 +12,7 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
 
 const title = 'Work - production systems, written up as case studies';
 const description =
-	'Six case studies from Md. Musfiqur Rahaman, each written as problem, solution and result: retail software that keeps selling through internet outages, a platform serving 10,000+ people a day without a bigger server, a bulk email system that never emails anyone twice, a bridge that let customers keep the hardware they already owned, a bilingual news intelligence pipeline, and an open-source package released with one command.';
+	'Four case studies from Md. Musfiqur Rahaman, each written as problem, solution and result: a bulk email system that never emails anyone twice, a bridge that let customers keep the hardware they already owned, a bilingual news intelligence pipeline, and an open-source package released with one command.';
 
 const jsonLd = graph([
 	personSchema(),
@@ -57,7 +57,7 @@ const categories = ROLES.map((role) => ({
 		<div class="container container--wide">
 			<SectionHead
 				index="Work"
-				title="Six problems, and what solving them changed"
+				title="Four problems, and what solving them changed"
 				lede="Each one starts with a plain-language summary of what it does and why a business should care, then goes into the design decision, the trade-off I accepted and the measurable result. Read the first section or the whole thing - both work."
 				level={1}
 			/>
