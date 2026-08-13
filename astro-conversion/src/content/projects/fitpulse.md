@@ -1,4 +1,5 @@
 ---
+# Temporarily hidden from the portfolio (excluded in content.config.ts).
 title: FitPulse
 tagline: Software that runs a whole gym chain - memberships, billing, staff and door access - for 10,000+ people a day.
 summary: A SaaS platform used daily by 10,000+ gym members across multiple businesses and branches. Each customer company gets its own isolated data and web address, members check in with a fingerprint on hardware the gym already owns, and new versions ship without the product ever going offline.

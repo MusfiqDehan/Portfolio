@@ -1,4 +1,5 @@
 ---
+# Temporarily hidden from the portfolio (excluded in content.config.ts).
 title: SuperMart
 tagline: Retail software with a till that keeps taking money when the internet goes down.
 summary: A point-of-sale and business management platform for retail chains. Shops keep selling through internet outages and every offline sale reconciles exactly once when the connection returns - no lost revenue, no double charges, no overselling stock two cashiers are both holding.

@@ -51,8 +51,8 @@ export const getStaticPaths: GetStaticPaths = async () => {
 			seed: 'musfiqdehan-projects',
 			accentHex: HEX.fullstack,
 			kicker: 'Selected work',
-			title: 'Six systems, six different hard parts',
-			subtitle: 'Case studies on tenancy, concurrency, offline sync, hardware integration and release engineering.',
+			title: 'Four systems, four different hard parts',
+			subtitle: 'Case studies on distributed crawling, bulk email, hardware integration and release engineering.',
 		},
 		{
 			route: 'blog',
