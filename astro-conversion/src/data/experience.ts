@@ -30,7 +30,7 @@ export const EXPERIENCE: Company[] = [
 		image: '/media/hero/techforing',
 		positions: [
 			{
-				title: 'Senior Full Stack Software Engineer',
+				title: 'Full Stack Software Engineer',
 				start: 'Jan 2026',
 				end: 'Present',
 				startISO: '2026-01',
@@ -49,7 +49,7 @@ export const EXPERIENCE: Company[] = [
 				roles: ['fullstack', 'devops', 'ai', 'software'],
 			},
 			{
-				title: 'Full Stack Software Engineer',
+				title: 'Backend Software Engineer',
 				start: 'Jan 2025',
 				end: 'Dec 2025',
 				startISO: '2025-01',

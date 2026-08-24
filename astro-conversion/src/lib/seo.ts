@@ -23,7 +23,7 @@ export function personSchema() {
 		image: abs('/media/about/hotel-intercontinental-600x315.jpg'),
 		email: `mailto:${CONTACT.email}`,
 		telephone: CONTACT.phone,
-		jobTitle: 'Senior Full Stack Software Engineer',
+		jobTitle: 'Full Stack Software Engineer',
 		description: SITE.description,
 		knowsLanguage: ['en', 'bn'],
 		address: {
