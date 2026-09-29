@@ -1,0 +1,20 @@
+---
+interface Props {
+	index: string;
+	title: string;
+	lede?: string;
+	id?: string;
+	/** 1 when this is the page's primary heading; 2 for sections within a page. */
+	level?: 1 | 2;
+}
+
+const { index, title, lede, id, level = 2 } = Astro.props;
+const Heading = `h${level}` as 'h1' | 'h2';
+---
+
+<div class="section-head" data-reveal>
+	<span class="section-head__index">{index}</span>
+	<Heading class="section-head__title" id={id}>{title}</Heading>
+	{lede && <p class="section-head__lede">{lede}</p>}
+	<slot />
+</div>
