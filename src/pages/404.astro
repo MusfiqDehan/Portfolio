@@ -1,0 +1,167 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import { NAV } from '../data/site';
+---
+
+<BaseLayout
+	title="404 - that route was never registered"
+	description="That page does not exist on musfiqdehan.com. Here is the rest of the site - case studies, writing and a way to get in touch."
+	noindex
+>
+	<section class="section notfound">
+		<div class="container">
+			<div class="notfound__code" aria-hidden="true">
+				<span>4</span>
+				<svg viewBox="0 0 120 120" class="notfound__glyph">
+					<circle cx="60" cy="60" r="52" fill="none" stroke="var(--line-strong)" stroke-width="2"></circle>
+					<circle
+						cx="60"
+						cy="60"
+						r="52"
+						fill="none"
+						stroke="var(--accent)"
+						stroke-width="2"
+						stroke-dasharray="60 267"
+						stroke-linecap="round"
+					>
+						<animateTransform
+							attributeName="transform"
+							type="rotate"
+							from="0 60 60"
+							to="360 60 60"
+							dur="3.2s"
+							repeatCount="indefinite"></animateTransform>
+					</circle>
+					<path d="M42 60h36M60 42v36" stroke="var(--line-strong)" stroke-width="2" stroke-linecap="round"></path>
+				</svg>
+				<span>4</span>
+			</div>
+
+			<h1 class="notfound__title">This route was never registered.</h1>
+			<p class="notfound__lede">
+				Nothing exists at <code>{Astro.url.pathname}</code>. Either it moved or it never existed - and I would
+				rather send you somewhere useful than guess. Everything on this site is one click away below.
+			</p>
+
+			<ul class="notfound__nav">
+				{
+					NAV.map((item, i) => (
+						<li style={`--i:${i}`}>
+							<a href={item.href}>
+								<span class="notfound__nav-label">{item.label}</span>
+								<span class="notfound__nav-hint">{item.hint}</span>
+								<Icon name="arrow-right" class="notfound__nav-arrow" />
+							</a>
+						</li>
+					))
+				}
+			</ul>
+		</div>
+	</section>
+</BaseLayout>
+
+<style>
+	.notfound {
+		padding-block: var(--sp-9);
+	}
+
+	.notfound__code {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 0.5rem;
+		font-family: var(--font-display);
+		font-size: clamp(5rem, 18vw, 11rem);
+		font-weight: 700;
+		line-height: 1;
+		color: var(--ink-strong);
+		letter-spacing: -0.05em;
+	}
+
+	.notfound__glyph {
+		width: clamp(4.4rem, 16vw, 9.6rem);
+		height: clamp(4.4rem, 16vw, 9.6rem);
+	}
+
+	.notfound__title {
+		margin-block-start: var(--sp-6);
+		text-align: center;
+		font-size: var(--step-3);
+	}
+
+	.notfound__lede {
+		margin: var(--sp-4) auto 0;
+		max-width: 48ch;
+		text-align: center;
+		color: var(--ink-muted);
+	}
+
+	.notfound__lede code {
+		font-family: var(--font-mono);
+		font-size: 0.9em;
+		padding: 0.15em 0.4em;
+		border-radius: var(--radius-sm);
+		border: var(--hairline) solid var(--line);
+		background: var(--surface-strong);
+		color: var(--accent);
+		word-break: break-all;
+	}
+
+	.notfound__nav {
+		list-style: none;
+		margin: var(--sp-7) auto 0;
+		padding: 0;
+		max-width: 34rem;
+		border-top: var(--hairline) solid var(--line);
+	}
+
+	.notfound__nav li {
+		animation: itemIn 0.5s var(--ease-out) backwards;
+		animation-delay: calc(var(--i) * 60ms + 80ms);
+	}
+
+	@keyframes itemIn {
+		from {
+			opacity: 0;
+			transform: translateY(12px);
+		}
+	}
+
+	.notfound__nav a {
+		display: grid;
+		grid-template-columns: 1fr auto;
+		align-items: center;
+		gap: 0.2rem 1rem;
+		padding: var(--sp-4) 0;
+		border-bottom: var(--hairline) solid var(--line);
+		text-decoration: none;
+		color: var(--ink);
+		transition: padding-inline-start var(--dur) var(--ease-out), color var(--dur) var(--ease-out);
+	}
+
+	.notfound__nav a:hover {
+		padding-inline-start: 0.7rem;
+		color: var(--accent);
+	}
+
+	.notfound__nav-label {
+		font-family: var(--font-display);
+		font-size: var(--step-1);
+		font-weight: 600;
+	}
+
+	.notfound__nav-hint {
+		grid-column: 1;
+		font-size: var(--step--2);
+		color: var(--ink-faint);
+	}
+
+	.notfound__nav-arrow {
+		grid-row: 1 / span 2;
+		grid-column: 2;
+		width: 1.1rem;
+		height: 1.1rem;
+		opacity: 0.5;
+	}
+</style>
