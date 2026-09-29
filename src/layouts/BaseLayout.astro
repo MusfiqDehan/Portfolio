@@ -1,0 +1,111 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import ThemeScript from '../components/ThemeScript.astro';
+import SiteNav from '../components/SiteNav.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { SITE } from '../data/site';
+import '../styles/global.css';
+
+interface Props {
+	title: string;
+	description: string;
+	image?: string;
+	imageAlt?: string;
+	keywords?: string[];
+	type?: 'website' | 'article' | 'profile';
+	publishedTime?: string;
+	modifiedTime?: string;
+	section?: string;
+	tags?: string[];
+	noindex?: boolean;
+	jsonLd?: string;
+	/** rel=prev / rel=next for sequential article navigation. */
+	prev?: string;
+	next?: string;
+	/** Retints the entire page - used on project and article pages. */
+	role?: string;
+}
+
+const { role, ...head } = Astro.props;
+---
+
+<!doctype html>
+<html lang={SITE.lang} data-theme="dark" data-role={role}>
+	<head>
+		<ThemeScript />
+		<BaseHead {...head} />
+	</head>
+	<body>
+		<div class="substrate" aria-hidden="true"></div>
+		<SiteNav />
+		<main id="main">
+			<slot />
+		</main>
+		<SiteFooter />
+
+		<script>
+			// Scroll-reveal. One observer for the whole document; elements unobserve
+			// themselves once shown so long pages don't keep paying for it.
+			const items = document.querySelectorAll<HTMLElement>('[data-reveal]');
+			const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+			if (reduce || !('IntersectionObserver' in window)) {
+				items.forEach((el) => el.classList.add('is-revealed'));
+			} else {
+				const io = new IntersectionObserver(
+					(entries) => {
+						for (const entry of entries) {
+							if (!entry.isIntersecting) continue;
+							entry.target.classList.add('is-revealed');
+							io.unobserve(entry.target);
+						}
+					},
+					{ rootMargin: '0px 0px -8% 0px', threshold: 0.05 }
+				);
+				items.forEach((el) => io.observe(el));
+			}
+
+			// Pointer-tracked spotlight for cards (--mx/--my drive a radial gradient).
+			// Delegated from the document so cards rendered on any page participate
+			// without their own listeners, and coarse pointers are skipped entirely.
+			if (window.matchMedia('(hover: hover) and (pointer: fine)').matches && !reduce) {
+				let pending = false;
+				let lastEvent: PointerEvent | null = null;
+
+				document.addEventListener(
+					'pointermove',
+					(event) => {
+						lastEvent = event;
+						if (pending) return;
+						pending = true;
+						requestAnimationFrame(() => {
+							pending = false;
+							const e = lastEvent;
+							if (!e) return;
+							const card = (e.target as HTMLElement | null)?.closest<HTMLElement>('[data-spotlight]');
+							if (!card) return;
+							const box = card.getBoundingClientRect();
+							card.style.setProperty('--mx', `${((e.clientX - box.left) / box.width) * 100}%`);
+							card.style.setProperty('--my', `${((e.clientY - box.top) / box.height) * 100}%`);
+						});
+					},
+					{ passive: true }
+				);
+
+				// Magnetic buttons - the control drifts a few pixels toward the cursor.
+				document.querySelectorAll<HTMLElement>('[data-magnetic]').forEach((el) => {
+					const strength = 0.28;
+					el.addEventListener('pointermove', (e) => {
+						const box = el.getBoundingClientRect();
+						const dx = (e.clientX - (box.left + box.width / 2)) * strength;
+						const dy = (e.clientY - (box.top + box.height / 2)) * strength;
+						el.style.transform = `translate(${dx}px, ${dy}px)`;
+					});
+					el.addEventListener('pointerleave', () => {
+						el.style.transform = '';
+					});
+				});
+			}
+		</script>
+	</body>
+</html>
