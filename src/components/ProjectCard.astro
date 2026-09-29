@@ -1,0 +1,298 @@
+---
+import CoverArt from './CoverArt.astro';
+import Icon from './Icon.astro';
+import { ROLE_MAP } from '../data/roles';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+	project: CollectionEntry<'projects'>;
+	index?: number;
+	featured?: boolean;
+}
+
+const { project, index = 0, featured = false } = Astro.props;
+const d = project.data;
+const role = ROLE_MAP[d.primaryRole];
+---
+
+<article
+	class:list={['pcard', 'ticked', { 'pcard--featured': featured }]}
+	data-role={d.primaryRole}
+	data-spotlight
+	data-reveal
+	style={`--reveal-delay:${index * 70}ms`}
+>
+	<a class="pcard__link" href={`/projects/${project.id}`} aria-labelledby={`pc-${project.id}`}>
+		<span class="visually-hidden">Read the {d.title} case study</span>
+	</a>
+
+	<div class="pcard__media">
+		<CoverArt motif={d.motif as any} seed={project.id} ratio={featured ? '21 / 9' : '16 / 9'} />
+	</div>
+
+	<div class="pcard__body">
+		<div class="pcard__meta">
+			<span class="chip chip--accent">{role.short}</span>
+			<span class="pcard__status" data-status={d.status}>{d.status}</span>
+			<span class="pcard__period mono">{d.period}</span>
+		</div>
+
+		<h3 class="pcard__title" id={`pc-${project.id}`}>{d.title}</h3>
+		<p class="pcard__tagline">{d.tagline}</p>
+
+		{
+			d.metrics.length > 0 && (
+				<ul class="pcard__metrics">
+					{d.metrics.slice(0, featured ? 4 : 3).map((m) => (
+						<li>
+							<b>{m.value}</b>
+							<span>{m.label}</span>
+						</li>
+					))}
+				</ul>
+			)
+		}
+
+		<ul class="chip-row pcard__stack">
+			{d.stack.slice(0, featured ? 8 : 5).map((s) => <li class="chip">{s}</li>)}
+			{d.stack.length > (featured ? 8 : 5) && <li class="chip">+{d.stack.length - (featured ? 8 : 5)}</li>}
+		</ul>
+
+		<div class="pcard__foot">
+			<span class="pcard__cta">
+				Read the case study
+				<Icon name="arrow-right" class="pcard__arrow" />
+			</span>
+			{
+				d.links.length > 0 && (
+					<span class="pcard__links">
+						{d.links.map((l) => (
+							<a href={l.href} target="_blank" rel="noopener" class="pcard__ext" title={`${d.title} - ${l.label}`}>
+								<Icon name={l.kind === 'live' ? 'globe' : l.kind === 'package' ? 'package' : 'code'} size="0.9rem" />
+								{l.label}
+							</a>
+						))}
+					</span>
+				)
+			}
+		</div>
+	</div>
+</article>
+
+<style>
+	.pcard {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		border: var(--hairline) solid var(--line);
+		border-radius: var(--radius-lg);
+		background: var(--surface);
+		overflow: hidden;
+		transition:
+			border-color var(--dur) var(--ease-out),
+			transform var(--dur) var(--ease-out),
+			box-shadow var(--dur) var(--ease-out);
+	}
+
+	/* Pointer-tracked spotlight (21st.dev-style glow card), driven by --mx/--my. */
+	.pcard::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		z-index: 0;
+		background: radial-gradient(
+			22rem circle at var(--mx, 50%) var(--my, 0%),
+			var(--accent-soft),
+			transparent 62%
+		);
+		opacity: 0;
+		transition: opacity var(--dur) var(--ease-out);
+		pointer-events: none;
+	}
+
+	.pcard:hover {
+		border-color: var(--accent-line);
+		transform: translateY(-3px);
+		box-shadow: var(--shadow-2);
+	}
+
+	.pcard:hover::before {
+		opacity: 1;
+	}
+
+	.pcard:focus-within {
+		border-color: var(--accent);
+	}
+
+	.pcard__link {
+		position: absolute;
+		inset: 0;
+		z-index: 3;
+	}
+
+	.pcard__media {
+		position: relative;
+		z-index: 1;
+		border-bottom: var(--hairline) solid var(--line);
+	}
+
+	.pcard__body {
+		position: relative;
+		z-index: 2;
+		display: flex;
+		flex-direction: column;
+		gap: var(--sp-3);
+		padding: var(--sp-5);
+		flex: 1;
+	}
+
+	.pcard__meta {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.5rem;
+	}
+
+	.pcard__status {
+		font-family: var(--font-mono);
+		font-size: var(--step--2);
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+		color: var(--signal-lime);
+		display: inline-flex;
+		align-items: center;
+		gap: 0.35rem;
+	}
+
+	.pcard__status::before {
+		content: '';
+		width: 5px;
+		height: 5px;
+		border-radius: 50%;
+		background: currentColor;
+	}
+
+	.pcard__period {
+		margin-inline-start: auto;
+		font-size: var(--step--2);
+		color: var(--ink-faint);
+	}
+
+	.pcard__title {
+		font-size: var(--step-2);
+	}
+
+	.pcard--featured .pcard__title {
+		font-size: var(--step-3);
+	}
+
+	.pcard__tagline {
+		color: var(--ink-muted);
+		font-size: var(--step--1);
+		max-width: 56ch;
+	}
+
+	.pcard__metrics {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--sp-2) var(--sp-5);
+		list-style: none;
+		margin: var(--sp-2) 0 0;
+		padding: var(--sp-3) 0;
+		border-block: var(--hairline) solid var(--line);
+	}
+
+	.pcard__metrics li {
+		display: grid;
+		gap: 0.1rem;
+	}
+
+	.pcard__metrics b {
+		font-family: var(--font-display);
+		font-size: var(--step-0);
+		color: var(--accent);
+	}
+
+	.pcard__metrics span {
+		font-family: var(--font-mono);
+		font-size: var(--step--2);
+		color: var(--ink-faint);
+	}
+
+	.pcard__stack {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.pcard__foot {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--sp-3);
+		margin-block-start: auto;
+		padding-block-start: var(--sp-3);
+	}
+
+	.pcard__cta {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.45rem;
+		font-family: var(--font-mono);
+		font-size: var(--step--2);
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--accent);
+	}
+
+	.pcard__arrow {
+		width: 1em;
+		height: 1em;
+		transition: transform var(--dur) var(--ease-out);
+	}
+
+	.pcard:hover .pcard__arrow {
+		transform: translateX(4px);
+	}
+
+	.pcard__links {
+		position: relative;
+		z-index: 4;
+		display: flex;
+		gap: var(--sp-3);
+	}
+
+	.pcard__ext {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.35rem;
+		font-family: var(--font-mono);
+		font-size: var(--step--2);
+		color: var(--ink-faint);
+		text-decoration: none;
+	}
+
+	.pcard__ext:hover {
+		color: var(--ink-strong);
+	}
+
+	@media (min-width: 52rem) {
+		.pcard--featured {
+			display: grid;
+			grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+		}
+		.pcard--featured .pcard__media {
+			border-bottom: 0;
+			border-right: var(--hairline) solid var(--line);
+			height: 100%;
+		}
+		.pcard--featured .pcard__media :global(.cover) {
+			height: 100%;
+			aspect-ratio: auto;
+		}
+		.pcard--featured .pcard__body {
+			padding: var(--sp-6);
+		}
+	}
+</style>
