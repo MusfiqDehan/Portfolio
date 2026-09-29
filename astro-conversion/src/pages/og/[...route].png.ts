@@ -43,7 +43,7 @@ export const getStaticPaths: GetStaticPaths = async () => {
 			accentHex: HEX.backend,
 			kicker: 'Full stack · Backend · AI · DevOps',
 			title: 'I design and operate the systems behind the product.',
-			subtitle: '5+ years building multi-tenant SaaS, distributed pipelines and AI infrastructure.',
+			subtitle: '3+ years building multi-tenant SaaS, distributed pipelines and AI infrastructure.',
 		},
 		{
 			route: 'projects',
@@ -69,7 +69,7 @@ export const getStaticPaths: GetStaticPaths = async () => {
 			seed: 'musfiqdehan-about',
 			accentHex: HEX.ai,
 			kicker: 'About',
-			title: 'Senior Full Stack Software Engineer, Dhaka',
+			title: 'Full Stack Software Engineer, Dhaka',
 			subtitle: 'From an NLP thesis to production systems that have to stay up.',
 		},
 		{
@@ -79,7 +79,7 @@ export const getStaticPaths: GetStaticPaths = async () => {
 			accentHex: HEX.software,
 			kicker: 'Resume',
 			title: 'Md. Musfiqur Rahaman - the long version',
-			subtitle: 'Four years, four employers, and a stack that grew with the problems.',
+			subtitle: '3+ years, three employers, and a stack that grew with the problems.',
 		},
 		{
 			route: 'contact',

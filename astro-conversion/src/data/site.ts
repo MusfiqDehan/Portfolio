@@ -6,7 +6,7 @@ export const SITE = {
 	title: 'Md. Musfiqur Rahaman - Full Stack, Backend, AI & DevOps Engineer',
 	tagline: 'I build software that keeps working when the business depends on it.',
 	description:
-		'Md. Musfiqur Rahaman is a Senior Full Stack Software Engineer in Dhaka, Bangladesh. He builds SaaS platforms that serve 10,000+ daily users without downtime, sell offline when the internet drops, and onboard a new customer in a pipeline run instead of a working day - using Python, Django, FastAPI, PostgreSQL, Redis, Docker and AWS.',
+		'Md. Musfiqur Rahaman is a Full Stack Software Engineer in Dhaka, Bangladesh. He builds SaaS platforms that serve 10,000+ daily users without downtime, sell offline when the internet drops, and onboard a new customer in a pipeline run instead of a working day - using Python, Django, FastAPI, PostgreSQL, Redis, Docker and AWS.',
 	locale: 'en_US',
 	lang: 'en',
 	themeColor: '#070B14',
