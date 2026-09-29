@@ -34,8 +34,6 @@ metrics:
   - { value: 'One API', label: 'finance, inventory, HR and booking unified' }
 links:
   - { label: 'Live', href: 'https://styledesk.musfiqdehan.com', kind: live }
-  - { label: 'Backend', href: 'https://github.com/MusfiqDehan/StyleDesk-Backend', kind: code }
-  - { label: 'Frontend', href: 'https://github.com/MusfiqDehan/StyleDesk-Frontend', kind: code }
 keywords:
   [
     salon management,
