@@ -79,7 +79,7 @@ export const getStaticPaths: GetStaticPaths = async () => {
 			accentHex: HEX.software,
 			kicker: 'Resume',
 			title: 'Md. Musfiqur Rahaman - the long version',
-			subtitle: 'Four years, four employers, and a stack that grew with the problems.',
+			subtitle: '3+ years, three employers, and a stack that grew with the problems.',
 		},
 		{
 			route: 'contact',
