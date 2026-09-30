@@ -42,7 +42,7 @@ There are three ways to isolate tenants in a SaaS product, and the industry most
 
 **Schema-per-tenant.** One database, one connection pool, a PostgreSQL schema per tenant. Isolation comes from the search path, so the query does not have to remember anything.
 
-The multi-tenant gym platform this was written about uses the third. Here is the honest accounting.
+[FitPulse](/projects/fitpulse) uses the third. Here is the honest accounting.
 
 ## How it works
 
