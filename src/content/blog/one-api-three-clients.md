@@ -31,7 +31,7 @@ keywords:
 
 Most API design advice assumes one consumer: a web frontend built by the same team, in the same sprint, deployable at the same moment.
 
-The gym platform this was built for has three consumers with almost nothing in common. A React dashboard used by gym owners. A React Native app in members' pockets. And a ZKTeco biometric turnstile sitting on a gym's local network, which cannot reach the internet, cannot be redeployed, and does not care about your API conventions.
+[FitPulse](/projects/fitpulse) has three consumers with almost nothing in common. A React dashboard used by gym owners. A React Native app in members' pockets. And a ZKTeco biometric turnstile sitting on a gym's local network, which cannot reach the internet, cannot be redeployed, and does not care about your API conventions.
 
 The third one changed how I design APIs generally.
 
