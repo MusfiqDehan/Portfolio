@@ -6,15 +6,7 @@ const motif = z.enum(MOTIFS as [string, ...string[]]);
 const roleId = z.enum(['fullstack', 'backend', 'ai', 'devops', 'software']);
 
 const projects = defineCollection({
-	loader: glob({
-		base: './src/content/projects',
-		pattern: [
-			'**/*.md',
-			// Temporarily hidden from the portfolio — restore by removing these lines.
-			'!supermart.md',
-			'!fitpulse.md',
-		],
-	}),
+	loader: glob({ base: './src/content/projects', pattern: '**/*.md' }),
 	schema: z.object({
 		title: z.string(),
 		tagline: z.string(),
