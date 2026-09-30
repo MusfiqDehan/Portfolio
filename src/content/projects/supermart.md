@@ -1,8 +1,7 @@
 ---
-# Temporarily hidden from the portfolio (excluded in content.config.ts).
 title: SuperMart
-tagline: Retail software with a till that keeps taking money when the internet goes down.
-summary: A point-of-sale and business management platform for retail chains. Shops keep selling through internet outages and every offline sale reconciles exactly once when the connection returns - no lost revenue, no double charges, no overselling stock two cashiers are both holding.
+tagline: Retail software with a full online store, a till that keeps selling when the internet drops, and one stock truth for both.
+summary: A multi-tenant retail platform for chains that sell in shops and online. Customers browse and order on the web storefront; staff run the counter on web or desktop POS. Shops keep selling through outages, every offline sale reconciles exactly once, concurrent cashiers cannot oversell the last unit, and each business runs in its own isolated data space.
 period: 2025 - Present
 startISO: '2025-08'
 status: live
@@ -27,27 +26,26 @@ stack:
     SSLCommerz,
   ]
 highlights:
-  - Shops keep selling during internet outages - queues never stop moving, and no sale is lost to a connection the business does not control.
+  - A complete ecommerce storefront shares the product catalogue with in-shop POS - one barcode, one price list, stock scoped per branch.
+  - Shops keep selling during internet outages on the desktop till - queues never stop, and no sale is lost to a connection the business does not control.
   - Offline sales reconcile exactly once when the connection returns, so a customer is never charged twice and no takings go missing from the books.
   - Two cashiers scanning the last item in stock cannot both sell it - the second is told immediately instead of the shop discovering it at stock-take.
-  - Each retail business runs in its own isolated data space, and each shop sees only its own stock, sales and staff.
-  - Permissions are described once and enforced everywhere, so a new role takes minutes to define and forgetting one locks a page rather than exposing it.
+  - Each retail business runs in its own isolated data space; each shop sees only its own stock, sales and staff.
+  - Permissions are described once and enforced everywhere - a new role takes minutes to define, and forgetting one locks a page rather than exposing it.
   - Subscription billing and local card payments through SSLCommerz, with duplicate payment callbacks settling the same invoice instead of creating a second one.
 metrics:
+  - { value: 'Web + POS', label: 'one platform for shop and online' }
   - { value: 'Keeps selling', label: 'when the internet drops' }
   - { value: 'No double charges', label: 'on retried or replayed sales' }
-  - { value: 'No overselling', label: 'with concurrent cashiers' }
   - { value: 'Per-shop', label: 'stock, staff and takings' }
 links:
-  - { label: 'Live', href: 'https://shop.musfiqdehan.com', kind: live }
-  - { label: 'Tenant demo', href: 'https://demo.shop.musfiqdehan.com', kind: live }
-  - { label: 'Backend', href: 'https://github.com/MusfiqDehan/PoS-ERP-System-Backend', kind: code }
-  - { label: 'Frontend', href: 'https://github.com/MusfiqDehan/PoS-ERP-System-Frontend', kind: code }
-  - { label: 'Desktop', href: 'https://github.com/MusfiqDehan/POS-Offline-Desktop-Application', kind: code }
+  - { label: 'Platform', href: 'https://supermart.musfiqdehan.com', kind: live }
+  - { label: 'Store demo', href: 'https://demo.supermart.musfiqdehan.com', kind: live }
 keywords:
   [
     POS system,
-    ERP SaaS,
+    ecommerce SaaS,
+    ERP retail,
     offline first,
     Tauri,
     multi-tenant Django,
@@ -62,24 +60,31 @@ order: 2
 
 ## In plain terms
 
-SuperMart is the software a shop uses to sell things and the software the head office uses to run the shops: the till at the counter, the stock behind it, the staff who work there, and the reports the owner reads on Sunday night.
+SuperMart is the software a shop uses to sell things and the software the head office uses to run the shops: the till at the counter, the online storefront customers browse at home, the stock behind both, the staff who work there, and the reports the owner reads on Sunday night.
 
-Its defining feature is unglamorous and worth real money: **when the internet goes down, the till keeps working.** The cashier carries on scanning and taking payment. When the connection comes back, every sale made during the outage is sent up and recorded exactly once - not zero times, and not twice.
+Its defining features are unglamorous and worth real money: **when the internet goes down, the till keeps working**, and **the website and the counter sell from the same catalogue** without two spreadsheets drifting apart.
 
-**Why it matters commercially:** in a shop, an hour offline is an hour of refused customers. Retail internet in Bangladesh is not something a shop owner controls, and "sorry, our system is down" is a sentence that sends people to the shop next door.
+**Why it matters commercially:** in a shop, an hour offline is an hour of refused customers. Retail internet in Bangladesh is not something a shop owner controls, and "sorry, our system is down" is a sentence that sends people to the shop next door. Selling online without a separate inventory system means the owner is not reconciling web orders against a notebook at the back.
 
 ## The problem
 
 A point of sale is the least forgiving screen in business software. Every other page in a business system can show a loading spinner and be forgiven. The till cannot: there is a customer holding cash, a queue behind them, and a shop whose revenue for the next ten minutes depends entirely on whether the software agrees to take the money.
 
-SuperMart has to hold four promises at once, and they pull against each other:
+SuperMart has to hold five promises at once, and they pull against each other:
 
 - **Separate businesses must not see each other.** Several retail companies share one platform.
 - **Separate shops must not see each other.** Inside one company, a cashier has no business reading another branch's stock or takings.
 - **Stock must not go negative.** Two cashiers scanning the last unit is a normal Tuesday, not a rare edge case.
 - **The till must keep selling offline.** Connectivity is not a guarantee, and lost sales are the one failure the product exists to prevent.
+- **Online and in-store must agree on what is for sale.** Split systems mean overselling the last unit on the web while someone is holding it at the counter.
 
-The last promise is what makes this genuinely hard, because selling offline means acting without knowing the current truth. Everything below is the accounting of that tension.
+The last two promises are what make this genuinely hard, because selling offline and selling online both mean acting without perfect knowledge of the current truth. Everything below is the accounting of that tension.
+
+## Web store and counter on one platform
+
+The ecommerce piece is not a separate product bolted on. Company-wide product data - names, barcodes, prices, images - lives once. Stock levels and sales belong to a branch. A customer orders online; fulfilment and deduction follow the same rules as a walk-in sale, with branch scoping and permission checks on every mutation.
+
+For the business, that means launching a web channel is turning on a surface the platform already understands, not exporting CSVs to a third-party cart. For engineering, it means checkout, inventory, and RBAC were designed once and reused - the same idempotency and locking story whether the client is a browser tab or a Tauri till.
 
 ## Keeping businesses and shops apart
 
@@ -104,7 +109,7 @@ The threat is not hypothetical. A cashier who edits a shop identifier in a web r
 
 The naive approach to permissions is a chain of "if this person is a manager…". It works until the third customer asks for a role that does not exist yet - and by then the logic is scattered across two hundred screens.
 
-SuperMart instead keeps a single register of every capability in the product (`pos`, `inventory`, `reports`, `billing`) with a level for each (`view`, `edit`, `full`). Roles are built by composing those grants. The backend enforces it:
+SuperMart instead keeps a single register of every capability in the product (`pos`, `inventory`, `reports`, `billing`, ecommerce modules) with a level for each (`view`, `edit`, `full`). Roles are built by composing those grants. The backend enforces it:
 
 ```python
 class SaleViewSet(ModelViewSet):
@@ -119,7 +124,7 @@ Two business outcomes follow. Defining a new role for a customer takes minutes r
 
 Subscription billing is where multi-tenancy stops being an abstraction and starts being money. Platform-level records - packages, limits, whether a customer is on trial, active or overdue - live on the platform side. Each company's own payment gateway credentials live on theirs, because those are their secrets.
 
-Payments run through SSLCommerz, and payment notifications are treated as something that **can and will arrive more than once**. A duplicated notification settles the same invoice instead of creating a second one, which is the difference between correct books and a customer support conversation. Package limits are enforced in one place, so a limit applies whether the action came from the dashboard, the desktop till or the API.
+Payments run through SSLCommerz, and payment notifications are treated as something that **can and will arrive more than once**. A duplicated notification settles the same invoice instead of creating a second one, which is the difference between correct books and a customer support conversation. Package limits are enforced in one place, so a limit applies whether the action came from the dashboard, the desktop till, the storefront, or the API.
 
 ## Checkout: the moment everything else exists to protect
 
@@ -175,6 +180,7 @@ The mitigations are honesty rather than cleverness - a visible offline indicator
 
 ## The result
 
+- **Online and in-store** share one catalogue and one permission model instead of two systems that drift.
 - **Sales continue through internet outages**, so revenue depends on the shop being open rather than on the connection being up.
 - **Every offline sale lands exactly once** - no lost takings at close of day, no customer charged twice.
 - **Overselling is prevented at the moment of sale**, not discovered at stock-take.
@@ -183,4 +189,4 @@ The mitigations are honesty rather than cleverness - a visible offline indicator
 
 ## What it demonstrates
 
-Four hard problems that all have to hold at the same time: customer separation enforced by the database rather than by discipline, permissions that compose instead of branching on job titles, correctness when two people act in the same second, and a reliable agreement between a desktop till, an unreliable network and a server - the kind of work that decides whether retail software is trusted with the money.
+Five hard problems that all have to hold at the same time: customer separation enforced by the database rather than by discipline, permissions that compose instead of branching on job titles, correctness when two people act in the same second, a reliable agreement between a desktop till, an unreliable network and a server, and a web channel that does not fork the inventory model - the kind of work that decides whether retail software is trusted with the money.
