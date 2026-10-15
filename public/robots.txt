@@ -7,4 +7,5 @@ Disallow: /og/
 # Agent-readable summaries of this site (llmstxt.org convention).
 # /llms.txt      index: who this is, what is here, one line per page
 # /llms-full.txt every case study and article inlined, in one request
+Sitemap: https://musfiqdehan.com/sitemap.xml
 Sitemap: https://musfiqdehan.com/sitemap-index.xml
