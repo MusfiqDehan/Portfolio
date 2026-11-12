@@ -222,7 +222,7 @@ export const ROLES: Role[] = [
 			},
 		],
 		proof: [
-			{ metric: 'Public', label: 'package other developers install and rely on', project: 'Data Preprocessors' },
+			{ metric: 'Public', label: 'package other developers install and rely on', project: 'data-preprocessors' },
 			{ metric: 'Mentoring', label: 'junior engineers across two companies' },
 			{ metric: "Master's", label: 'in IT while shipping full time, University of Dhaka' },
 		],
