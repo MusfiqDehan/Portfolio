@@ -17,5 +17,9 @@
 			theme = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
 		}
 		root.dataset.theme = theme;
+		const color = theme === 'dark' ? '#070B14' : '#F4F4F0';
+		const syncMeta = () => document.querySelector('meta[name="theme-color"]')?.setAttribute('content', color);
+		syncMeta();
+		document.addEventListener('DOMContentLoaded', syncMeta, { once: true });
 	})();
 </script>
