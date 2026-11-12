@@ -438,71 +438,9 @@ const stats = [
 </style>
 
 <script>
-	// Character-scramble role rotator. Deliberately cheap: one rAF loop, and it
-	// stops entirely when the user prefers reduced motion or the tab is hidden.
-	const slot = document.getElementById('roleSlot');
-	const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+	import { initRoleScrambler } from '../lib/machines/role-scrambler';
 
-	if (slot && !reduce) {
-		const roles = (slot.dataset.roles ?? '').split('|').filter(Boolean);
-		const CHARS = '!<>-_\\/[]{}-=+*^?#________';
-		let index = 0;
-		let frame = 0;
-		let queue: { from: string; to: string; start: number; end: number; char?: string }[] = [];
-		let raf = 0;
-
-		function setText(next: string) {
-			const current = slot!.textContent ?? '';
-			const length = Math.max(current.length, next.length);
-			queue = [];
-			for (let i = 0; i < length; i++) {
-				const start = Math.floor(Math.random() * 24);
-				queue.push({
-					from: current[i] ?? '',
-					to: next[i] ?? '',
-					start,
-					end: start + Math.floor(Math.random() * 24) + 8,
-				});
-			}
-			frame = 0;
-			cancelAnimationFrame(raf);
-			update();
-		}
-
-		function update() {
-			let output = '';
-			let done = 0;
-			for (const item of queue) {
-				if (frame >= item.end) {
-					done++;
-					output += item.to;
-				} else if (frame >= item.start) {
-					if (!item.char || Math.random() < 0.28) {
-						item.char = CHARS[Math.floor(Math.random() * CHARS.length)];
-					}
-					output += `<span class="scramble">${item.char}</span>`;
-				} else {
-					output += item.from;
-				}
-			}
-			slot!.innerHTML = output;
-			if (done < queue.length) {
-				frame++;
-				raf = requestAnimationFrame(update);
-			}
-		}
-
-		let timer = window.setInterval(() => {
-			if (document.hidden) return;
-			index = (index + 1) % roles.length;
-			setText(roles[index]);
-		}, 3200);
-
-		window.addEventListener('pagehide', () => {
-			clearInterval(timer);
-			cancelAnimationFrame(raf);
-		});
-	}
+	initRoleScrambler();
 </script>
 
 <style is:global>
