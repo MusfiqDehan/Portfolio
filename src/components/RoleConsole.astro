@@ -381,49 +381,7 @@ const glyphFor: Record<string, IconName> = {
 </style>
 
 <script>
-	const console_ = document.querySelector<HTMLElement>('.role-console');
-	if (console_) {
-		const tabs = Array.from(console_.querySelectorAll<HTMLButtonElement>('[data-role-tab]'));
-		const panels = Array.from(console_.querySelectorAll<HTMLElement>('[data-role-panel]'));
+	import { initRoleLensMachine } from '../lib/machines/role-lens';
 
-		function select(roleId: string, focusTab = false) {
-			for (const tab of tabs) {
-				const on = tab.dataset.roleTab === roleId;
-				tab.classList.toggle('is-selected', on);
-				tab.setAttribute('aria-selected', String(on));
-				tab.tabIndex = on ? 0 : -1;
-				if (on && focusTab) tab.focus();
-			}
-			for (const panel of panels) {
-				panel.classList.toggle('is-selected', panel.dataset.rolePanel === roleId);
-			}
-
-			// Retint the whole page to this role's accent.
-			document.documentElement.dataset.role = roleId;
-
-			const nodes = tabs.find((t) => t.dataset.roleTab === roleId)?.dataset.nodes?.split(',') ?? [];
-			window.dispatchEvent(new CustomEvent('role:change', { detail: { roleId, nodes } }));
-		}
-
-		tabs.forEach((tab) => {
-			tab.addEventListener('click', () => select(tab.dataset.roleTab!));
-		});
-
-		// Roving tabindex - arrow keys move between roles, as a tablist should.
-		console_.querySelector('[role="tablist"]')?.addEventListener('keydown', (e) => {
-			const event = e as KeyboardEvent;
-			const i = tabs.findIndex((t) => t.getAttribute('aria-selected') === 'true');
-			let next = -1;
-			if (event.key === 'ArrowDown' || event.key === 'ArrowRight') next = (i + 1) % tabs.length;
-			else if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') next = (i - 1 + tabs.length) % tabs.length;
-			else if (event.key === 'Home') next = 0;
-			else if (event.key === 'End') next = tabs.length - 1;
-			if (next < 0) return;
-			event.preventDefault();
-			select(tabs[next].dataset.roleTab!, true);
-		});
-
-		// Light the first role once the diagram's own listener is registered.
-		requestAnimationFrame(() => select(tabs[0]?.dataset.roleTab ?? 'fullstack'));
-	}
+	initRoleLensMachine();
 </script>
