@@ -19,6 +19,7 @@ All interactive client-side state is modeled as explicit, zero-dependency Finite
 - **`navIndicator` & `siteScroll`** (`src/lib/machines/site-nav.ts`): Dock indicator (`'hidden' | 'anchored' | 'tracking'`) and sticky header/scroll progress (`'at-top' | 'stuck'`).
 - **`tocScrollspy`** (`src/lib/machines/toc-scrollspy.ts`): `'idle' | 'tracking'` section scrollspy for `/blog/[...slug]` and `/projects/[...slug]` with `aria-current="location"`.
 - **`roleScrambler`** (`src/lib/machines/role-scrambler.ts`): `'disabled' | 'holding' | 'scrambling' | 'paused'` character rotator on `#roleSlot`.
+- **`codeCopy:<id>`** (`src/lib/machines/code-copy.ts`): `'idle' | 'copied' | 'error'` code block copy button with automatic timeout reset.
 - **`viewportEffects`** (`src/lib/machines/viewport-effects.ts`): `'active' | 'reduced-motion'` coordinator for `[data-reveal]`, `[data-spotlight]`, and `[data-magnetic]`.
 
 Every machine automatically projects its current state onto its root element's `data-state` attribute (while preserving existing `.is-*` classes) and registers itself in `window.__PORTFOLIO_MACHINES__` (`Map<string, MachineInstance>`) for runtime inspection and testing.
