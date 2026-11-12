@@ -131,16 +131,25 @@ const jsonLd = graph([
 		<div class="container container--wide">
 			<h2 class="resume-h2" id="skills-title"><span class="mono">02</span> Skill matrix</h2>
 
-			<div class="matrix-filter no-print" role="group" aria-label="Filter skills by role">
-				<button type="button" class="mfilter is-on" data-filter="all">All</button>
+			<div class="matrix-filter no-print" role="radiogroup" aria-label="Filter skills by role">
+				<button type="button" class="mfilter is-on" role="radio" aria-checked="true" tabindex="0" data-filter="all">All</button>
 				{
 					ROLES.map((r) => (
-						<button type="button" class="mfilter" data-filter={r.id} data-role={r.id}>
+						<button
+							type="button"
+							class="mfilter"
+							role="radio"
+							aria-checked="false"
+							tabindex="-1"
+							data-filter={r.id}
+							data-role={r.id}
+						>
 							<span class="mfilter__dot" />
 							{r.short}
 						</button>
 					))
 				}
+				<p class="visually-hidden" role="status" aria-live="polite" data-filter-status></p>
 			</div>
 
 			<div class="matrix" id="skillMatrix">
@@ -624,29 +633,8 @@ const jsonLd = graph([
 </style>
 
 <script>
-	// Skill-matrix role filter. Dims rather than removes, so the surrounding
-	// groups keep their shape and the page does not jump.
-	const filters = document.querySelectorAll<HTMLButtonElement>('.mfilter');
-	const skills = document.querySelectorAll<HTMLElement>('.skill');
-	const groups = document.querySelectorAll<HTMLElement>('.mgroup');
+	import { initSkillMatrixMachine } from '../lib/machines/filter-group';
 
-	filters.forEach((button) => {
-		button.addEventListener('click', () => {
-			const value = button.dataset.filter!;
-			filters.forEach((f) => f.classList.toggle('is-on', f === button));
-			document.documentElement.dataset.role = value === 'all' ? '' : value;
-
-			skills.forEach((skill) => {
-				const match = value === 'all' || (skill.dataset.roles ?? '').split(' ').includes(value);
-				skill.classList.toggle('is-dim', !match);
-			});
-
-			groups.forEach((group) => {
-				const any = Array.from(group.querySelectorAll('.skill')).some((s) => !s.classList.contains('is-dim'));
-				group.classList.toggle('is-empty', !any);
-			});
-		});
-	});
-
+	initSkillMatrixMachine();
 	document.getElementById('printResume')?.addEventListener('click', () => window.print());
 </script>
