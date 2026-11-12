@@ -397,8 +397,19 @@ html:not(.js) [data-reveal] {
 }
 
 /* ==========================================================================
-   Prose - article body
+   Prose & Code Blocks (Article & Project case study bodies)
    ========================================================================== */
+
+/* Generic inline code */
+:not(pre) > code {
+	font-family: var(--font-mono);
+	font-size: 0.88em;
+	padding: 0.15em 0.4em;
+	border-radius: var(--radius-sm);
+	border: var(--hairline) solid var(--line);
+	background: var(--surface-strong);
+	color: var(--ink-strong);
+}
 
 .article-body {
 	max-width: var(--measure);
@@ -485,6 +496,8 @@ html:not(.js) [data-reveal] {
 	color: var(--ink-strong);
 }
 
+/* Code blocks (both in .article-body and standalone .astro-code) */
+pre.astro-code,
 .article-body pre {
 	position: relative;
 	padding: var(--sp-5);
@@ -492,16 +505,42 @@ html:not(.js) [data-reveal] {
 	border-radius: var(--radius);
 	background: var(--code-bg) !important;
 	overflow-x: auto;
+	font-family: var(--font-mono);
 	font-size: var(--step--1);
-	line-height: 1.6;
+	line-height: 1.65;
 	tab-size: 2;
+	scrollbar-width: thin;
+	scrollbar-color: var(--line-strong) transparent;
 }
 
+pre.astro-code::-webkit-scrollbar,
+.article-body pre::-webkit-scrollbar {
+	height: 6px;
+}
+
+pre.astro-code::-webkit-scrollbar-track,
+.article-body pre::-webkit-scrollbar-track {
+	background: transparent;
+}
+
+pre.astro-code::-webkit-scrollbar-thumb,
+.article-body pre::-webkit-scrollbar-thumb {
+	background: var(--line-strong);
+	border-radius: 3px;
+}
+
+pre.astro-code::-webkit-scrollbar-thumb:hover,
+.article-body pre::-webkit-scrollbar-thumb:hover {
+	background: var(--accent);
+}
+
+pre.astro-code code,
 .article-body pre code {
 	padding: 0;
 	border: 0;
 	background: none;
 	font-size: inherit;
+	color: inherit;
 }
 
 .article-body table {
@@ -540,14 +579,154 @@ html:not(.js) [data-reveal] {
 	margin-block: var(--sp-7);
 }
 
-/* Shiki dual-theme swap */
+/* ==========================================================================
+   Syntax Highlighting (Shiki Dual Themes)
+   ========================================================================== */
+
+/* Base / Dark theme defaults (site default is dark) */
+.astro-code,
+.astro-code span {
+	color: var(--shiki-dark, inherit) !important;
+	font-style: var(--shiki-dark-font-style, inherit);
+	font-weight: var(--shiki-dark-font-weight, inherit);
+	text-decoration: var(--shiki-dark-text-decoration, inherit);
+}
+
+.astro-code span {
+	background-color: transparent !important;
+}
+
+[data-theme='dark'] .astro-code,
+[data-theme='dark'] .astro-code span {
+	color: var(--shiki-dark, inherit) !important;
+	font-style: var(--shiki-dark-font-style, inherit);
+	font-weight: var(--shiki-dark-font-weight, inherit);
+	text-decoration: var(--shiki-dark-text-decoration, inherit);
+}
+
+[data-theme='dark'] .astro-code span {
+	background-color: transparent !important;
+}
+
+/* Light theme overrides */
 [data-theme='light'] .astro-code,
 [data-theme='light'] .astro-code span {
-	color: var(--shiki-light) !important;
-	background-color: var(--shiki-light-bg) !important;
-	font-style: var(--shiki-light-font-style) !important;
-	font-weight: var(--shiki-light-font-weight) !important;
-	text-decoration: var(--shiki-light-text-decoration) !important;
+	color: var(--shiki-light, inherit) !important;
+	font-style: var(--shiki-light-font-style, inherit);
+	font-weight: var(--shiki-light-font-weight, inherit);
+	text-decoration: var(--shiki-light-text-decoration, inherit);
+}
+
+[data-theme='light'] .astro-code span {
+	background-color: transparent !important;
+}
+
+/* ==========================================================================
+   Code Block Container & Copy Machine Controls
+   ========================================================================== */
+
+.code-block {
+	position: relative;
+	margin-block: var(--sp-5);
+	border: var(--hairline) solid var(--line);
+	border-radius: var(--radius);
+	background: var(--code-bg);
+	overflow: hidden;
+	transition: border-color var(--dur) var(--ease-out), box-shadow var(--dur) var(--ease-out);
+}
+
+.code-block:hover {
+	border-color: var(--line-strong);
+}
+
+.code-block:focus-within {
+	border-color: var(--accent-line);
+}
+
+.code-block__header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--sp-3);
+	padding: 0.45rem var(--sp-4);
+	background: color-mix(in srgb, var(--bg-raised) 70%, var(--surface-strong));
+	border-bottom: var(--hairline) solid var(--line);
+	font-family: var(--font-mono);
+	font-size: var(--step--2);
+}
+
+.code-block__lang {
+	font-size: var(--step--2);
+	font-weight: 600;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	color: var(--ink-faint);
+	user-select: none;
+}
+
+.code-block__copy {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4rem;
+	padding: 0.25rem 0.6rem;
+	border: var(--hairline) solid var(--line);
+	border-radius: var(--radius-sm);
+	background: var(--surface);
+	color: var(--ink-muted);
+	font-family: var(--font-mono);
+	font-size: var(--step--2);
+	letter-spacing: 0.04em;
+	cursor: pointer;
+	user-select: none;
+	transition:
+		color var(--dur-fast) var(--ease-out),
+		border-color var(--dur-fast) var(--ease-out),
+		background var(--dur-fast) var(--ease-out),
+		transform var(--dur-fast) var(--ease-spring);
+}
+
+.code-block__copy:hover {
+	color: var(--ink-strong);
+	border-color: var(--accent-line);
+	background: var(--accent-soft);
+	transform: translateY(-1px);
+}
+
+.code-block__copy[data-state='copied'] {
+	color: var(--signal-lime);
+	border-color: var(--signal-lime);
+	background: color-mix(in srgb, var(--signal-lime) 15%, transparent);
+}
+
+[data-theme='light'] .code-block__copy[data-state='copied'] {
+	color: var(--signal-lime);
+	background: color-mix(in srgb, var(--signal-lime) 18%, transparent);
+}
+
+.code-block__copy-icon {
+	display: grid;
+	place-items: center;
+	line-height: 0;
+	width: 13px;
+	height: 13px;
+}
+
+.code-block__copy-icon svg {
+	width: 100%;
+	height: 100%;
+}
+
+.code-block__copy-text {
+	line-height: 1;
+}
+
+/* When pre is inside .code-block, collapse outer borders/margins */
+.code-block > pre.astro-code,
+.code-block > .article-body pre {
+	margin: 0;
+	border: none;
+	border-radius: 0;
+	background: transparent !important;
 }
 
 /* Table wrapper for horizontal overflow */
