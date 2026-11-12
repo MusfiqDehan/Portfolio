@@ -517,21 +517,7 @@ const jsonLd = graph([
 </style>
 
 <script>
-	const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('.rail-toc a'));
-	if (links.length) {
-		const targets = links
-			.map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1))))
-			.filter((el): el is HTMLElement => Boolean(el));
+	import { initTocScrollspy } from '../../lib/machines/toc-scrollspy';
 
-		const io = new IntersectionObserver(
-			(entries) => {
-				for (const entry of entries) {
-					if (!entry.isIntersecting) continue;
-					links.forEach((a) => a.classList.toggle('is-current', a.hash === `#${entry.target.id}`));
-				}
-			},
-			{ rootMargin: '-10% 0px -70% 0px' }
-		);
-		targets.forEach((t) => io.observe(t));
-	}
+	initTocScrollspy();
 </script>
