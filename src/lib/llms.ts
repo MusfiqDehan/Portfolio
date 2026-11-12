@@ -80,11 +80,11 @@ export function buildLlmsTxt(projects: Projects, posts: Posts, generatedAt: Date
 	/* ----------------------------------------------------------------- Nav */
 	out.push('## Pages');
 	out.push('');
-	out.push(`- [Home](${abs('/')}): Overview, the interactive role console, and a live architecture diagram of the systems he builds.`);
-	out.push(`- [Work](${abs('/projects')}): ${projects.length} engineering case studies, each written as problem, solution and measurable result, opening with a plain-language summary.`);
+	out.push(`- [Home](${abs('/')}): Overview, the interactive role console (\`?role=fullstack|backend|ai|devops|software\`), and a live architecture diagram of the systems he builds.`);
+	out.push(`- [Work](${abs('/projects')}): ${projects.length} engineering case studies (\`?category=fullstack|backend|ai|devops|software\`), each written as problem, solution and measurable result, opening with a plain-language summary.`);
 	out.push(`- [About](${abs('/about')}): Working principles and their business consequences, career timeline, and the same experience mapped onto five job titles.`);
-	out.push(`- [Resume](${abs('/resume')}): Full employment history, a role-filterable skill matrix, and education.`);
-	out.push(`- [Writing](${abs('/blog')}): ${posts.length} long-form engineering articles, each opening with a plain-language explanation of the problem and what it costs a business.`);
+	out.push(`- [Resume](${abs('/resume')}): Full employment history, a role-filterable skill matrix (\`?role=fullstack|backend|ai|devops|software\`), and education.`);
+	out.push(`- [Writing](${abs('/blog')}): ${posts.length} long-form engineering articles (\`?category=fullstack|backend|ai|devops|software\`), each opening with a plain-language explanation of the problem and what it costs a business.`);
 	out.push(`- [Contact](${abs('/contact')}): Contact channels, working preferences, and FAQ.`);
 	out.push('');
 
