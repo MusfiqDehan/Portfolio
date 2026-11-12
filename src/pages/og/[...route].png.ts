@@ -22,14 +22,10 @@ type Card = {
 	subtitle?: string;
 };
 
-// Accents resolved to hex here: sharp rasterises without a CSS cascade.
-const HEX: Record<string, string> = {
-	fullstack: '#a78bfa',
-	backend: '#22d3ee',
-	ai: '#f472b6',
-	devops: '#fbbf24',
-	software: '#a3e635',
-};
+// Accents resolved to hex from ROLE_MAP: sharp rasterises without a CSS cascade.
+const HEX: Record<string, string> = Object.fromEntries(
+	Object.entries(ROLE_MAP).map(([id, role]) => [id, role.accent.toLowerCase()])
+);
 
 export const getStaticPaths: GetStaticPaths = async () => {
 	const projects = await getCollection('projects');
