@@ -35,6 +35,9 @@ src/
 │  └─ blog/              9 long-form engineering articles
 ├─ lib/
 │  ├─ cover.ts           Generative schematic cover art (see below)
+│  ├─ fsm.ts             Zero-dependency typed Finite State Machine kernel + agent registry
+│  ├─ llms.ts            /llms.txt and /llms-full.txt builders
+│  ├─ machines/          Explicit client state machines (theme, role-lens, diagram, filters, nav, toc, scrambler, viewport)
 │  └─ seo.ts             JSON-LD graph builders
 ├─ components/           Astro components, each with scoped styles
 ├─ layouts/BaseLayout    Head, nav, footer, scroll-reveal, spotlight, magnetic controls
