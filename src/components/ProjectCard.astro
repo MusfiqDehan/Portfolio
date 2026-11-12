@@ -164,6 +164,18 @@ const role = ROLE_MAP[d.primaryRole];
 		gap: 0.35rem;
 	}
 
+	.pcard__status[data-status='active'] {
+		color: var(--signal-cyan);
+	}
+
+	.pcard__status[data-status='shipped'] {
+		color: var(--signal-violet);
+	}
+
+	.pcard__status[data-status='maintained'] {
+		color: var(--signal-amber);
+	}
+
 	.pcard__status::before {
 		content: '';
 		width: 5px;
