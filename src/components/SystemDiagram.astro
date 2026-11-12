@@ -213,7 +213,12 @@ const GLYPHS: Record<string, string> = {
 		opacity: 1;
 	}
 
-	.sysd__node:is(:hover, :focus-visible) .sysd__glyph {
+	.sysd__node.is-pinned .sysd__node-ring {
+		opacity: 1;
+		stroke-width: 2.2;
+	}
+
+	.sysd__node:is(:hover, :focus-visible, .is-pinned) .sysd__glyph {
 		opacity: 1;
 	}
 
@@ -292,57 +297,7 @@ const GLYPHS: Record<string, string> = {
 </style>
 
 <script>
-	import { ARCH_NODES } from '../data/architecture';
+	import { initSystemDiagramMachines } from '../lib/machines/system-diagram';
 
-	const detail = new Map(ARCH_NODES.map((n) => [n.id, { label: n.label, text: n.detail }]));
-
-	document.querySelectorAll<HTMLElement>('.sysd').forEach((diagram) => {
-		const readout = diagram.querySelector<HTMLElement>('.sysd__readout');
-		const key = readout?.querySelector<HTMLElement>('.sysd__readout-key');
-		const val = readout?.querySelector<HTMLElement>('.sysd__readout-val');
-		const idle = { key: 'Hover a node', val: val?.textContent ?? '' };
-
-		function show(nodeId: string | null) {
-			if (!key || !val) return;
-			const d = nodeId ? detail.get(nodeId) : null;
-			key.textContent = d ? d.label : idle.key;
-			val.textContent = d ? d.text : idle.val;
-		}
-
-		diagram.querySelectorAll<SVGGElement>('.sysd__node').forEach((node) => {
-			const id = node.dataset.node ?? null;
-			const on = () => {
-				show(id);
-				node.classList.add('is-active');
-			};
-			const off = () => {
-				show(null);
-				node.classList.remove('is-active');
-			};
-			node.addEventListener('pointerenter', on);
-			node.addEventListener('focus', on);
-			node.addEventListener('pointerleave', off);
-			node.addEventListener('blur', off);
-		});
-	});
-
-	/**
-	 * Public hook used by the Role Console: light the nodes a role owns and every
-	 * edge whose two endpoints are both lit.
-	 */
-	window.addEventListener('role:change', (event) => {
-		const { nodes, roleId } = (event as CustomEvent<{ nodes: string[]; roleId: string | null }>).detail;
-		document.querySelectorAll<HTMLElement>('.sysd').forEach((diagram) => {
-			diagram.dataset.focus = roleId ?? 'all';
-			const lit = new Set(nodes);
-			diagram.querySelectorAll<SVGGElement>('.sysd__node').forEach((n) => {
-				n.classList.toggle('is-lit', lit.has(n.dataset.node ?? ''));
-			});
-			diagram.querySelectorAll<SVGGElement>('.sysd__edge').forEach((e) => {
-				const from = e.getAttribute('data-from') ?? '';
-				const to = e.getAttribute('data-to') ?? '';
-				e.classList.toggle('is-lit', lit.has(from) && lit.has(to));
-			});
-		});
-	});
+	initSystemDiagramMachines();
 </script>
