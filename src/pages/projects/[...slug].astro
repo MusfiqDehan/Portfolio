@@ -430,8 +430,13 @@ const jsonLd = graph([
 	.rail-demo code {
 		font-family: var(--font-mono);
 		font-size: var(--step--2);
-		color: var(--ink-muted);
+		color: var(--ink-strong);
+		background: var(--surface-strong);
+		padding: 0.2em 0.5em;
+		border-radius: var(--radius-sm);
+		border: var(--hairline) solid var(--line);
 		word-break: break-all;
+		user-select: all;
 	}
 
 	.project__prose {
@@ -506,6 +511,8 @@ const jsonLd = graph([
 
 <script>
 	import { initTocScrollspy } from '../../lib/machines/toc-scrollspy';
+	import { initCodeCopyMachines } from '../../lib/machines/code-copy';
 
 	initTocScrollspy();
+	initCodeCopyMachines();
 </script>
