@@ -427,65 +427,9 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path === href 
 </style>
 
 <script>
-	// --- Theme toggle -------------------------------------------------------
-	const root = document.documentElement;
-	document.getElementById('themeToggle')?.addEventListener('click', () => {
-		const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
-		root.dataset.theme = next;
-		try {
-			localStorage.setItem('theme', next);
-		} catch {}
-		document.querySelector('meta[name="theme-color"]')?.setAttribute('content', next === 'dark' ? '#070B14' : '#F4F4F0');
-	});
+	import { initThemeMachine } from '../lib/machines/theme';
+	import { initSiteNavMachines } from '../lib/machines/site-nav';
 
-	// --- Sliding dock indicator --------------------------------------------
-	const nav = document.querySelector<HTMLElement>('.nav-links');
-	const indicator = document.querySelector<HTMLElement>('.nav-links__indicator');
-
-	function moveIndicator(target: HTMLElement | null) {
-		if (!nav || !indicator || !target) return;
-		const navBox = nav.getBoundingClientRect();
-		const box = target.getBoundingClientRect();
-		indicator.style.width = `${box.width}px`;
-		indicator.style.transform = `translateX(${box.left - navBox.left}px)`;
-		indicator.classList.add('is-ready');
-	}
-
-	function resetIndicator() {
-		moveIndicator(nav?.querySelector<HTMLElement>('.nav-link.is-active') ?? null);
-		if (!nav?.querySelector('.nav-link.is-active')) indicator?.classList.remove('is-ready');
-	}
-
-	if (nav && indicator) {
-		nav.querySelectorAll<HTMLElement>('.nav-link').forEach((link) => {
-			link.addEventListener('pointerenter', () => moveIndicator(link));
-			link.addEventListener('focus', () => moveIndicator(link));
-		});
-		nav.addEventListener('pointerleave', resetIndicator);
-		nav.addEventListener('focusout', resetIndicator);
-		requestAnimationFrame(resetIndicator);
-		window.addEventListener('resize', resetIndicator, { passive: true });
-	}
-
-	// --- Sticky border + scroll progress ------------------------------------
-	const header = document.getElementById('siteNav');
-	const progress = document.getElementById('scrollProgress');
-	let ticking = false;
-
-	function onScroll() {
-		if (ticking) return;
-		ticking = true;
-		requestAnimationFrame(() => {
-			const y = window.scrollY;
-			header?.classList.toggle('is-stuck', y > 8);
-			if (progress) {
-				const max = document.documentElement.scrollHeight - window.innerHeight;
-				progress.style.width = max > 0 ? `${Math.min(100, (y / max) * 100)}%` : '0%';
-			}
-			ticking = false;
-		});
-	}
-
-	window.addEventListener('scroll', onScroll, { passive: true });
-	onScroll();
+	initThemeMachine();
+	initSiteNavMachines();
 </script>
