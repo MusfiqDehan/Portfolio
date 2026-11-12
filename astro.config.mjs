@@ -1,4 +1,3 @@
-// @ts-check
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import { EnumChangefreq } from 'sitemap';
@@ -80,31 +79,6 @@ function getContentDates() {
 
 const contentDates = getContentDates();
 
-/**
- * Generates sitemap.xml in dist/ and public/ as an alias to sitemap-index.xml
- * so search engines and tools looking for /sitemap.xml directly get a 200 OK.
- * @returns {import('astro').AstroIntegration}
- */
-function sitemapXmlIntegration() {
-	return {
-		name: 'sitemap-xml-alias',
-		hooks: {
-			'astro:build:done': async ({ dir, logger }) => {
-				const destDir = fileURLToPath(dir);
-				const indexPath = path.join(destDir, 'sitemap-index.xml');
-				const distSitemapPath = path.join(destDir, 'sitemap.xml');
-				const publicSitemapPath = path.join(process.cwd(), 'public', 'sitemap.xml');
-
-				if (fs.existsSync(indexPath)) {
-					fs.copyFileSync(indexPath, distSitemapPath);
-					fs.copyFileSync(indexPath, publicSitemapPath);
-					logger.info('Copied sitemap-index.xml to sitemap.xml in dist/ and public/');
-				}
-			},
-		},
-	};
-}
-
 // https://astro.build/config
 export default defineConfig({
 	site: 'https://musfiqdehan.com',
@@ -141,7 +115,6 @@ export default defineConfig({
 				return item;
 			},
 		}),
-		sitemapXmlIntegration(),
 	],
 	markdown: {
 		shikiConfig: {
