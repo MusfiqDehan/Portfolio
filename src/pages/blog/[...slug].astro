@@ -1,6 +1,7 @@
 ---
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import ParallaxBanner from '../../components/ParallaxBanner.astro';
 import CoverArt from '../../components/CoverArt.astro';
 import Icon from '../../components/Icon.astro';
 import PostCard from '../../components/PostCard.astro';
@@ -34,7 +35,10 @@ const role = ROLE_MAP[d.primaryRole];
 const allPosts = await getCollection('blog');
 const related = allPosts
 	.filter((p) => p.id !== post.id)
-	.map((p) => ({ post: p, score: p.data.tags.filter((t) => d.tags.includes(t)).length + (p.data.primaryRole === d.primaryRole ? 1 : 0) }))
+	.map((p) => ({
+		post: p,
+		score: p.data.tags.filter((t) => d.tags.includes(t)).length + (p.data.primaryRole === d.primaryRole ? 1 : 0),
+	}))
 	.filter((r) => r.score > 0)
 	.sort((a, b) => b.score - a.score)
 	.slice(0, 3)
@@ -84,8 +88,8 @@ const jsonLd = graph([
 	jsonLd={jsonLd}
 >
 	<article class="post">
-		<header class="post__head">
-			<div class="container">
+		<ParallaxBanner scene="s2" compact>
+			<div class="post__head-inner">
 				<nav class="crumbs" aria-label="Breadcrumb">
 					<a href="/">Home</a>
 					<Icon name="arrow-right" size="0.7rem" />
@@ -111,13 +115,13 @@ const jsonLd = graph([
 					<span><Icon name="terminal" size="0.9rem" />by Md. Musfiqur Rahaman</span>
 				</div>
 			</div>
+		</ParallaxBanner>
 
-			<div class="container container--wide">
-				<div class="post__cover">
-					<CoverArt motif={d.motif as any} seed={post.id} ratio="32 / 9" />
-				</div>
+		<div class="container container--wide post__cover-wrap">
+			<div class="post__cover">
+				<CoverArt motif={d.motif as any} seed={post.id} ratio="32 / 9" />
 			</div>
-		</header>
+		</div>
 
 		<div class="container container--wide post__layout">
 			<aside class="post__rail">
@@ -165,19 +169,22 @@ const jsonLd = graph([
 		<footer class="post__foot">
 			<div class="container container--wide">
 				<div class="post__author panel ticked" data-spotlight>
-					<img
-						src="/media/about/hotel-intercontinental-130.jpg"
-						width="72"
-						height="72"
-						alt="Md. Musfiqur Rahaman"
-						loading="lazy"
-						decoding="async"
-					/>
+					<picture class="post__author-pic">
+						<source type="image/avif" srcset="/media/about/hotel-intercontinental-portrait-400.avif" />
+						<source type="image/webp" srcset="/media/about/hotel-intercontinental-portrait-400.webp" />
+						<img
+							src="/media/about/hotel-intercontinental-portrait-400.jpg"
+							width="76"
+							height="76"
+							alt="Md. Musfiqur Rahaman"
+							loading="lazy"
+							decoding="async"
+						/>
+					</picture>
 					<div>
 						<p class="post__author-name">Md. Musfiqur Rahaman</p>
 						<p class="post__author-bio">
-							Full Stack Software Engineer in {CONTACT.locality}. I build the software businesses run on -
-							platforms serving 10,000+ people a day, tills that keep selling offline, releases nobody notices.
+							Full Stack Software Engineer in {CONTACT.locality}. I build the software businesses run on - platforms serving 10,000+ people a day, tills that keep selling offline, releases nobody notices.
 						</p>
 						<div class="post__author-links">
 							<a class="btn" href="/about">About me<Icon name="arrow-right" class="btn__icon" /></a>
@@ -225,18 +232,18 @@ const jsonLd = graph([
 </BaseLayout>
 
 <style>
-	.post__head {
-		padding-block: var(--sp-6) 0;
-		background: linear-gradient(180deg, var(--accent-soft), transparent 60%);
+	.post__head-inner {
+		max-width: 56rem;
 	}
 
 	.crumbs {
 		display: flex;
 		align-items: center;
+		flex-wrap: wrap;
 		gap: 0.5rem;
 		font-family: var(--font-mono);
 		font-size: var(--step--2);
-		color: var(--ink-faint);
+		color: var(--ink-muted);
 		margin-block-end: var(--sp-5);
 	}
 
@@ -258,7 +265,7 @@ const jsonLd = graph([
 	.post__title {
 		margin-block-start: var(--sp-4);
 		font-size: var(--step-5);
-		max-width: 20ch;
+		max-width: 22ch;
 	}
 
 	.post__desc {
@@ -266,14 +273,14 @@ const jsonLd = graph([
 		max-width: 60ch;
 		font-size: var(--step-1);
 		color: var(--ink-muted);
-		line-height: 1.45;
+		line-height: 1.5;
 	}
 
 	.post__meta {
 		display: flex;
 		flex-wrap: wrap;
 		gap: var(--sp-4);
-		margin-block: var(--sp-5) var(--sp-6);
+		margin-block-start: var(--sp-5);
 		font-family: var(--font-mono);
 		font-size: var(--step--2);
 		color: var(--ink-faint);
@@ -285,10 +292,15 @@ const jsonLd = graph([
 		gap: 0.4rem;
 	}
 
+	.post__cover-wrap {
+		margin-block-start: var(--sp-6);
+	}
+
 	.post__cover {
 		border: var(--hairline) solid var(--line);
 		border-radius: var(--radius-lg);
 		overflow: hidden;
+		box-shadow: var(--shadow-1);
 	}
 
 	/* --- Layout --- */
@@ -411,6 +423,7 @@ const jsonLd = graph([
 		gap: var(--sp-4);
 		grid-template-columns: 1fr;
 		padding: var(--sp-6);
+		align-items: start;
 	}
 
 	@media (min-width: 40rem) {
@@ -420,12 +433,13 @@ const jsonLd = graph([
 		}
 	}
 
-	.post__author img {
-		width: 72px;
-		height: 72px;
+	.post__author-pic img {
+		width: 76px;
+		height: 76px;
 		border-radius: 50%;
 		object-fit: cover;
-		border: var(--hairline) solid var(--line-strong);
+		object-position: center 22%;
+		border: 2px solid var(--accent-line);
 	}
 
 	.post__author-name {
@@ -468,6 +482,7 @@ const jsonLd = graph([
 		padding: var(--sp-4);
 		border: var(--hairline) solid var(--line);
 		border-radius: var(--radius);
+		background: var(--surface);
 		text-decoration: none;
 		color: var(--ink);
 		transition: border-color var(--dur) var(--ease-out), background var(--dur) var(--ease-out);
