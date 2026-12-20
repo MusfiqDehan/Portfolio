@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import ParallaxBanner from '../../components/ParallaxBanner.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
 import SectionHead from '../../components/SectionHead.astro';
 import FilterTabs from '../../components/FilterTabs.astro';
@@ -31,7 +32,6 @@ const jsonLd = graph([
 
 const totalStack = new Set(projects.flatMap((p) => p.data.stack)).size;
 
-/** Discipline tabs, in the site's canonical role order, skipping empty ones. */
 const categories = ROLES.map((role) => ({
 	id: role.id,
 	label: role.short,
@@ -53,24 +53,20 @@ const categories = ROLES.map((role) => ({
 	image="/og/projects.png"
 	jsonLd={jsonLd}
 >
-	<section class="section page-head">
-		<div class="container container--wide">
-			<SectionHead
-				index="Work"
-				title="Hard problems, and what solving them changed"
-				lede="Each one starts with a plain-language summary of what it does and why a business should care, then goes into the design decision, the trade-off I accepted and the measurable result. Read the first section or the whole thing - both work."
-				level={1}
-			/>
+	<ParallaxBanner scene="s2">
+		<SectionHead
+			index="Work"
+			title="Hard problems, and what solving them changed"
+			lede="Each one starts with a plain-language summary of what it does and why a business should care, then goes into the design decision, the trade-off I accepted and the measurable result."
+			level={1}
+		/>
 
-			<ul class="pfilter" data-reveal>
-				<li><span class="pfilter__stat"><b>{projects.length}</b> case studies</span></li>
-				<li><span class="pfilter__stat"><b>{totalStack}</b> technologies</span></li>
-				<li>
-					<span class="pfilter__stat"><b>{ROLES.length}</b> disciplines</span>
-				</li>
-			</ul>
-		</div>
-	</section>
+		<ul class="pfilter" data-reveal>
+			<li><span class="pfilter__stat"><b>{projects.length}</b> case studies</span></li>
+			<li><span class="pfilter__stat"><b>{totalStack}</b> technologies</span></li>
+			<li><span class="pfilter__stat"><b>{ROLES.length}</b> disciplines</span></li>
+		</ul>
+	</ParallaxBanner>
 
 	<section class="section">
 		<div class="container container--wide">
@@ -92,10 +88,7 @@ const categories = ROLES.map((role) => ({
 					<span class="label label--accent">Not on this page</span>
 					<h2>Client and internal work I cannot publish</h2>
 					<p>
-						Attendance and payroll engines that replaced manual timesheets, messaging infrastructure across email,
-						push, SMS and WhatsApp, payment and sign-in integrations, and the monolith-to-services migration I am
-						leading now. I can walk through the architecture and the outcomes of any of it in a conversation,
-						without the client-identifying detail.
+						Attendance and payroll engines that replaced manual timesheets, messaging infrastructure across email, push, SMS and WhatsApp, payment and sign-in integrations, and the monolith-to-services migration I am leading now. I can walk through the architecture and the outcomes of any of it in a conversation, without the client-identifying detail.
 					</p>
 				</div>
 				<a class="btn btn--primary" href="/contact" data-magnetic>
@@ -108,11 +101,6 @@ const categories = ROLES.map((role) => ({
 </BaseLayout>
 
 <style>
-	.page-head {
-		padding-block-start: var(--sp-8);
-		padding-block-end: var(--sp-7);
-	}
-
 	.pfilter {
 		display: flex;
 		flex-wrap: wrap;
