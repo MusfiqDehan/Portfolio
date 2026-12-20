@@ -1,0 +1,395 @@
+---
+/**
+ * Full-bleed 3-plane 2.5D Day/Night Parallax Stage (nano-banana-parallax).
+ * Supports three architectural roles:
+ *   - `cover`: Monumental Z-sandwiched opening cover with parting canopy flanks
+ *   - `chapter`: Mid-page narrative 3-plane landscape interlude
+ *   - `finale`: Full-bleed closing river horizon CTA stage
+ */
+
+export type SceneId = 's1' | 's2' | 's3';
+
+interface Props {
+	scene: SceneId;
+	variant: 'cover' | 'chapter' | 'finale';
+	id?: string;
+	ariaLabelledby?: string;
+	priority?: boolean;
+	class?: string;
+}
+
+const { scene, variant, id, ariaLabelledby, priority = false, class: className = '' } = Astro.props;
+
+const srcsetFor = (name: string) =>
+	`/assets/layers/${name}-1280.webp 1280w, /assets/layers/${name}-1920.webp 1920w, /assets/layers/${name}-3840.webp 3840w`;
+
+const fallbackFor = (name: string) => `/assets/layers/${name}-1920.webp`;
+const sizes = '100vw';
+const isSplitNear = scene === 's1';
+const loadingMode = priority ? 'eager' : 'lazy';
+const fetchPrio = priority ? 'high' : 'auto';
+---
+
+<section
+	class:list={['pstage', `pstage--${variant}`, `pstage--${scene}`, className]}
+	id={id}
+	aria-labelledby={ariaLabelledby}
+	data-parallax-stage={variant}
+>
+	<div class="pstage__viewport">
+		<div class="pstage__layers" aria-hidden="true">
+			<!-- Plane 1: z-scene (Far world, Day & Night paired plates) -->
+			<div class="pstage__plane pstage__plane--scene" data-plane="scene" data-layer-theme="light">
+				<img
+					src={fallbackFor(`${scene}-scene-day`)}
+					srcset={srcsetFor(`${scene}-scene-day`)}
+					sizes={sizes}
+					width="3840"
+					height="2160"
+					alt=""
+					loading={loadingMode}
+					fetchpriority={fetchPrio}
+				/>
+			</div>
+			<div class="pstage__plane pstage__plane--scene" data-plane="scene" data-layer-theme="dark">
+				<img
+					src={fallbackFor(`${scene}-scene-night`)}
+					srcset={srcsetFor(`${scene}-scene-night`)}
+					sizes={sizes}
+					width="3840"
+					height="2160"
+					alt=""
+					loading={loadingMode}
+					fetchpriority={fetchPrio}
+				/>
+			</div>
+
+			<!-- Feathered atmospheric scrim behind copy pockets (zero visible box edges) -->
+			<div class="pstage__atmosphere"></div>
+
+			<!-- Optional Z-Sandwiched Monumental Title Plane (between z-scene and z-mid/z-near) -->
+			{
+				variant === 'cover' && (
+					<div class="pstage__title-plane" data-plane="title">
+						<slot name="sandwiched-title" />
+					</div>
+				)
+			}
+
+			<!-- Plane 2: z-mid (Grounded midground silhouette, Day & Night paired) -->
+			<div class="pstage__plane pstage__plane--mid" data-plane="mid" data-layer-theme="light">
+				<img
+					src={fallbackFor(`${scene}-mid-day`)}
+					srcset={srcsetFor(`${scene}-mid-day`)}
+					sizes={sizes}
+					width="3840"
+					height="2160"
+					alt=""
+					loading={loadingMode}
+				/>
+			</div>
+			<div class="pstage__plane pstage__plane--mid" data-plane="mid" data-layer-theme="dark">
+				<img
+					src={fallbackFor(`${scene}-mid-night`)}
+					srcset={srcsetFor(`${scene}-mid-night`)}
+					sizes={sizes}
+					width="3840"
+					height="2160"
+					alt=""
+					loading={loadingMode}
+				/>
+			</div>
+
+			<!-- Plane 3: z-near (Near-lens botanical framing, split parting flanks for s1) -->
+			{
+				isSplitNear ? (
+					<>
+						<div class="pstage__plane pstage__plane--near pstage__plane--near-left" data-plane="near-left" data-layer-theme="light">
+							<img
+								src={fallbackFor(`${scene}-near-left-day`)}
+								srcset={srcsetFor(`${scene}-near-left-day`)}
+								sizes={sizes}
+								width="3840"
+								height="2160"
+								alt=""
+								loading={loadingMode}
+							/>
+						</div>
+						<div class="pstage__plane pstage__plane--near pstage__plane--near-left" data-plane="near-left" data-layer-theme="dark">
+							<img
+								src={fallbackFor(`${scene}-near-left-night`)}
+								srcset={srcsetFor(`${scene}-near-left-night`)}
+								sizes={sizes}
+								width="3840"
+								height="2160"
+								alt=""
+								loading={loadingMode}
+							/>
+						</div>
+						<div class="pstage__plane pstage__plane--near pstage__plane--near-right" data-plane="near-right" data-layer-theme="light">
+							<img
+								src={fallbackFor(`${scene}-near-right-day`)}
+								srcset={srcsetFor(`${scene}-near-right-day`)}
+								sizes={sizes}
+								width="3840"
+								height="2160"
+								alt=""
+								loading={loadingMode}
+							/>
+						</div>
+						<div class="pstage__plane pstage__plane--near pstage__plane--near-right" data-plane="near-right" data-layer-theme="dark">
+							<img
+								src={fallbackFor(`${scene}-near-right-night`)}
+								srcset={srcsetFor(`${scene}-near-right-night`)}
+								sizes={sizes}
+								width="3840"
+								height="2160"
+								alt=""
+								loading={loadingMode}
+							/>
+						</div>
+					</>
+				) : (
+					<>
+						<div class="pstage__plane pstage__plane--near" data-plane="near" data-layer-theme="light">
+							<img
+								src={fallbackFor(`${scene}-near-day`)}
+								srcset={srcsetFor(`${scene}-near-day`)}
+								sizes={sizes}
+								width="3840"
+								height="2160"
+								alt=""
+								loading={loadingMode}
+							/>
+						</div>
+						<div class="pstage__plane pstage__plane--near" data-plane="near" data-layer-theme="dark">
+							<img
+								src={fallbackFor(`${scene}-near-night`)}
+								srcset={srcsetFor(`${scene}-near-night`)}
+								sizes={sizes}
+								width="3840"
+								height="2160"
+								alt=""
+								loading={loadingMode}
+							/>
+						</div>
+					</>
+				)
+			}
+		</div>
+
+		<!-- Copy pocket layer sitting in guaranteed open sky/mist clearance -->
+		<div class="pstage__content" data-plane="copy">
+			<slot />
+		</div>
+	</div>
+</section>
+
+<style>
+	.pstage {
+		position: relative;
+		width: 100%;
+		overflow: clip;
+		isolation: isolate;
+		background: var(--bg-deep);
+	}
+
+	.pstage--cover {
+		min-height: 100svh;
+		display: grid;
+	}
+
+	.pstage--chapter {
+		min-height: clamp(30rem, 68svh, 46rem);
+		display: grid;
+		margin-block: var(--sp-7);
+	}
+
+	.pstage--finale {
+		min-height: clamp(34rem, 78svh, 52rem);
+		display: grid;
+		margin-block-start: var(--sp-7);
+	}
+
+	.pstage__viewport {
+		position: relative;
+		width: 100%;
+		min-height: inherit;
+		display: grid;
+		overflow: hidden;
+	}
+
+	/* Shared cover-sized overscan layer stack */
+	.pstage__layers {
+		position: absolute;
+		inset: -4%;
+		width: 108%;
+		height: 108%;
+		pointer-events: none;
+		user-select: none;
+	}
+
+	.pstage__plane {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		transition: opacity 650ms var(--ease-out);
+	}
+
+	.pstage__plane img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: center bottom;
+	}
+
+	.pstage--s2 .pstage__plane img {
+		object-position: 68% bottom;
+	}
+
+	.pstage--s3 .pstage__plane img {
+		object-position: center 72%;
+	}
+
+	/* Day vs Night dual-plate visibility */
+	:global([data-theme='light']) .pstage__plane[data-layer-theme='dark'],
+	:global([data-theme='dark']) .pstage__plane[data-layer-theme='light'] {
+		opacity: 0;
+	}
+
+	:global([data-theme='light']) .pstage__plane[data-layer-theme='light'],
+	:global([data-theme='dark']) .pstage__plane[data-layer-theme='dark'] {
+		opacity: 1;
+	}
+
+	/* Strict 3-plane Z-order with sandwiched monumental title */
+	.pstage__plane--scene {
+		z-index: 1;
+	}
+
+	.pstage__atmosphere {
+		position: absolute;
+		inset: 0;
+		z-index: 2;
+		pointer-events: none;
+	}
+
+	/* Soft, edge-free atmospheric contrast feather tuned per scene */
+	.pstage--cover .pstage__atmosphere {
+		background:
+			radial-gradient(ellipse 64% 48% at 50% 28%, var(--stage-veil), transparent 82%),
+			linear-gradient(180deg, transparent 74%, color-mix(in srgb, var(--bg) 92%, transparent) 100%);
+	}
+
+	.pstage--chapter .pstage__atmosphere {
+		background:
+			radial-gradient(ellipse 64% 72% at 24% 46%, var(--stage-veil-strong), transparent 76%),
+			linear-gradient(180deg, color-mix(in srgb, var(--bg) 96%, transparent) 0%, transparent 14%, transparent 86%, color-mix(in srgb, var(--bg) 96%, transparent) 100%);
+	}
+
+	.pstage--finale .pstage__atmosphere {
+		background:
+			radial-gradient(ellipse 70% 58% at 44% 38%, var(--stage-veil-strong), transparent 78%),
+			linear-gradient(180deg, color-mix(in srgb, var(--bg) 96%, transparent) 0%, transparent 16%, transparent 88%, color-mix(in srgb, var(--bg) 94%, transparent) 100%);
+	}
+
+	/* Sandwiched title plane sits strictly BEHIND z-mid (4) and z-near (5),
+	   elevated into the calm open sky just above the mossy ridge so every letter
+	   reads crisply while the tallest fern fronds kiss the lower baseline. */
+	.pstage__title-plane {
+		position: absolute;
+		inset: 0;
+		z-index: 3;
+		display: flex;
+		align-items: flex-end;
+		justify-content: center;
+		padding-inline: clamp(1rem, 4vw, 3rem);
+		padding-block-end: clamp(36svh, 40svh, 44svh);
+		pointer-events: none;
+	}
+
+	.pstage__plane--mid {
+		z-index: 4;
+	}
+
+	/* Tuck z-mid downward so the mossy embankment frames the lower 28-33% cleanly */
+	.pstage--cover .pstage__plane--mid img {
+		transform: translateY(15%);
+	}
+
+	.pstage--s2 .pstage__plane--mid img {
+		transform: translate(6%, 8%);
+	}
+
+	.pstage--s3 .pstage__plane--mid img {
+		transform: translate(-4%, 6%);
+	}
+
+	.pstage__plane--near {
+		z-index: 5;
+	}
+
+	/* Tuck outer canopy flanks outward so upper center sky stays 100% clear */
+	.pstage__plane--near-left img {
+		transform: translate(-13%, -3%);
+	}
+
+	.pstage__plane--near-right img {
+		transform: translate(13%, -3%);
+	}
+
+	.pstage--s2 .pstage__plane--near img,
+	.pstage--s3 .pstage__plane--near img {
+		transform: translateX(10%);
+	}
+
+	@media (max-width: 60rem) {
+		.pstage__plane--near-left img {
+			transform: translateX(-24%);
+		}
+		.pstage__plane--near-right img {
+			transform: translateX(24%);
+		}
+		.pstage--s2 .pstage__plane--near img,
+		.pstage--s3 .pstage__plane--near img {
+			transform: translateX(24%);
+			opacity: 0.72;
+		}
+		.pstage__title-plane {
+			padding-block-end: clamp(32svh, 36svh, 40svh);
+		}
+	}
+
+	@media (max-width: 36rem) {
+		.pstage__plane--near-left img {
+			transform: translateX(-32%);
+		}
+		.pstage__plane--near-right img {
+			transform: translateX(32%);
+		}
+		.pstage--cover .pstage__plane--mid img {
+			transform: translateY(18%);
+		}
+	}
+
+	.pstage__content {
+		position: relative;
+		z-index: 6;
+		width: 100%;
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+	}
+
+	.pstage--cover .pstage__content {
+		justify-content: flex-start;
+		padding-block-start: clamp(4.6rem, 11.5svh, 7.2rem);
+		padding-block-end: clamp(2rem, 5svh, 4rem);
+	}
+
+	.pstage--chapter .pstage__content,
+	.pstage--finale .pstage__content {
+		padding-block: clamp(3.5rem, 8svh, 6.5rem);
+	}
+</style>
