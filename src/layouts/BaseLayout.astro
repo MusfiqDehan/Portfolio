@@ -22,11 +22,15 @@ interface Props {
 	/** rel=prev / rel=next for sequential article navigation. */
 	prev?: string;
 	next?: string;
+	/** Optional LCP image URL to preload in <head>. */
+	preloadImage?: string;
 	/** Retints the entire page - used on project and article pages. */
 	role?: string;
+	/** Keeps top navigation hidden at p = 0 on the Homepage cinema cover. */
+	hideNavAtTop?: boolean;
 }
 
-const { role, ...head } = Astro.props;
+const { role, hideNavAtTop = false, ...head } = Astro.props;
 ---
 
 <!doctype html>
@@ -36,8 +40,8 @@ const { role, ...head } = Astro.props;
 		<BaseHead {...head} />
 	</head>
 	<body>
-		<div class="substrate" aria-hidden="true"></div>
-		<SiteNav />
+		<div class="nature-canvas" aria-hidden="true"></div>
+		<SiteNav hideAtTop={hideNavAtTop} />
 		<main id="main">
 			<slot />
 		</main>
@@ -45,8 +49,10 @@ const { role, ...head } = Astro.props;
 
 		<script>
 			import { initViewportEffects } from '../lib/machines/viewport-effects';
+			import { initParallaxStages } from '../lib/machines/parallax-stage';
 
 			initViewportEffects();
+			initParallaxStages();
 		</script>
 	</body>
 </html>
