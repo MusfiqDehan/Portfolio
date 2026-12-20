@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import ParallaxBanner from '../../components/ParallaxBanner.astro';
 import PostCard from '../../components/PostCard.astro';
 import SectionHead from '../../components/SectionHead.astro';
 import FilterTabs from '../../components/FilterTabs.astro';
@@ -12,7 +13,6 @@ const posts = (await getCollection('blog')).sort((a, b) => b.data.pubDate.valueO
 
 const tags = [...new Set(posts.flatMap((p) => p.data.tags))].sort();
 
-/** Discipline tabs, in the site's canonical role order, skipping empty ones. */
 const categories = ROLES.map((role) => ({
 	id: role.id,
 	label: role.short,
@@ -56,28 +56,26 @@ const jsonLd = graph([
 	image="/og/blog.png"
 	jsonLd={jsonLd}
 >
-	<section class="section page-head">
-		<div class="container container--wide">
-			<SectionHead
-				index="Writing"
-				title="Lessons that cost something to learn"
-				lede="No tutorials on things I have not run. Every article comes out of a decision I had to make, defend and then live with in production - and every one starts with a plain-language summary of the problem and why it costs money, before the technical detail begins."
-				level={1}
-			/>
+	<ParallaxBanner scene="s2">
+		<SectionHead
+			index="Writing"
+			title="Lessons that cost something to learn"
+			lede="No tutorials on things I have not run. Every article comes out of a decision I had to make, defend and then live with in production - starting with a plain-language summary before the technical detail begins."
+			level={1}
+		/>
 
-			<div class="blog-index__meta" data-reveal>
-				<ul class="blog-index__stats">
-					<li><b>{posts.length}</b> articles</li>
-					<li><b>{categories.length}</b> disciplines</li>
-					<li><b>{totalMinutes}</b> minutes of reading</li>
-				</ul>
-				<a class="btn" href="/rss.xml">
-					<Icon name="rss" class="btn__icon" />
-					Subscribe via RSS
-				</a>
-			</div>
+		<div class="blog-index__meta" data-reveal>
+			<ul class="blog-index__stats">
+				<li><b>{posts.length}</b> articles</li>
+				<li><b>{categories.length}</b> disciplines</li>
+				<li><b>{totalMinutes}</b> minutes of reading</li>
+			</ul>
+			<a class="btn" href="/rss.xml">
+				<Icon name="rss" class="btn__icon" />
+				Subscribe via RSS
+			</a>
 		</div>
-	</section>
+	</ParallaxBanner>
 
 	<section class="section">
 		<div class="container container--wide">
@@ -105,11 +103,6 @@ const jsonLd = graph([
 </BaseLayout>
 
 <style>
-	.page-head {
-		padding-block-start: var(--sp-8);
-		padding-block-end: var(--sp-7);
-	}
-
 	.blog-index__meta {
 		display: flex;
 		flex-wrap: wrap;
