@@ -24,7 +24,7 @@ const glyphFor: Record<string, IconName> = {
 <section class="section role-console" id="capabilities" aria-labelledby="capabilities-title">
 	<div class="container container--wide">
 		<div class="section-head" data-reveal>
-			<span class="section-head__index">01 / Capability console</span>
+			<span class="section-head__index">Capability console</span>
 			<h2 class="section-head__title" id="capabilities-title">Five job titles, one set of results</h2>
 			<p class="section-head__lede">
 				Job titles slice the same work differently. Pick the one you are hiring for and the diagram, the
@@ -97,9 +97,8 @@ const glyphFor: Record<string, IconName> = {
 						</div>
 
 						<ul class="role-panel__caps">
-							{role.capabilities.map((c, ci) => (
+							{role.capabilities.map((c) => (
 								<li class="cap ticked">
-									<span class="cap__index">{String(ci + 1).padStart(2, '0')}</span>
 									<h4 class="cap__title">{c.title}</h4>
 									<p class="cap__detail">{c.detail}</p>
 								</li>
