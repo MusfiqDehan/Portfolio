@@ -5,6 +5,9 @@
  * against the hairline UI.
  */
 export type IconName =
+	| 'sprig'
+	| 'document'
+	| 'arrow-down'
 	| 'github'
 	| 'linkedin'
 	| 'leetcode'
@@ -58,6 +61,15 @@ interface Props {
 const { name, size = '1em', class: className = '', label } = Astro.props;
 
 const P: Record<IconName, string> = {
+	sprig: `<path stroke-width="1.1" d="M4 22C6 16 12 10 19 5"/>
+		<g fill="currentColor" stroke="none">
+			<path d="M13.1 10C12.4 4.1 17.4 2.4 22.8 1.2C21.5 7.4 18.9 10.4 13.1 10Z"/>
+			<path d="M8.2 14.5C4.5 10.8 6.5 5.5 9.2 2.8C11.4 6.8 11.9 11 8.2 14.5Z"/>
+			<path d="M9.2 14.8C13.6 11 18.6 11.2 22.8 12.8C19 16.3 14.1 18.1 9.2 14.8Z"/>
+			<path d="M5.1 19.1C1.8 18.1.9 14.1 1.6 10.7C5.1 12.7 6.1 15.3 5.1 19.1ZM5.9 19.6C9.7 17.7 13.2 18 16.6 20.9C11.6 22.3 8.7 22 5.9 19.6Z"/>
+		</g>`,
+	document: '<path d="M13.5 2.5H6A1.5 1.5 0 0 0 4.5 4v16A1.5 1.5 0 0 0 6 21.5h12a1.5 1.5 0 0 0 1.5-1.5V8.5Z"/><path d="M13 3v6h6M8.5 13h7m-7 4h5"/>',
+	'arrow-down': '<path d="M12 3v17m-6-6 6 6 6-6"/>',
 	github:
 		'<path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.4 3.4 0 0 0-.9-2.6c3-.3 6.2-1.5 6.2-6.7A5.2 5.2 0 0 0 19.9 5a4.9 4.9 0 0 0-.1-3.6s-1.1-.3-3.7 1.4a12.7 12.7 0 0 0-6.6 0C6.9 1.1 5.8 1.4 5.8 1.4A4.9 4.9 0 0 0 5.7 5a5.2 5.2 0 0 0-1.4 3.7c0 5.2 3.2 6.4 6.2 6.7a3.4 3.4 0 0 0-.9 2.6V22" transform="translate(0 1)"/>',
 	linkedin:

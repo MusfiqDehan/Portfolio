@@ -41,7 +41,10 @@
 	--radius-xl: 26px;
 	--hairline: 1px;
 	--container: 1240px;
-	--container-wide: 1440px;
+	--container-wide: 1360px;
+	--header-h: clamp(4.75rem, 6vw, 5.5rem);
+	--page-edge: clamp(1.25rem, 5vw, 5.5rem);
+	--tabbar-height: 0px;
 	--measure: 66ch;
 
 	/* --- Motion ----------------------------------------------------------- */
@@ -52,19 +55,13 @@
 	--dur: 280ms;
 	--dur-slow: 600ms;
 
-	/* --- Nightfall Nature Signals (default root = dark) ------------------- */
-	--signal-cyan: #52d6ca;    /* Moonlit River Jade (Backend) */
-	--signal-violet: #f29a72;  /* Warm Coral Lantern (Full Stack) */
-	--signal-pink: #ee92b5;    /* Twilight Lotus (AI) */
-	--signal-amber: #f2c15c;   /* Firefly Amber (DevOps) */
-	--signal-lime: #94d67a;    /* Monsoon Leaf (Engineering / Status) */
+}
 
-	/* Default accent - overridden per-role by the Role Console & page scopes */
-	--accent: var(--signal-cyan);
-	--accent-soft: color-mix(in srgb, var(--accent) 14%, transparent);
-	--accent-line: color-mix(in srgb, var(--accent) 42%, transparent);
-
-	color-scheme: dark;
+@media (width < 62rem) {
+	:root {
+		--header-h: 4.25rem;
+		--tabbar-height: calc(3.55rem + env(safe-area-inset-bottom, 0px));
+	}
 }
 
 /* --------------------------------------------------------------------------
@@ -73,16 +70,22 @@
    -------------------------------------------------------------------------- */
 :root,
 [data-theme='dark'] {
+	--brand: #bedbb6;
+	--signal-cyan: #91cfc3;
+	--signal-violet: var(--brand);
+	--signal-pink: #dfbca7;
+	--signal-amber: #e9ce91;
+	--signal-lime: #b2d291;
 	--bg: #0a1417;
 	--bg-deep: #060d10;
-	--bg-raised: #112024;
-	--surface: rgba(17, 32, 36, 0.72);
+	--bg-raised: #101f22;
+	--surface: rgba(17, 32, 36, 0.84);
 	--surface-strong: rgba(25, 46, 52, 0.84);
-	--surface-solid: #132429;
+	--surface-solid: #15272a;
 	--surface-glass: rgba(10, 20, 23, 0.76);
 
 	--ink: #e7efe9;
-	--ink-strong: #f6f8f4;
+	--ink-strong: #f5f4e9;
 	--ink-muted: #a6b9b0;
 	--ink-faint: #849a90;
 	--ink-on-accent: #071113;
@@ -90,20 +93,20 @@
 	--line: rgba(212, 232, 220, 0.11);
 	--line-strong: rgba(212, 232, 220, 0.22);
 
-	--ambient-1: rgba(82, 214, 202, 0.1);
+	--ambient-1: rgba(153, 198, 172, 0.1);
 	--ambient-2: rgba(242, 193, 92, 0.08);
 	--ambient-3: rgba(148, 214, 122, 0.06);
 
 	--shadow-1: 0 2px 6px rgba(3, 8, 10, 0.35);
-	--shadow-2: 0 16px 38px -14px rgba(2, 7, 9, 0.72);
+	--shadow-2: 0 16px 38px -14px rgba(2, 7, 9, 0.84);
 	--shadow-3: 0 32px 72px -24px rgba(2, 7, 9, 0.85);
 	--glow: 0 0 0 1px var(--accent-line), 0 0 34px -10px var(--accent-soft);
 
 	--code-bg: #091317;
-	--selection: rgba(82, 214, 202, 0.28);
+	--selection: rgba(153, 198, 172, 0.28);
 
 	/* Parallax stage inks for Night sky pockets */
-	--stage-ink: #f5f7f2;
+	--stage-ink: #fff9e9;
 	--stage-ink-muted: #d2dfd8;
 	--stage-veil: rgba(7, 15, 19, 0.62);
 	--stage-veil-strong: rgba(7, 15, 19, 0.82);
@@ -116,24 +119,30 @@
    Warm morning limestone, deep banyan ink, botanical earth pigments.
    -------------------------------------------------------------------------- */
 [data-theme='light'] {
+	--brand: #214e39;
+	--signal-cyan: #21625d;
+	--signal-violet: var(--brand);
+	--signal-pink: #864d36;
+	--signal-amber: #77551e;
+	--signal-lime: #41622c;
 	--bg: #f6f2e9;
 	--bg-deep: #ebe4d5;
-	--bg-raised: #fbf8f1;
-	--surface: rgba(251, 248, 241, 0.78);
+	--bg-raised: #faf9f1;
+	--surface: rgba(255, 254, 246, 0.86);
 	--surface-strong: rgba(243, 237, 224, 0.9);
 	--surface-solid: #fcf9f3;
 	--surface-glass: rgba(246, 242, 233, 0.82);
 
-	--ink: #1b2a22;
-	--ink-strong: #101b16;
-	--ink-muted: #405248;
-	--ink-faint: #4d5f55;
+	--ink: #213b30;
+	--ink-strong: #153829;
+	--ink-muted: #40554a;
+	--ink-faint: #536457;
 	--ink-on-accent: #faf7f0;
 
 	--line: rgba(24, 48, 36, 0.13);
 	--line-strong: rgba(24, 48, 36, 0.24);
 
-	--ambient-1: rgba(15, 95, 92, 0.08);
+	--ambient-1: rgba(54, 96, 59, 0.08);
 	--ambient-2: rgba(196, 134, 58, 0.09);
 	--ambient-3: rgba(46, 94, 46, 0.06);
 
@@ -143,54 +152,24 @@
 	--glow: 0 0 0 1px var(--accent-line), 0 0 28px -10px var(--accent-soft);
 
 	--code-bg: #f1ece0;
-	--selection: rgba(15, 95, 92, 0.2);
+	--selection: rgba(54, 96, 59, 0.2);
 
 	/* Parallax stage inks for Day sky pockets */
-	--stage-ink: #101b16;
+	--stage-ink: #153829;
 	--stage-ink-muted: #293c32;
 	--stage-veil: rgba(246, 242, 233, 0.68);
 	--stage-veil-strong: rgba(246, 242, 233, 0.86);
 
-	/* Deepened botanical pigments clearing >= 4.5:1 on parchment & tint chips */
-	--signal-cyan: #0d5a57;    /* Padma River Teal (Backend) */
-	--signal-violet: #933c1c;  /* Terracotta Clay (Full Stack) */
-	--signal-pink: #8c2249;    /* Hibiscus Dusk (AI) */
-	--signal-amber: #7b480c;   /* Sunlit Ochre (DevOps) */
-	--signal-lime: #29592a;    /* Highland Tea Moss (Engineering / Status) */
-
-	--accent: var(--signal-cyan);
-	--accent-soft: color-mix(in srgb, var(--accent) 12%, transparent);
-	--accent-line: color-mix(in srgb, var(--accent) 38%, transparent);
-
 	color-scheme: light;
 }
 
-/* --------------------------------------------------------------------------
-   Per-role nature accent scopes
-   Re-declared per scope so soft/line follow both active role and Day/Night.
-   -------------------------------------------------------------------------- */
-[data-role='fullstack'] {
-	--accent: var(--signal-violet);
-	--accent-soft: color-mix(in srgb, var(--signal-violet) 15%, transparent);
-	--accent-line: color-mix(in srgb, var(--signal-violet) 42%, transparent);
+/* Keep navigation and primary actions rooted in the same palette across roles. */
+:root, [data-role] {
+	--accent: var(--brand);
+	--accent-soft: color-mix(in srgb, var(--accent) 10%, transparent);
+	--accent-line: color-mix(in srgb, var(--accent) 34%, transparent);
 }
-[data-role='backend'] {
-	--accent: var(--signal-cyan);
-	--accent-soft: color-mix(in srgb, var(--signal-cyan) 15%, transparent);
-	--accent-line: color-mix(in srgb, var(--signal-cyan) 42%, transparent);
-}
-[data-role='ai'] {
-	--accent: var(--signal-pink);
-	--accent-soft: color-mix(in srgb, var(--signal-pink) 15%, transparent);
-	--accent-line: color-mix(in srgb, var(--signal-pink) 42%, transparent);
-}
-[data-role='devops'] {
-	--accent: var(--signal-amber);
-	--accent-soft: color-mix(in srgb, var(--signal-amber) 15%, transparent);
-	--accent-line: color-mix(in srgb, var(--signal-amber) 42%, transparent);
-}
-[data-role='software'] {
-	--accent: var(--signal-lime);
-	--accent-soft: color-mix(in srgb, var(--signal-lime) 15%, transparent);
-	--accent-line: color-mix(in srgb, var(--signal-lime) 42%, transparent);
-}
+[data-role='backend'] { --accent: var(--signal-cyan); }
+[data-role='ai'] { --accent: var(--signal-pink); }
+[data-role='devops'] { --accent: var(--signal-amber); }
+[data-role='software'] { --accent: var(--signal-lime); }

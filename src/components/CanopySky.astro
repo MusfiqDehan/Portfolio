@@ -1,0 +1,77 @@
+---
+// Fixed positions keep the night sky still across theme changes and page loads.
+const stars = Array.from({ length: 100 }, (_, i) => ({
+	x: (i * 137.51) % 100,
+	y: (i * i * 9.4 + 13) % 54,
+}));
+const birds = [[2, 19, .62, -12], [25, 31, .96, 14], [62, 10, 1.18, -8], [101, 23, .76, 15], [130, 3, .48, -10]];
+---
+
+<div class="sky" aria-hidden="true">
+	<div class="starlight">
+		{stars.map(({x, y}, i) => <i style={`left:${x}%;top:${y}%;opacity:${.25 + (i % 6) / 10}`} />)}
+	</div>
+	<div class="moon"></div>
+	<div class="sun"></div>
+	<svg class="birds" viewBox="0 0 150 55" fill="currentColor">
+		{birds.map(([x, y, scale, angle]) => (
+			<path transform={`translate(${x} ${y}) rotate(${angle}) scale(${scale})`}
+				d="M0 0Q8 .5 11 5Q16 .6 24 3Q16 3 12 8L9.8 7.3Q8 3 0 0Z" />
+		))}
+	</svg>
+</div>
+
+<style>
+	.sky, .starlight { position: absolute; inset: 0; }
+	.sky { z-index: 3; }
+	.sky > * { transition: opacity .65s; }
+	.starlight i {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		background: #fffce3;
+		border-radius: 50%;
+		box-shadow: 0 0 4px 1px #9ac9ff66;
+	}
+	.starlight i:nth-child(4n) { width: 2px; height: 2px; }
+	.sun, .moon {
+		position: absolute;
+		border-radius: 50%;
+		aspect-ratio: 1;
+	}
+	.sun {
+		left: 69%;
+		top: 55%;
+		width: min(4.1vw, 6.5svh);
+		background: #ffffef;
+		box-shadow: 0 0 22px 12px #fffbd9cc, 0 0 75px 48px #ffe9a699;
+		opacity: .8;
+	}
+	.moon {
+		left: 69%;
+		top: 13%;
+		width: clamp(2rem, 3.6vw, 4.5rem);
+		background: radial-gradient(circle at 36% 36%, #fffdeb 30%, #fbf1cf 78%, #dad6b7);
+		box-shadow: 0 0 24px 6px #fff8d84a, 0 0 72px 32px #ebf4fb2b;
+	}
+	.birds {
+		position: absolute;
+		top: 49%;
+		left: 20%;
+		width: clamp(5.8rem, 11vw, 13rem);
+		color: #3b402c;
+		opacity: .78;
+	}
+	:global([data-theme='dark']) .birds { color: #0a1620; }
+	:global([data-theme='light']) .moon,
+	:global([data-theme='light']) .starlight,
+	:global([data-theme='dark']) .sun { opacity: 0; }
+	@media (max-width: 62rem) {
+		.birds { left: 15%; top: 57%; width: 9vw; }
+		.sun { left: 77%; top: 58%; }
+	}
+	@media (max-width: 44rem) {
+		.birds { left: 20%; top: 64%; width: 4rem; }
+		.sun, .moon { top: 63%; left: 72%; width: min(6vw, 4svh); }
+	}
+</style>

@@ -26,11 +26,10 @@ interface Props {
 	preloadImage?: string;
 	/** Retints the entire page - used on project and article pages. */
 	role?: string;
-	/** Keeps top navigation hidden at p = 0 on the Homepage cinema cover. */
-	hideNavAtTop?: boolean;
+
 }
 
-const { role, hideNavAtTop = false, ...head } = Astro.props;
+const { role, ...head } = Astro.props;
 ---
 
 <!doctype html>
@@ -41,7 +40,7 @@ const { role, hideNavAtTop = false, ...head } = Astro.props;
 	</head>
 	<body>
 		<div class="nature-canvas" aria-hidden="true"></div>
-		<SiteNav hideAtTop={hideNavAtTop} />
+		<SiteNav />
 		<main id="main">
 			<slot />
 		</main>

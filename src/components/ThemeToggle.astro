@@ -1,0 +1,75 @@
+<button id="themeToggle" class="theme-toggle" type="button" aria-label="Day theme">
+	<span class="landscape" aria-hidden="true">
+		<svg viewBox="0 0 76 36" fill="currentColor">
+			<g class="stars">
+				<path d="m18 5 1 3 3 1-3 1-1 3-1-3-3-1 3-1Zm14 7 .7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7Z"/>
+				<circle cx="9" cy="16" r="1"/><circle cx="40" cy="6" r="1"/><circle cx="24" cy="18" r=".8"/>
+			</g>
+			<path class="clouds" d="M39 12q1-4 6-4 4-7 10-1 5-1 6 5ZM58 17q1-3 4-3 4-5 8 1l3 2Z"/>
+			<path fill="var(--ridge)" d="M0 23Q9 9 23 20T47 23Q64 12 76 23V36H0Z"/>
+			<path fill="var(--hill)" d="M0 29Q23 16 39 27T76 21V36H0Z"/>
+			<path fill="var(--bank)" d="M0 26Q14 37 37 30T76 28V36H0Z"/>
+		</svg>
+		<span class="orb"></span>
+	</span>
+</button>
+
+<style>
+	:global(html:not(.js)) .theme-toggle { display: none; }
+	.theme-toggle {
+		display: grid;
+		align-items: center;
+		padding: 0;
+		min-height: 44px;
+		border-radius: 100px;
+	}
+	.landscape {
+		--ridge: #42617c;
+		--hill: #314865;
+		--bank: #1c3245;
+		position: relative;
+		width: 4.5rem;
+		aspect-ratio: 76/36;
+		overflow: hidden;
+		border-radius: 100px;
+		background: #172b4b;
+		color: #fffcdd;
+		box-shadow: 0 0 0 1px var(--line-strong), inset 0 0 4px #14251d24;
+		transition: background .5s, box-shadow .3s;
+	}
+	:global([data-theme='light']) .landscape {
+		--ridge: #8cb5a3;
+		--hill: #598772;
+		--bank: #336653;
+		background: #acd7df;
+	}
+	.theme-toggle:hover .landscape { box-shadow: 0 0 0 3px var(--accent-soft); }
+	.orb {
+		position: absolute;
+		inset: 11% auto auto 5.26%;
+		width: 36.84%;
+		aspect-ratio: 1;
+		border-radius: 50%;
+		background: #fff4d1;
+		box-shadow: 0 1px 4px #12202033, 0 0 10px #fff2c961;
+		transition: transform .55s var(--ease-in-out), background .5s;
+		transform: translateX(143%);
+	}
+	.orb::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		border-radius: 50%;
+		background: radial-gradient(circle at 70% 34%, #e6dabe 8%, transparent 10%), radial-gradient(circle at 38% 63%, #e6dabe 12%, transparent 14%), radial-gradient(circle at 62% 76%, #e6dabe 5%, transparent 7%);
+	}
+	:global([data-theme='light']) .orb {
+		transform: none;
+		background: #ffce57;
+		border: 2px solid #fff1ae;
+	}
+	path, g, .orb::after { transition: opacity .4s, fill .5s; }
+	.clouds { fill: #fffdf4; opacity: 0; }
+	:global([data-theme='light']) .clouds { opacity: 1; }
+	:global([data-theme='light']) .stars,
+	:global([data-theme='light']) .orb::after { opacity: 0; }
+</style>

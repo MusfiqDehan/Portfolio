@@ -1,4 +1,6 @@
 ---
+import Icon from './Icon.astro';
+
 interface Props {
 	index: string;
 	title: string;
@@ -13,7 +15,7 @@ const Heading = `h${level}` as 'h1' | 'h2';
 ---
 
 <div class="section-head" data-reveal>
-	<span class="section-head__index">{index}</span>
+	<span class="section-head__index"><Icon name="sprig" size="1.25rem" />{index}</span>
 	<Heading class="section-head__title" id={id}>{title}</Heading>
 	{lede && <p class="section-head__lede">{lede}</p>}
 	<slot />

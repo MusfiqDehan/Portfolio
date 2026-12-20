@@ -95,7 +95,7 @@ const sizes = '100vw';
 		position: relative;
 		overflow: clip;
 		isolation: isolate;
-		padding-block: clamp(3.2rem, 7vw, 5.5rem) clamp(2.8rem, 5.5vw, 4.5rem);
+		padding-block: clamp(2.8rem, 6vw, 5rem) clamp(2rem, 4vw, 3.8rem);
 		border-bottom: var(--hairline) solid var(--line);
 		background: var(--bg-deep);
 	}
@@ -144,7 +144,7 @@ const sizes = '100vw';
 	}
 
 	.parallax-banner__plane--near img {
-		transform: translateX(14%);
+		transform: translateX(5%);
 	}
 
 	@media (max-width: 58rem) {
@@ -177,10 +177,10 @@ const sizes = '100vw';
 			linear-gradient(
 				90deg,
 				color-mix(in srgb, var(--bg) 95%, transparent) 0%,
-				color-mix(in srgb, var(--bg) 84%, transparent) 54%,
-				color-mix(in srgb, var(--bg) 42%, transparent) 100%
+				color-mix(in srgb, var(--bg) 85%, transparent) 43%,
+				color-mix(in srgb, var(--bg) 8%, transparent) 90%
 			),
-			linear-gradient(180deg, color-mix(in srgb, var(--bg) 42%, transparent) 0%, transparent 28%, color-mix(in srgb, var(--bg) 95%, transparent) 100%);
+			linear-gradient(180deg, color-mix(in srgb, var(--bg) 15%, transparent) 0%, transparent 62%, color-mix(in srgb, var(--bg) 86%, transparent) 100%);
 	}
 
 	@media (max-width: 56rem) {
@@ -189,7 +189,7 @@ const sizes = '100vw';
 				linear-gradient(
 					180deg,
 					color-mix(in srgb, var(--bg) 82%, transparent) 0%,
-					color-mix(in srgb, var(--bg) 74%, transparent) 60%,
+					color-mix(in srgb, var(--bg) 87%, transparent) 60%,
 					color-mix(in srgb, var(--bg) 95%, transparent) 100%
 				);
 		}
@@ -198,6 +198,12 @@ const sizes = '100vw';
 	.parallax-banner__inner {
 		position: relative;
 		z-index: 4;
+	}
+
+	.parallax-banner__inner :global(.section-head) { margin-block-end: var(--sp-5); }
+	.parallax-banner__inner :global(.section-head__lede) { max-width: min(55ch, 55%); }
+	@media (max-width: 56rem) {
+		.parallax-banner__inner :global(.section-head__lede) { max-width: 55ch; }
 	}
 
 	@media print {

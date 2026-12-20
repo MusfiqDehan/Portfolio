@@ -146,7 +146,7 @@ export function initRoleLensMachine(): MachineInstance<RoleId, RoleLensEvent, Ro
 			}
 
 			// Sync hero spec rows and footer role indicators if present on the page.
-			document.querySelectorAll<HTMLElement>('.spec__row[data-role], .footer-roles li[data-role]').forEach((el) => {
+			document.querySelectorAll<HTMLElement>('.footer-roles li[data-role]').forEach((el) => {
 				el.setAttribute('data-state', el.dataset.role === roleId ? 'selected' : 'idle');
 			});
 

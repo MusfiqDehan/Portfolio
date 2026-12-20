@@ -99,14 +99,14 @@ const brief = [
 	<ParallaxBanner scene="s3">
 		<div class="contact-hero">
 			<div>
-				<span class="section-head__index">Contact</span>
-				<h1 class="contact-hero__title">Tell me what has to stay up, and what it costs when it does not.</h1>
+				<span class="section-head__index"><Icon name="sprig" size="1.25rem" /> Contact</span>
+				<h1 class="contact-hero__title">What are you building?</h1>
 				<p class="contact-hero__lede">
-					{CONTACT.availability}. Contract or permanent. Describe the problem in whatever language you use for it - business or technical - and I will answer in the same one.
+					I’m open to full-time and contract roles. Send a few lines about your team or a problem you’re working on. I usually reply within a day.
 				</p>
-				<p class="contact-hero__status">
-					Currently taking conversations · replies usually within a day
-				</p>
+				<a class="btn btn--primary contact-hero__email" href={`mailto:${CONTACT.email}`}>
+					<Icon name="mail" />{CONTACT.email}
+				</a>
 			</div>
 
 			<div class="contact-hero__card">
@@ -235,18 +235,7 @@ const brief = [
 		line-height: 1.5;
 	}
 
-	.contact-hero__status {
-		display: inline-flex;
-		align-items: center;
-		margin-block-start: var(--sp-5);
-		padding: 0.42em 0.95em;
-		border-radius: 100px;
-		border: var(--hairline) solid color-mix(in srgb, var(--signal-lime) 38%, transparent);
-		background: color-mix(in srgb, var(--signal-lime) 12%, transparent);
-		font-family: var(--font-mono);
-		font-size: var(--step--2);
-		color: var(--signal-lime);
-	}
+	.contact-hero__email { margin-block-start: var(--sp-5); }
 
 	.contact-hero__card {
 		max-width: 20rem;

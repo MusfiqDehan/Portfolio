@@ -572,11 +572,11 @@ export function ogCoverSvg(o: OgOptions): string {
 <defs>
   <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="1">
     <stop offset="0%" stop-color="${o.accentHex}" stop-opacity="0.22"/>
-    <stop offset="55%" stop-color="#112024" stop-opacity="0.06"/>
-    <stop offset="100%" stop-color="#f2c15c" stop-opacity="0.10"/>
+    <stop offset="55%" stop-color="#101f22" stop-opacity="0.06"/>
+    <stop offset="100%" stop-color="#e9ce91" stop-opacity="0.10"/>
   </linearGradient>
   <radialGradient id="mist" cx="25%" cy="15%" r="70%">
-    <stop offset="0%" stop-color="#52d6ca" stop-opacity="0.12"/>
+    <stop offset="0%" stop-color="#91cfc3" stop-opacity="0.12"/>
     <stop offset="100%" stop-color="#0a1417" stop-opacity="0"/>
   </radialGradient>
   <clipPath id="art-clip"><rect x="676" y="0" width="524" height="630"/></clipPath>
@@ -599,7 +599,7 @@ export function ogCoverSvg(o: OgOptions): string {
 ${titleLines
 	.map(
 		(l, i) =>
-			`<text x="72" y="${titleTop + i * (titleSize + 12)}" font-family="${serif}" font-size="${titleSize}" font-weight="bold" fill="#f6f8f4">${escapeXml(l)}</text>`
+			`<text x="72" y="${titleTop + i * (titleSize + 12)}" font-family="${serif}" font-size="${titleSize}" font-weight="bold" fill="#f5f4e9">${escapeXml(l)}</text>`
 	)
 	.join('\n')}
 

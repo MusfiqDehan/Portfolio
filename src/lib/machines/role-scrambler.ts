@@ -17,25 +17,7 @@ export type ScramblerEvent =
 	| { type: 'VISIBILITY_CHANGE'; docHidden: boolean; inViewport: boolean }
 	| { type: 'MOTION_PREF_CHANGE'; reduceMotion: boolean };
 
-// Safe schematic glyphs — deliberately excludes `<`, `>`, and `&` so innerHTML
-// never parses a scramble glyph as a malformed HTML tag.
-const CHARS = '!-_\\/[]{}=+*^?#________';
-
-const HTML_ESC: Record<string, string> = {
-	'&': '&amp;',
-	'<': '&lt;',
-	'>': '&gt;',
-	'"': '&quot;',
-	"'": '&#39;',
-};
-
-function escapeHtml(s: string): string {
-	return s.replace(/[&<>"']/g, (c) => HTML_ESC[c] ?? c);
-}
-
-/**
- * Character-scramble role rotator state machine.
- */
+/** Fade between roles as a unit, keeping the initial title for reduced motion. */
 export function initRoleScrambler():
 	| MachineInstance<ScramblerState, ScramblerEvent, ScramblerContext>
 	| undefined {
@@ -46,62 +28,24 @@ export function initRoleScrambler():
 	if (!roles.length) return undefined;
 
 	const mqReduce = window.matchMedia?.('(prefers-reduced-motion: reduce)');
-	const initialReduce = Boolean(mqReduce?.matches);
-
-	let frame = 0;
-	let raf = 0;
-	let queue: { from: string; to: string; start: number; end: number; char?: string }[] = [];
+	const fixed = document.documentElement.dataset.reducedMotion === 'true' || document.documentElement.dataset.screenshot === 'true';
+	const initialReduce = fixed || Boolean(mqReduce?.matches);
+	let transition: Animation | undefined;
 
 	function stopAnimation() {
-		if (raf) {
-			cancelAnimationFrame(raf);
-			raf = 0;
-		}
+		transition?.cancel();
+		transition = undefined;
 	}
 
-	function startScramble(nextText: string, onComplete: () => void) {
+	function fadeRole(nextText: string, onComplete: () => void) {
 		stopAnimation();
-		const current = slot!.textContent ?? '';
-		const length = Math.max(current.length, nextText.length);
-		queue = [];
-		for (let i = 0; i < length; i++) {
-			const start = Math.floor(Math.random() * 24);
-			queue.push({
-				from: current[i] ?? '',
-				to: nextText[i] ?? '',
-				start,
-				end: start + Math.floor(Math.random() * 24) + 8,
-			});
-		}
-		frame = 0;
-
-		function update() {
-			let output = '';
-			let done = 0;
-			for (const item of queue) {
-				if (frame >= item.end) {
-					done++;
-					output += escapeHtml(item.to);
-				} else if (frame >= item.start) {
-					if (!item.char || Math.random() < 0.28) {
-						item.char = CHARS[Math.floor(Math.random() * CHARS.length)];
-					}
-					output += `<span class="scramble">${escapeHtml(item.char)}</span>`;
-				} else {
-					output += escapeHtml(item.from);
-				}
-			}
-			slot!.innerHTML = output;
-			if (done < queue.length) {
-				frame++;
-				raf = requestAnimationFrame(update);
-			} else {
-				raf = 0;
-				onComplete();
-			}
-		}
-
-		update();
+		const group = slot!.parentElement!;
+		transition = group.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260, easing: 'ease-in' });
+		transition.onfinish = () => {
+			slot!.textContent = nextText;
+			transition = group.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 420, easing: 'ease-out' });
+			transition.onfinish = onComplete;
+		};
 	}
 
 	const machine = createMachine<ScramblerState, ScramblerEvent, ScramblerContext>({
@@ -125,7 +69,7 @@ export function initRoleScrambler():
 							state: 'scrambling',
 							context: { ...ctx, index: nextIndex },
 							effect: () => {
-								startScramble(ctx.roles[nextIndex], () => {
+								fadeRole(ctx.roles[nextIndex], () => {
 									machine.send({ type: 'SCRAMBLE_DONE' });
 								});
 							},
@@ -155,7 +99,7 @@ export function initRoleScrambler():
 					state: 'scrambling',
 					context: { ...ctx, index: nextIndex },
 					effect: () => {
-						startScramble(ctx.roles[nextIndex], () => {
+						fadeRole(ctx.roles[nextIndex], () => {
 							machine.send({ type: 'SCRAMBLE_DONE' });
 						});
 					},
@@ -197,7 +141,7 @@ export function initRoleScrambler():
 		if (machine.getState() === 'holding') {
 			machine.send({ type: 'TICK' });
 		}
-	}, 3200);
+	}, 6200);
 
 	document.addEventListener('visibilitychange', () => {
 		machine.send({
@@ -225,7 +169,7 @@ export function initRoleScrambler():
 	}
 
 	mqReduce?.addEventListener?.('change', (e) => {
-		machine.send({ type: 'MOTION_PREF_CHANGE', reduceMotion: e.matches });
+		machine.send({ type: 'MOTION_PREF_CHANGE', reduceMotion: fixed || e.matches });
 	});
 
 	window.addEventListener('pagehide', () => {
