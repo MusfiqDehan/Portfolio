@@ -546,9 +546,10 @@ export type OgOptions = {
  * a CSS cascade, and text is rendered with the fonts present on the build host.
  */
 export function ogCoverSvg(o: OgOptions): string {
-	const bg = '#070b14';
-	const line = 'rgba(255,255,255,0.14)';
-	const dim = '#64708a';
+	const bg = '#0a1417';
+	const line = 'rgba(212,232,220,0.14)';
+	const dim = '#849a90';
+	const serif = 'DejaVu Serif, Liberation Serif, Georgia, serif';
 	const sans = 'DejaVu Sans, Liberation Sans, Helvetica, Arial, sans-serif';
 	const mono = 'DejaVu Sans Mono, Liberation Mono, monospace';
 
@@ -561,8 +562,6 @@ export function ogCoverSvg(o: OgOptions): string {
 		animate: false,
 	});
 
-	// The text column is 604px wide (72 → 676). DejaVu Sans Bold averages ~0.62em
-	// per character, so ~23 characters is the widest safe line at 46px.
 	const titleLines = wrap(o.title, 22, 3);
 	const titleSize = titleLines.length >= 3 ? 46 : titleLines.length === 2 ? 54 : 60;
 	const titleTop = 226 + (3 - titleLines.length) * 20;
@@ -572,18 +571,19 @@ export function ogCoverSvg(o: OgOptions): string {
 	return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
 <defs>
   <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0%" stop-color="${o.accentHex}" stop-opacity="0.20"/>
-    <stop offset="55%" stop-color="${o.accentHex}" stop-opacity="0.03"/>
-    <stop offset="100%" stop-color="#8b5cf6" stop-opacity="0.10"/>
+    <stop offset="0%" stop-color="${o.accentHex}" stop-opacity="0.22"/>
+    <stop offset="55%" stop-color="#112024" stop-opacity="0.06"/>
+    <stop offset="100%" stop-color="#f2c15c" stop-opacity="0.10"/>
   </linearGradient>
-  <pattern id="og-grid" width="40" height="40" patternUnits="userSpaceOnUse">
-    <path d="M40 0 H0 V40" fill="none" stroke="rgba(120,160,220,0.10)" stroke-width="1"/>
-  </pattern>
+  <radialGradient id="mist" cx="25%" cy="15%" r="70%">
+    <stop offset="0%" stop-color="#52d6ca" stop-opacity="0.12"/>
+    <stop offset="100%" stop-color="#0a1417" stop-opacity="0"/>
+  </radialGradient>
   <clipPath id="art-clip"><rect x="676" y="0" width="524" height="630"/></clipPath>
 </defs>
 
 <rect width="1200" height="630" fill="${bg}"/>
-<rect width="1200" height="630" fill="url(#og-grid)"/>
+<rect width="1200" height="630" fill="url(#mist)"/>
 <rect width="1200" height="630" fill="url(#sheen)"/>
 
 <g clip-path="url(#art-clip)" opacity="0.92">
@@ -599,19 +599,19 @@ export function ogCoverSvg(o: OgOptions): string {
 ${titleLines
 	.map(
 		(l, i) =>
-			`<text x="72" y="${titleTop + i * (titleSize + 12)}" font-family="${sans}" font-size="${titleSize}" font-weight="bold" fill="#ffffff">${escapeXml(l)}</text>`
+			`<text x="72" y="${titleTop + i * (titleSize + 12)}" font-family="${serif}" font-size="${titleSize}" font-weight="bold" fill="#f6f8f4">${escapeXml(l)}</text>`
 	)
 	.join('\n')}
 
 ${sub
 	.map(
 		(l, i) =>
-			`<text x="72" y="${titleTop + (titleLines.length - 1) * (titleSize + 12) + 52 + i * 32}" font-family="${sans}" font-size="23" fill="#97a3ba">${escapeXml(l)}</text>`
+			`<text x="72" y="${titleTop + (titleLines.length - 1) * (titleSize + 12) + 52 + i * 32}" font-family="${sans}" font-size="23" fill="#a6b9b0">${escapeXml(l)}</text>`
 	)
 	.join('\n')}
 
 <line x1="72" y1="536" x2="604" y2="536" stroke="${line}" stroke-width="1"/>
-<text x="72" y="576" font-family="${sans}" font-size="26" font-weight="bold" fill="#e8edf7">Md. Musfiqur Rahaman</text>
-<text x="72" y="604" font-family="${mono}" font-size="19" fill="${dim}">musfiqdehan.com</text>
+<text x="72" y="576" font-family="${serif}" font-size="26" font-weight="bold" fill="#e7efe9">Md. Musfiqur Rahaman</text>
+<text x="72" y="604" font-family="${mono}" font-size="19" fill="${dim}">musfiqdehan.com · Dhaka</text>
 </svg>`;
 }
