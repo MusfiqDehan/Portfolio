@@ -1,5 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ParallaxBanner from '../components/ParallaxBanner.astro';
+import ResponsivePhoto, { type MediaAssetKey } from '../components/ResponsivePhoto.astro';
 import SectionHead from '../components/SectionHead.astro';
 import Icon from '../components/Icon.astro';
 import { EXPERIENCE, EDUCATION } from '../data/experience';
@@ -21,6 +23,15 @@ const jsonLd = graph([
 		{ name: 'Resume', url: '/resume' },
 	]),
 ]);
+
+const companyAssetMap: Record<string, MediaAssetKey> = {
+	techforing: 'techforing',
+	nimusoft: 'nimusoft',
+	nsusn: 'nsusn',
+};
+
+const eduAssetFor = (institution: string): MediaAssetKey =>
+	institution.includes('Dhaka') ? 'du-carzon' : 'convocation-2024';
 ---
 
 <BaseLayout
@@ -37,90 +48,102 @@ const jsonLd = graph([
 	image="/og/resume.png"
 	jsonLd={jsonLd}
 >
-	<section class="section page-head">
-		<div class="container container--wide">
-			<SectionHead
-				index="Resume"
-				title="The long version"
-				lede="3+ years and three employers, written up by what each role delivered rather than what it was called. Filter the skill matrix by the role you are hiring for."
-				level={1}
-			/>
+	<ParallaxBanner scene="s1" compact>
+		<SectionHead
+			index="Resume"
+			title="The long version"
+			lede="3+ years and three employers, written up by what each role delivered rather than what it was called. Filter the skill matrix by the role you are hiring for."
+			level={1}
+		/>
 
-			<div class="resume-actions no-print" data-reveal>
-				<button class="btn btn--primary" id="printResume" type="button" data-magnetic>
-					<Icon name="download" class="btn__icon" />
-					Save as PDF
-				</button>
-				<a class="btn" href={`mailto:${CONTACT.email}`} data-magnetic>
-					<Icon name="mail" class="btn__icon" />
-					{CONTACT.email}
-				</a>
-				{
-					SOCIALS.filter((s) => s.icon === 'github' || s.icon === 'linkedin').map((s) => (
-						<a class="btn" href={s.href} target="_blank" rel="noopener">
-							<Icon name={s.icon} class="btn__icon" />
-							{s.label}
-						</a>
-					))
-				}
-			</div>
+		<div class="resume-actions no-print" data-reveal>
+			<button class="btn btn--primary" id="printResume" type="button" data-magnetic>
+				<Icon name="download" class="btn__icon" />
+				Save as PDF
+			</button>
+			<a class="btn" href={`mailto:${CONTACT.email}`} data-magnetic>
+				<Icon name="mail" class="btn__icon" />
+				{CONTACT.email}
+			</a>
+			{
+				SOCIALS.filter((s) => s.icon === 'github' || s.icon === 'linkedin').map((s) => (
+					<a class="btn" href={s.href} target="_blank" rel="noopener">
+						<Icon name={s.icon} class="btn__icon" />
+						{s.label}
+					</a>
+				))
+			}
 		</div>
-	</section>
+	</ParallaxBanner>
 
 	<!-- ================= Experience ================= -->
 	<section class="section" aria-labelledby="exp-title">
 		<div class="container container--wide">
-			<h2 class="resume-h2" id="exp-title"><span class="mono">01</span> Experience</h2>
+			<h2 class="resume-h2" id="exp-title">Experience</h2>
 
 			<div class="orgs">
 				{
-					EXPERIENCE.map((company, ci) => (
-						<section class="org" data-reveal style={`--reveal-delay:${ci * 80}ms`}>
-							<header class="org__head">
-								<h3 class="org__name">{company.name}</h3>
-								<p class="org__kind mono">{company.kind}</p>
-							</header>
+					EXPERIENCE.map((company, ci) => {
+						const asset = companyAssetMap[company.id];
+						return (
+							<section class="org" data-reveal style={`--reveal-delay:${ci * 80}ms`}>
+								<header class="org__head">
+									<div class="org__meta">
+										<h3 class="org__name">{company.name}</h3>
+										<p class="org__kind mono">{company.kind}</p>
+									</div>
+									{asset && (
+										<div class="org__thumb no-print">
+											<ResponsivePhoto
+												asset={asset}
+												sizes="(min-width: 56rem) 18rem, 100vw"
+												ratio="16 / 9"
+											/>
+										</div>
+									)}
+								</header>
 
-							<ol class="org__roles">
-								{company.positions.map((p) => (
-									<li class="role-entry">
-										<div class="role-entry__bar" aria-hidden="true">
-											<span class:list={['role-entry__dot', { 'is-current': p.current }]} />
-										</div>
-										<div class="role-entry__body">
-											<div class="role-entry__head">
-												<h4>{p.title}</h4>
-												<span class="role-entry__when mono">
-													{p.start} - {p.end}
-												</span>
+								<ol class="org__roles">
+									{company.positions.map((p) => (
+										<li class="role-entry">
+											<div class="role-entry__bar" aria-hidden="true">
+												<span class:list={['role-entry__dot', { 'is-current': p.current }]} />
 											</div>
-											<p class="role-entry__loc mono">
-												<Icon name="pin" size="0.8rem" />
-												{p.location}
-											</p>
-											<p class="role-entry__summary">{p.summary}</p>
-											<ul class="role-entry__list">
-												{p.highlights.map((h) => (
-													<li>{h}</li>
-												))}
-											</ul>
-											<ul class="chip-row role-entry__roles no-print">
-												{p.roles.map((r) => {
-													const role = ROLES.find((x) => x.id === r)!;
-													return (
-														<li class="chip" data-role={r}>
-															<span class="role-entry__swatch" />
-															{role.short}
-														</li>
-													);
-												})}
-											</ul>
-										</div>
-									</li>
-								))}
-							</ol>
-						</section>
-					))
+											<div class="role-entry__body">
+												<div class="role-entry__head">
+													<h4>{p.title}</h4>
+													<span class="role-entry__when mono">
+														{p.start} - {p.end}
+													</span>
+												</div>
+												<p class="role-entry__loc mono">
+													<Icon name="pin" size="0.8rem" />
+													{p.location}
+												</p>
+												<p class="role-entry__summary">{p.summary}</p>
+												<ul class="role-entry__list">
+													{p.highlights.map((h) => (
+														<li>{h}</li>
+													))}
+												</ul>
+												<ul class="chip-row role-entry__roles no-print">
+													{p.roles.map((r) => {
+														const role = ROLES.find((x) => x.id === r)!;
+														return (
+															<li class="chip" data-role={r}>
+																<span class="role-entry__swatch" />
+																{role.short}
+															</li>
+														);
+													})}
+												</ul>
+											</div>
+										</li>
+									))}
+								</ol>
+							</section>
+						);
+					})
 				}
 			</div>
 		</div>
@@ -129,7 +152,7 @@ const jsonLd = graph([
 	<!-- ================= Skill matrix ================= -->
 	<section class="section" aria-labelledby="skills-title">
 		<div class="container container--wide">
-			<h2 class="resume-h2" id="skills-title"><span class="mono">02</span> Skill matrix</h2>
+			<h2 class="resume-h2" id="skills-title">Skill matrix</h2>
 
 			<div class="matrix-filter no-print" role="radiogroup" aria-label="Filter skills by role">
 				<button type="button" class="mfilter is-on" role="radio" aria-checked="true" tabindex="0" data-filter="all">All</button>
@@ -182,36 +205,46 @@ const jsonLd = graph([
 	<!-- ================= Education ================= -->
 	<section class="section" aria-labelledby="edu-title">
 		<div class="container container--wide">
-			<h2 class="resume-h2" id="edu-title"><span class="mono">03</span> Education</h2>
+			<h2 class="resume-h2" id="edu-title">Education</h2>
 
 			<div class="edu-grid">
 				{
 					EDUCATION.map((e, i) => (
 						<article class="edu panel ticked" data-reveal style={`--reveal-delay:${i * 80}ms`} data-spotlight>
-							<div class="edu__head">
-								<h3>{e.institution}</h3>
-								<span class="mono edu__when">
-									{e.start} - {e.end}
-								</span>
+							<div class="edu__photo no-print">
+								<ResponsivePhoto
+									asset={eduAssetFor(e.institution)}
+									sizes="(min-width: 52rem) 44vw, 100vw"
+									ratio="16 / 9"
+									class="edu__photo-inner"
+								/>
 							</div>
-							<p class="edu__degree">{e.degree}</p>
-							<p class="edu__loc mono">
-								<Icon name="pin" size="0.8rem" />
-								{e.location}
-							</p>
+							<div class="edu__content">
+								<div class="edu__head">
+									<h3>{e.institution}</h3>
+									<span class="mono edu__when">
+										{e.start} - {e.end}
+									</span>
+								</div>
+								<p class="edu__degree">{e.degree}</p>
+								<p class="edu__loc mono">
+									<Icon name="pin" size="0.8rem" />
+									{e.location}
+								</p>
 
-							<div class="edu__thesis">
-								<span class="label label--accent">{e.thesis.label}</span>
-								<p>{e.thesis.title}</p>
-							</div>
+								<div class="edu__thesis">
+									<span class="label label--accent">{e.thesis.label}</span>
+									<p>{e.thesis.title}</p>
+								</div>
 
-							<div class="edu__courses">
-								<span class="label">Highlighted courses</span>
-								<ul class="chip-row">
-									{e.courses.map((c) => (
-										<li class="chip">{c}</li>
-									))}
-								</ul>
+								<div class="edu__courses">
+									<span class="label">Highlighted courses</span>
+									<ul class="chip-row">
+										{e.courses.map((c) => (
+											<li class="chip">{c}</li>
+										))}
+									</ul>
+								</div>
 							</div>
 						</article>
 					))
@@ -222,11 +255,6 @@ const jsonLd = graph([
 </BaseLayout>
 
 <style>
-	.page-head {
-		padding-block-start: var(--sp-8);
-		padding-block-end: var(--sp-7);
-	}
-
 	.resume-actions {
 		display: flex;
 		flex-wrap: wrap;
@@ -236,18 +264,10 @@ const jsonLd = graph([
 	}
 
 	.resume-h2 {
-		display: flex;
-		align-items: baseline;
-		gap: var(--sp-4);
 		font-size: var(--step-3);
 		margin-block-end: var(--sp-6);
 		padding-block-end: var(--sp-3);
 		border-bottom: var(--hairline) solid var(--line);
-	}
-
-	.resume-h2 .mono {
-		font-size: var(--step--1);
-		color: var(--accent);
 	}
 
 	/* --- Experience --- */
@@ -257,11 +277,21 @@ const jsonLd = graph([
 	}
 
 	.org__head {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: baseline;
-		gap: 0.5rem var(--sp-4);
+		display: grid;
+		gap: var(--sp-4);
+		align-items: end;
 		margin-block-end: var(--sp-5);
+	}
+
+	@media (min-width: 52rem) {
+		.org__head {
+			grid-template-columns: 1fr minmax(0, 17rem);
+		}
+	}
+
+	.org__meta {
+		display: grid;
+		gap: 0.25rem;
 	}
 
 	.org__name {
@@ -378,7 +408,7 @@ const jsonLd = graph([
 	.matrix-filter {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 0.4rem;
+		gap: 0.45rem;
 		margin-block-end: var(--sp-5);
 	}
 
@@ -386,7 +416,7 @@ const jsonLd = graph([
 		display: inline-flex;
 		align-items: center;
 		gap: 0.45rem;
-		padding: 0.4em 0.85em;
+		padding: 0.42em 0.9em;
 		border: var(--hairline) solid var(--line);
 		border-radius: 100px;
 		background: var(--surface);
@@ -521,7 +551,7 @@ const jsonLd = graph([
 	/* --- Education --- */
 	.edu-grid {
 		display: grid;
-		gap: var(--sp-4);
+		gap: var(--sp-5);
 		grid-template-columns: 1fr;
 	}
 
@@ -532,26 +562,21 @@ const jsonLd = graph([
 	}
 
 	.edu {
-		padding: var(--sp-6);
 		position: relative;
 		overflow: hidden;
+		display: grid;
+		align-content: start;
 	}
 
-	.edu::before {
-		content: '';
-		position: absolute;
-		inset: 0;
-		background: radial-gradient(20rem circle at var(--mx, 50%) var(--my, 0%), var(--accent-soft), transparent 60%);
-		opacity: 0;
-		transition: opacity var(--dur) var(--ease-out);
-		pointer-events: none;
+	.edu__photo :global(.edu__photo-inner) {
+		border: 0;
+		border-bottom: var(--hairline) solid var(--line);
+		border-radius: 0;
+		box-shadow: none;
 	}
 
-	.edu:hover::before {
-		opacity: 1;
-	}
-
-	.edu > * {
+	.edu__content {
+		padding: var(--sp-6);
 		position: relative;
 	}
 
@@ -622,9 +647,10 @@ const jsonLd = graph([
 			break-inside: avoid;
 		}
 		.panel {
-			border-color: #ccc;
+			border-color: #c8c4b8;
 			background: none;
 			backdrop-filter: none;
+			box-shadow: none;
 		}
 		.matrix {
 			grid-template-columns: repeat(2, 1fr);
