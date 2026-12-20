@@ -42,9 +42,9 @@
 	--hairline: 1px;
 	--container: 1240px;
 	--container-wide: 1360px;
-	--header-h: clamp(4.75rem, 6vw, 5.5rem);
+	--nav-top: clamp(1rem, 2.6svh, 1.5rem);
+	--header-h: calc(4.375rem + var(--nav-top));
 	--page-edge: clamp(1.25rem, 5vw, 5.5rem);
-	--tabbar-height: 0px;
 	--measure: 66ch;
 
 	/* --- Motion ----------------------------------------------------------- */
@@ -59,8 +59,8 @@
 
 @media (width < 62rem) {
 	:root {
-		--header-h: 4.25rem;
-		--tabbar-height: calc(3.55rem + env(safe-area-inset-bottom, 0px));
+		--nav-top: max(.88rem, env(safe-area-inset-top));
+		--header-h: calc(3.75rem + var(--nav-top));
 	}
 }
 

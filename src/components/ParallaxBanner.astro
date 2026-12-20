@@ -88,13 +88,13 @@ const sizes = '100vw';
 		position: relative;
 		overflow: clip;
 		isolation: isolate;
-		padding-block: clamp(2.8rem, 6vw, 5rem) clamp(2rem, 4vw, 3.8rem);
+		padding-block: calc(var(--header-h) + clamp(2.8rem, 6vw, 5rem)) clamp(2rem, 4vw, 3.8rem);
 		border-bottom: var(--hairline) solid var(--line);
 		background: var(--bg-deep);
 	}
 
 	.parallax-banner--compact {
-		padding-block: clamp(2.4rem, 5vw, 4rem) clamp(2.2rem, 4.5vw, 3.6rem);
+		padding-block: calc(var(--header-h) + clamp(2.4rem, 5vw, 4rem)) clamp(2.2rem, 4.5vw, 3.6rem);
 	}
 
 	.parallax-banner__layers {
@@ -200,7 +200,7 @@ const sizes = '100vw';
 	}
 
 	@media print {
-		.parallax-banner {
+		.parallax-banner, .parallax-banner--compact {
 			padding-block: 1rem 1.2rem;
 			background: none;
 		}

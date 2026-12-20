@@ -24,6 +24,47 @@ export type ScrollNavContext = {
 
 export type ScrollNavEvent = { type: 'SCROLL'; scrollY: number; maxScroll: number };
 
+function initMobileNav() {
+	const menu = document.querySelector<HTMLDetailsElement>('#mobileNav');
+	if (!menu) return;
+
+	// Keep the native disclosure usable before hydration and without JS.
+	const machine = createMachine<'closed' | 'open', { type: 'OPEN' } | { type: 'CLOSE' }, {}>({
+		id: 'mobileNav',
+		element: menu,
+		initial: menu.open ? 'open' : 'closed',
+		context: {},
+		states: { closed: {}, open: {} },
+		on: {
+			OPEN: () => 'open',
+			CLOSE: () => 'closed',
+		},
+		onChange(state) {
+			if (menu.open !== (state === 'open')) menu.open = state === 'open';
+		},
+	});
+
+	const close = () => {
+		if (menu.open) machine.send({ type: 'CLOSE' });
+	};
+	const dismissOutside = (event: Event) => {
+		if (event.target instanceof Node && !menu.contains(event.target)) close();
+	};
+	menu.addEventListener('toggle', () => machine.send({ type: menu.open ? 'OPEN' : 'CLOSE' }));
+	menu.querySelector('nav')?.addEventListener('click', (event) => {
+		if (event.target instanceof Element && event.target.closest('a')) close();
+	});
+	document.addEventListener('pointerdown', dismissOutside);
+	document.addEventListener('focusin', dismissOutside);
+	document.addEventListener('keydown', (event) => {
+		if (event.key === 'Escape' && menu.open) {
+			close();
+			menu.querySelector('summary')?.focus();
+		}
+	});
+	window.matchMedia('(min-width: 62rem)').addEventListener('change', close);
+}
+
 function resolveIndicatorState(ctx: NavIndicatorContext): NavIndicatorState {
 	if (ctx.hoveredLink || ctx.focusedLink) return 'tracking';
 	if (ctx.activeLink) return 'anchored';
@@ -34,6 +75,7 @@ export function initSiteNavMachines(): {
 	indicator?: MachineInstance<NavIndicatorState, NavIndicatorEvent, NavIndicatorContext>;
 	scroll?: MachineInstance<ScrollNavState, ScrollNavEvent, ScrollNavContext>;
 } {
+	initMobileNav();
 	const nav = document.querySelector<HTMLElement>('.nav-links');
 	const indicatorEl = document.querySelector<HTMLElement>('.nav-links__indicator');
 	let indicatorMachine: MachineInstance<NavIndicatorState, NavIndicatorEvent, NavIndicatorContext> | undefined;
