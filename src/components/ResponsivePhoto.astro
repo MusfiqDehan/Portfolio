@@ -1,0 +1,241 @@
+---
+/**
+ * Reusable responsive <picture> component for all 7 existing real photos in public/media/.
+ * Serves AVIF -> WebP -> JPG with explicit dimensions and organic editorial framing.
+ */
+
+export type MediaAssetKey =
+	| 'intercontinental-portrait'
+	| 'rooftop-coding'
+	| 'techforing'
+	| 'nimusoft'
+	| 'nsusn'
+	| 'du-carzon'
+	| 'convocation-2024';
+
+interface AssetMeta {
+	base: string;
+	widths: number[];
+	fallbackWidth: number;
+	width: number;
+	height: number;
+	ratio: string;
+	defaultAlt: string;
+	hasAvif?: boolean;
+	has1280Avif?: boolean;
+}
+
+const ASSETS: Record<MediaAssetKey, AssetMeta> = {
+	'intercontinental-portrait': {
+		base: '/media/about/hotel-intercontinental-portrait-',
+		widths: [400, 640, 900, 1200],
+		fallbackWidth: 900,
+		width: 900,
+		height: 1200,
+		ratio: '3 / 4',
+		defaultAlt: 'Md. Musfiqur Rahaman framed by tropical palms in Dhaka',
+		hasAvif: true,
+	},
+	'rooftop-coding': {
+		base: '/media/about/sh-rooftop-coding-',
+		widths: [400, 800],
+		fallbackWidth: 800,
+		width: 800,
+		height: 800,
+		ratio: '1 / 1',
+		defaultAlt: 'Md. Musfiqur Rahaman working on a laptop outdoors on a rooftop patio',
+		hasAvif: true,
+	},
+	techforing: {
+		base: '/media/hero/techforing-',
+		widths: [1280, 1920],
+		fallbackWidth: 1280,
+		width: 1280,
+		height: 720,
+		ratio: '16 / 9',
+		defaultAlt: 'Workstation at TechForing Ltd. running Docker microservices and payment integrations',
+		hasAvif: true,
+		has1280Avif: true,
+	},
+	nimusoft: {
+		base: '/media/hero/nimusoft-',
+		widths: [1280, 1920],
+		fallbackWidth: 1280,
+		width: 1280,
+		height: 720,
+		ratio: '16 / 9',
+		defaultAlt: 'Django engineering workstation and team badge at Nimusoft Technologies Ltd.',
+		hasAvif: true,
+		has1280Avif: true,
+	},
+	nsusn: {
+		base: '/media/hero/nsusn-',
+		widths: [1280, 1920],
+		fallbackWidth: 1280,
+		width: 1280,
+		height: 720,
+		ratio: '16 / 9',
+		defaultAlt: 'Md. Musfiqur Rahaman at the NSU StartUps Next incubator in Dhaka',
+		hasAvif: true,
+		has1280Avif: true,
+	},
+	'du-carzon': {
+		base: '/media/hero/du-carzon-',
+		widths: [1280, 1920],
+		fallbackWidth: 1280,
+		width: 1280,
+		height: 720,
+		ratio: '16 / 9',
+		defaultAlt: 'Md. Musfiqur Rahaman outside Curzon Hall at the University of Dhaka',
+		hasAvif: true,
+		has1280Avif: true,
+	},
+	'convocation-2024': {
+		base: '/media/hero/convocation-2024-',
+		widths: [1280, 1920],
+		fallbackWidth: 1920,
+		width: 1280,
+		height: 720,
+		ratio: '16 / 9',
+		defaultAlt: 'Md. Musfiqur Rahaman receiving his BSc in Computer Science at North South University Convocation',
+		hasAvif: true,
+		has1280Avif: false,
+	},
+};
+
+interface Props {
+	asset: MediaAssetKey;
+	alt?: string;
+	sizes?: string;
+	class?: string;
+	imgClass?: string;
+	caption?: string;
+	ratio?: string;
+	loading?: 'eager' | 'lazy';
+	fetchpriority?: 'high' | 'low' | 'auto';
+	objectPosition?: string;
+}
+
+const {
+	asset,
+	alt,
+	sizes = '(min-width: 60rem) 42vw, 100vw',
+	class: className = '',
+	imgClass = '',
+	caption,
+	ratio,
+	loading = 'lazy',
+	fetchpriority = 'auto',
+	objectPosition = 'center center',
+} = Astro.props;
+
+const meta = ASSETS[asset];
+const isWideSuffix = meta.base.includes('/hero/');
+const suffix = (w: number, ext: string) => `${meta.base}${w}${isWideSuffix ? 'w' : ''}.${ext}`;
+
+const avifWidths = isWideSuffix && !meta.has1280Avif ? [1920] : meta.widths;
+const jpgWidths = isWideSuffix && !meta.has1280Avif ? [1920] : meta.widths;
+
+const avifSrcset = avifWidths.map((w) => `${suffix(w, 'avif')} ${w}w`).join(', ');
+const webpSrcset = meta.widths.map((w) => `${suffix(w, 'webp')} ${w}w`).join(', ');
+const jpgSrcset = jpgWidths.map((w) => `${suffix(w, 'jpg')} ${w}w`).join(', ');
+const fallbackSrc = suffix(meta.fallbackWidth, 'jpg');
+const resolvedRatio = ratio ?? meta.ratio;
+---
+
+<figure class:list={['rphoto', className]}>
+	<div class="rphoto__frame" style={`--rphoto-ratio:${resolvedRatio}; --rphoto-pos:${objectPosition};`}>
+		<picture>
+			{meta.hasAvif && <source type="image/avif" srcset={avifSrcset} sizes={sizes} />}
+			<source type="image/webp" srcset={webpSrcset} sizes={sizes} />
+			<img
+				src={fallbackSrc}
+				srcset={jpgSrcset}
+				sizes={sizes}
+				width={meta.width}
+				height={meta.height}
+				alt={alt ?? meta.defaultAlt}
+				loading={loading}
+				decoding="async"
+				fetchpriority={fetchpriority}
+				class={imgClass}
+			/>
+		</picture>
+	</div>
+	{caption && <figcaption class="rphoto__caption mono">{caption}</figcaption>}
+</figure>
+
+<style>
+	.rphoto {
+		margin: 0;
+		display: grid;
+		gap: 0;
+		border: var(--hairline) solid var(--line);
+		border-radius: var(--radius-lg);
+		overflow: hidden;
+		background: var(--bg-raised);
+		box-shadow: var(--shadow-1);
+		transition:
+			border-color var(--dur) var(--ease-out),
+			box-shadow var(--dur) var(--ease-out);
+	}
+
+	.rphoto:hover {
+		border-color: var(--accent-line);
+		box-shadow: var(--shadow-2);
+	}
+
+	.rphoto__frame {
+		position: relative;
+		aspect-ratio: var(--rphoto-ratio);
+		overflow: hidden;
+		background: var(--bg-deep);
+	}
+
+	.rphoto__frame::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		background: linear-gradient(
+			180deg,
+			transparent 55%,
+			color-mix(in srgb, var(--bg-deep) 38%, transparent) 100%
+		);
+		pointer-events: none;
+		transition: opacity var(--dur) var(--ease-out);
+	}
+
+	.rphoto:hover .rphoto__frame::after {
+		opacity: 0.45;
+	}
+
+	.rphoto__frame picture,
+	.rphoto__frame img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: var(--rphoto-pos);
+		transition: transform var(--dur-slow) var(--ease-out), filter var(--dur-slow) var(--ease-out);
+	}
+
+	:global([data-theme='dark']) .rphoto__frame img {
+		filter: brightness(0.92) contrast(1.03) saturate(0.94);
+	}
+
+	:global([data-theme='dark']) .rphoto:hover .rphoto__frame img {
+		filter: brightness(0.98) contrast(1.02) saturate(1);
+	}
+
+	.rphoto:hover .rphoto__frame img {
+		transform: scale(1.03);
+	}
+
+	.rphoto__caption {
+		padding: 0.65rem 0.95rem;
+		border-top: var(--hairline) solid var(--line);
+		background: var(--surface);
+		font-size: var(--step--2);
+		letter-spacing: 0.08em;
+		color: var(--ink-faint);
+	}
+</style>
