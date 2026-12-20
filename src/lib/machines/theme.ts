@@ -1,7 +1,7 @@
 import { createMachine, type MachineInstance } from '../fsm';
 
 export type ThemeState = 'dark' | 'light';
-export type ThemeSource = 'system' | 'user';
+export type ThemeSource = 'clock' | 'user' | 'url';
 
 export type ThemeContext = {
 	source: ThemeSource;
@@ -10,15 +10,27 @@ export type ThemeContext = {
 export type ThemeEvent =
 	| { type: 'TOGGLE' }
 	| { type: 'SET'; theme: ThemeState; source?: ThemeSource }
-	| { type: 'SYSTEM_CHANGE'; theme: ThemeState }
+	| { type: 'CLOCK_TICK'; theme: ThemeState }
+	| { type: 'RESET_AUTO' }
 	| { type: 'STORAGE_SYNC'; theme: ThemeState | null };
 
 export const THEME_STORAGE_KEY = 'theme';
 
 export const THEME_COLORS: Record<ThemeState, string> = {
-	dark: '#070B14',
-	light: '#F4F4F0',
+	dark: '#0A1417',
+	light: '#F6F2E9',
 };
+
+function readUrlTheme(): ThemeState | null {
+	try {
+		const raw = new URLSearchParams(window.location.search).get('theme');
+		if (raw === 'light' || raw === 'day') return 'light';
+		if (raw === 'dark' || raw === 'night') return 'dark';
+		return null;
+	} catch {
+		return null;
+	}
+}
 
 function readStoredTheme(): ThemeState | null {
 	try {
@@ -35,18 +47,30 @@ function writeStoredTheme(theme: ThemeState): void {
 	} catch {}
 }
 
-function resolveSystemTheme(): ThemeState {
-	if (typeof window === 'undefined' || !window.matchMedia) return 'dark';
-	return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+function clearStoredTheme(): void {
+	try {
+		localStorage.removeItem(THEME_STORAGE_KEY);
+	} catch {}
+}
+
+/** Local-clock circadian default: Day (light) 06:00-17:59, Night (dark) 18:00-05:59. */
+export function resolveClockTheme(now: Date = new Date()): ThemeState {
+	const hour = now.getHours();
+	return hour >= 6 && hour < 18 ? 'light' : 'dark';
 }
 
 export function initThemeMachine(): MachineInstance<ThemeState, ThemeEvent, ThemeContext> {
 	const root = document.documentElement;
 	const toggleBtn = document.getElementById('themeToggle');
+	const labelEl = toggleBtn?.querySelector<HTMLElement>('[data-theme-label]');
+
+	const urlTheme = readUrlTheme();
 	const stored = readStoredTheme();
-	const initialSource: ThemeSource = stored ? 'user' : 'system';
+	const initialSource: ThemeSource = urlTheme ? 'url' : stored ? 'user' : 'clock';
 	const initialState: ThemeState =
-		stored ?? (root.dataset.theme === 'light' || root.dataset.theme === 'dark' ? root.dataset.theme : resolveSystemTheme());
+		urlTheme ??
+		stored ??
+		(root.dataset.theme === 'light' || root.dataset.theme === 'dark' ? root.dataset.theme : resolveClockTheme());
 
 	const machine = createMachine<ThemeState, ThemeEvent, ThemeContext>({
 		id: 'theme',
@@ -82,36 +106,58 @@ export function initThemeMachine(): MachineInstance<ThemeState, ThemeEvent, Them
 					effect: source === 'user' ? () => writeStoredTheme(event.theme) : undefined,
 				};
 			},
-			SYSTEM_CHANGE: (ctx, event) => {
-				if (ctx.source !== 'system') return;
+			CLOCK_TICK: (ctx, event) => {
+				if (ctx.source !== 'clock') return;
 				return { state: event.theme };
 			},
+			RESET_AUTO: () => ({
+				state: resolveClockTheme(),
+				context: { source: 'clock' },
+				effect: () => clearStoredTheme(),
+			}),
 			STORAGE_SYNC: (_ctx, event) => {
 				if (event.theme) {
 					return { state: event.theme, context: { source: 'user' } };
 				}
-				return { state: resolveSystemTheme(), context: { source: 'system' } };
+				return { state: resolveClockTheme(), context: { source: 'clock' } };
 			},
 		},
-		onChange(state) {
+		onChange(state, ctx) {
 			root.dataset.theme = state;
+			root.dataset.themeSource = ctx.source;
 			document.querySelector('meta[name="theme-color"]')?.setAttribute('content', THEME_COLORS[state]);
 
-			if (toggleBtn) {
-				const next = state === 'dark' ? 'light' : 'dark';
-				toggleBtn.setAttribute('aria-pressed', String(state === 'light'));
-				toggleBtn.setAttribute('aria-label', `Switch to ${next} colour theme`);
-				toggleBtn.setAttribute('title', `Switch to ${next} theme`);
+			const modeName = state === 'light' ? 'Day' : 'Night';
+			const nextName = state === 'light' ? 'Night' : 'Day';
+			const autoHint = ctx.source === 'clock' ? ' (auto local time)' : ' (manual - Shift+click for auto)';
+
+			if (labelEl) {
+				labelEl.textContent = modeName;
 			}
+			if (toggleBtn) {
+				toggleBtn.setAttribute('aria-pressed', String(state === 'light'));
+				toggleBtn.setAttribute('aria-label', `${modeName} theme active${autoHint}. Switch to ${nextName} theme`);
+				toggleBtn.setAttribute('title', `${modeName} mode${autoHint} - click for ${nextName}`);
+			}
+
+			window.dispatchEvent(new CustomEvent('theme:change', { detail: { theme: state, source: ctx.source } }));
 		},
 	});
 
-	toggleBtn?.addEventListener('click', () => machine.send({ type: 'TOGGLE' }));
-
-	const mq = window.matchMedia?.('(prefers-color-scheme: light)');
-	mq?.addEventListener?.('change', (e) => {
-		machine.send({ type: 'SYSTEM_CHANGE', theme: e.matches ? 'light' : 'dark' });
+	toggleBtn?.addEventListener('click', (e) => {
+		if (e.shiftKey) {
+			machine.send({ type: 'RESET_AUTO' });
+		} else {
+			machine.send({ type: 'TOGGLE' });
+		}
 	});
+
+	// Re-check local time every minute when in automatic clock mode.
+	window.setInterval(() => {
+		if (machine.getContext().source === 'clock') {
+			machine.send({ type: 'CLOCK_TICK', theme: resolveClockTheme() });
+		}
+	}, 60_000);
 
 	window.addEventListener('storage', (e) => {
 		if (e.key !== THEME_STORAGE_KEY) return;
