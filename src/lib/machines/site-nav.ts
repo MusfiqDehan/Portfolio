@@ -20,6 +20,7 @@ export type ScrollNavState = 'at-top' | 'stuck';
 export type ScrollNavContext = {
 	scrollY: number;
 	progress: number;
+	hiddenAtCover: boolean;
 };
 
 export type ScrollNavEvent = { type: 'SCROLL'; scrollY: number; maxScroll: number };
@@ -85,8 +86,6 @@ export function initSiteNavMachines(): {
 					return { state: resolveIndicatorState(next), context: next };
 				},
 				FOCUS_OUT: (ctx, event) => {
-					// If focus moved to another link inside .nav-links, FOCUS_IN on that link
-					// will immediately take over; only clear focusedLink when leaving .nav-links.
 					const nextTarget = event.relatedTarget as Node | null;
 					if (nextTarget && nav.contains(nextTarget)) return;
 					const next = { ...ctx, focusedLink: null };
@@ -113,16 +112,23 @@ export function initSiteNavMachines(): {
 		window.addEventListener('resize', () => indicatorMachine?.send({ type: 'MEASURE' }), { passive: true });
 	}
 
-	// --- Sticky header & scroll telemetry machine ----------------------------
+	// --- Sticky header, Homepage p = 0 cover-hide & scroll telemetry machine --
 	const header = document.getElementById('siteNav');
 	const progressEl = document.getElementById('scrollProgress');
 	let scrollMachine: MachineInstance<ScrollNavState, ScrollNavEvent, ScrollNavContext> | undefined;
 
 	if (header) {
+		const hideAtTop = header.dataset.hideAtTop === 'true';
+		const revealThreshold = hideAtTop ? 56 : 8;
+
 		scrollMachine = createMachine<ScrollNavState, ScrollNavEvent, ScrollNavContext>({
 			id: 'siteScroll',
-			initial: window.scrollY > 8 ? 'stuck' : 'at-top',
-			context: { scrollY: window.scrollY, progress: 0 },
+			initial: window.scrollY > revealThreshold ? 'stuck' : 'at-top',
+			context: {
+				scrollY: window.scrollY,
+				progress: 0,
+				hiddenAtCover: hideAtTop && window.scrollY <= revealThreshold,
+			},
 			element: header,
 			states: {
 				'at-top': {},
@@ -132,14 +138,26 @@ export function initSiteNavMachines(): {
 				SCROLL: (_ctx, event) => {
 					const progress =
 						event.maxScroll > 0 ? Math.min(100, Math.max(0, (event.scrollY / event.maxScroll) * 100)) : 0;
+					const stuck = event.scrollY > revealThreshold;
 					return {
-						state: event.scrollY > 8 ? 'stuck' : 'at-top',
-						context: { scrollY: event.scrollY, progress },
+						state: stuck ? 'stuck' : 'at-top',
+						context: {
+							scrollY: event.scrollY,
+							progress,
+							hiddenAtCover: hideAtTop && !stuck,
+						},
 					};
 				},
 			},
 			onChange(state, ctx) {
 				header.classList.toggle('is-stuck', state === 'stuck');
+				header.classList.toggle('is-hidden-cover', ctx.hiddenAtCover);
+				if ('inert' in header) {
+					(header as HTMLElement & { inert: boolean }).inert = ctx.hiddenAtCover;
+				}
+				if (!ctx.hiddenAtCover) {
+					indicatorMachine?.send({ type: 'MEASURE' });
+				}
 				if (progressEl) {
 					progressEl.style.width = `${ctx.progress}%`;
 				}
