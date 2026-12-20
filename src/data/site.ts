@@ -9,7 +9,7 @@ export const SITE = {
 		'Md. Musfiqur Rahaman is a Full Stack Software Engineer in Dhaka, Bangladesh. He builds SaaS platforms that serve 10,000+ daily users without downtime, sell offline when the internet drops, and onboard a new customer in a pipeline run instead of a working day - using Python, Django, FastAPI, PostgreSQL, Redis, Docker and AWS.',
 	locale: 'en_US',
 	lang: 'en',
-	themeColor: '#070B14',
+	themeColor: '#0A1417',
 	twitter: '@musfiqdehan',
 } as const;
 
