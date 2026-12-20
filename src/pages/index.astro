@@ -3,6 +3,8 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
 import RoleConsole from '../components/RoleConsole.astro';
+import ParallaxStage from '../components/ParallaxStage.astro';
+import ResponsivePhoto from '../components/ResponsivePhoto.astro';
 import SectionHead from '../components/SectionHead.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import PostCard from '../components/PostCard.astro';
@@ -42,7 +44,13 @@ const faqs = [
 const jsonLd = graph([personSchema(), websiteSchema(), profilePageSchema('/'), faqSchema(faqs)]);
 
 const current = EXPERIENCE[0];
-const past = EXPERIENCE.flatMap((company) => company.positions.map((position) => ({ company, position }))).slice(1);
+const pastCompanies = EXPERIENCE.slice(1);
+const pastPositions = EXPERIENCE.flatMap((company) => company.positions.map((position) => ({ company, position }))).slice(1);
+const companyPhotoKey: Record<string, 'techforing' | 'nimusoft' | 'nsusn'> = {
+	techforing: 'techforing',
+	nimusoft: 'nimusoft',
+	nsusn: 'nsusn',
+};
 ---
 
 <BaseLayout
@@ -70,16 +78,36 @@ const past = EXPERIENCE.flatMap((company) => company.positions.map((position) =>
 	image="/og/default.png"
 	type="profile"
 	jsonLd={jsonLd}
+	hideNavAtTop
 >
 	<Hero />
 
 	<RoleConsole />
 
-	<!-- ================= Work ================= -->
+	<!-- ================= Mid-Story 3-Plane Bengal Highland Interlude ================= -->
+	<ParallaxStage scene="s2" variant="chapter" ariaLabelledby="interlude-title">
+		<div class="container container--wide">
+			<div class="interlude-copy" data-reveal>
+				<h2 class="interlude-copy__title" id="interlude-title">Built for the bad day, not the demo</h2>
+				<p class="interlude-copy__body">
+					Like the rivers and terraces of Bengal, resilient software absorbs pressure without breaking its banks. Every system below is engineered to survive crashes, retries, and growth on the hardware you already pay for.
+				</p>
+				<div class="interlude-copy__actions">
+					<a class="btn btn--primary" href="/about">
+						How I work
+						<Icon name="arrow-right" class="btn__icon" />
+					</a>
+					<a class="btn interlude-btn-ghost" href="/projects">Browse all case studies</a>
+				</div>
+			</div>
+		</div>
+	</ParallaxStage>
+
+	<!-- ================= Selected Work ================= -->
 	<section class="section" id="work" aria-labelledby="work-title">
 		<div class="container container--wide">
 			<SectionHead
-				index="02 / Selected work"
+				index="Selected work"
 				title="What I built, and what changed because of it"
 				lede="Each of these is a case study: the business problem, the decision I made, and the result it produced. Every one opens with a plain-language summary, then goes as deep as you want to go."
 				id="work-title"
@@ -98,11 +126,11 @@ const past = EXPERIENCE.flatMap((company) => company.positions.map((position) =>
 		</div>
 	</section>
 
-	<!-- ================= Track record ================= -->
+	<!-- ================= Track Record (with real workplace photos) ================= -->
 	<section class="section" id="track" aria-labelledby="track-title">
 		<div class="container container--wide">
 			<SectionHead
-				index="03 / Track record"
+				index="Track record"
 				title="Where the experience came from"
 				lede="Intern to full stack engineer in 3+ years across three companies - each step earned by shipping something the business could point at."
 				id="track-title"
@@ -110,39 +138,64 @@ const past = EXPERIENCE.flatMap((company) => company.positions.map((position) =>
 
 			<div class="track">
 				<div class="track__now panel ticked" data-reveal data-spotlight>
-					<span class="label label--accent">Currently</span>
-					<h3 class="track__now-title">{current.positions[0].title}</h3>
-					<p class="track__now-org">
-						{current.name}
-						<span class="track__now-when mono">{current.positions[0].start} - {current.positions[0].end}</span>
-					</p>
-					<p class="track__now-summary">{current.positions[0].summary}</p>
-					<ul class="track__now-list">
-						{current.positions[0].highlights.slice(0, 3).map((h) => <li>{h}</li>)}
-					</ul>
-					<a class="btn" href="/resume">
-						Full résumé
-						<Icon name="arrow-right" class="btn__icon" />
-					</a>
+					<ResponsivePhoto
+						asset="techforing"
+						sizes="(min-width: 60rem) 42vw, 100vw"
+						class="track__now-photo"
+						caption="TechForing Ltd. · Microservices & multi-tenant SaaS"
+					/>
+					<div class="track__now-content">
+						<span class="label label--accent">Currently</span>
+						<h3 class="track__now-title">{current.positions[0].title}</h3>
+						<p class="track__now-org">
+							{current.name}
+							<span class="track__now-when mono">{current.positions[0].start} - {current.positions[0].end}</span>
+						</p>
+						<p class="track__now-summary">{current.positions[0].summary}</p>
+						<ul class="track__now-list">
+							{current.positions[0].highlights.slice(0, 3).map((h) => <li>{h}</li>)}
+						</ul>
+						<a class="btn" href="/resume">
+							Full résumé
+							<Icon name="arrow-right" class="btn__icon" />
+						</a>
+					</div>
 				</div>
 
-				<ol class="track__list">
-					{
-						past.map(({ company, position }, i) => (
-							<li class="track__item" data-reveal style={`--reveal-delay:${i * 70}ms`}>
-								<span class="track__dot" aria-hidden="true" />
-								<div class="track__item-head">
-									<h4>{position.title}</h4>
-									<span class="mono track__item-when">
-										{position.start} - {position.end}
-									</span>
-								</div>
-								<p class="track__item-org">{company.name}</p>
-								<p class="track__item-summary">{position.summary}</p>
-							</li>
-						))
-					}
-				</ol>
+				<div class="track__right">
+					<ol class="track__list">
+						{
+							pastPositions.map(({ company, position }, i) => (
+								<li class="track__item" data-reveal style={`--reveal-delay:${i * 70}ms`}>
+									<span class="track__dot" aria-hidden="true" />
+									<div class="track__item-head">
+										<h4>{position.title}</h4>
+										<span class="mono track__item-when">
+											{position.start} - {position.end}
+										</span>
+									</div>
+									<p class="track__item-org">{company.name}</p>
+									<p class="track__item-summary">{position.summary}</p>
+								</li>
+							))
+						}
+					</ol>
+
+					<div class="track__snapshots" data-reveal>
+						{
+							pastCompanies.map((c) => {
+								const key = companyPhotoKey[c.id];
+								return key ? (
+									<ResponsivePhoto
+										asset={key}
+										sizes="(min-width: 60rem) 22vw, 100vw"
+										caption={`${c.name} · ${c.kind}`}
+									/>
+								) : null;
+							})
+						}
+					</div>
+				</div>
 			</div>
 		</div>
 	</section>
@@ -151,7 +204,7 @@ const past = EXPERIENCE.flatMap((company) => company.positions.map((position) =>
 	<section class="section" id="writing" aria-labelledby="writing-title">
 		<div class="container container--wide">
 			<SectionHead
-				index="04 / Writing"
+				index="Writing"
 				title="Lessons that cost something to learn"
 				lede="Write-ups on decisions I had to make, defend and then live with in production. Each opens by explaining the problem in plain language - and what it costs a business - before the technical detail begins."
 				id="writing-title"
@@ -174,30 +227,28 @@ const past = EXPERIENCE.flatMap((company) => company.positions.map((position) =>
 		</div>
 	</section>
 
-	<!-- ================= Contact ================= -->
-	<section class="section" id="cta" aria-labelledby="cta-title">
+	<!-- ================= Closing 3-Plane Bengal River Finale CTA ================= -->
+	<ParallaxStage scene="s3" variant="finale" id="cta" ariaLabelledby="cta-title">
 		<div class="container container--wide">
-			<div class="cta panel ticked" data-reveal data-spotlight>
-				<div class="cta__body">
-					<span class="label label--accent">Open to work</span>
-					<h2 class="cta__title" id="cta-title">If it has to stay up and stay correct, let's talk.</h2>
-					<p class="cta__lede">
-						Senior backend, platform, AI or full stack engineering - full time or contract. Tell me what the system
-						does and where it currently hurts, and I will usually have something concrete to say straight back. I
-						reply to everything, normally within a day.
+			<div class="finale-grid" data-reveal>
+				<div class="finale__body">
+					<h2 class="finale__title" id="cta-title">If it has to stay up and stay correct, let's talk.</h2>
+					<p class="finale__lede">
+						Senior backend, platform, AI or full stack engineering - full time or contract. Tell me what the system does and where it currently hurts, and I will reply with something concrete within a day.
 					</p>
-					<div class="cta__actions">
+					<div class="finale__actions">
 						<a class="btn btn--primary" href={`mailto:${CONTACT.email}`} data-magnetic>
 							<Icon name="mail" class="btn__icon" />
 							{CONTACT.email}
 						</a>
-						<a class="btn" href="/contact" data-magnetic>
+						<a class="btn finale-btn-ghost" href="/contact" data-magnetic>
 							More ways to reach me
 							<Icon name="arrow-right" class="btn__icon" />
 						</a>
 					</div>
 				</div>
-				<dl class="cta__facts">
+
+				<dl class="finale__facts">
 					<div><dt>Based in</dt><dd>{CONTACT.location}</dd></div>
 					<div><dt>Timezone</dt><dd>{CONTACT.timezone}</dd></div>
 					<div><dt>Working with</dt><dd>Distributed teams across time zones</dd></div>
@@ -205,10 +256,53 @@ const past = EXPERIENCE.flatMap((company) => company.positions.map((position) =>
 				</dl>
 			</div>
 		</div>
-	</section>
+	</ParallaxStage>
 </BaseLayout>
 
 <style>
+	/* --- Mid-page 3-plane story interlude --- */
+	.interlude-copy {
+		max-width: min(38rem, 100%);
+		display: grid;
+		gap: var(--sp-4);
+	}
+
+	.interlude-copy__title {
+		font-size: clamp(2rem, min(4.2vw, 6.2dvh), 3.35rem);
+		color: var(--stage-ink);
+		max-width: 16ch;
+	}
+
+	.interlude-copy__body {
+		font-size: clamp(0.98rem, min(1.5vw, 2.3dvh), 1.16rem);
+		line-height: 1.6;
+		color: var(--stage-ink);
+		max-width: 48ch;
+	}
+
+	.interlude-copy__actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--sp-3);
+		margin-block-start: var(--sp-2);
+	}
+
+	.interlude-btn-ghost,
+	.finale-btn-ghost {
+		background: color-mix(in srgb, var(--bg) 82%, transparent);
+		border-color: var(--line-strong);
+		color: var(--ink-strong);
+		backdrop-filter: blur(12px);
+		-webkit-backdrop-filter: blur(12px);
+	}
+
+	.interlude-btn-ghost:hover,
+	.finale-btn-ghost:hover {
+		background: var(--surface-solid);
+		border-color: var(--accent);
+	}
+
+	/* --- Work & Posts Grids --- */
 	.work-grid {
 		display: grid;
 		gap: var(--sp-4);
@@ -252,23 +346,23 @@ const past = EXPERIENCE.flatMap((company) => company.positions.map((position) =>
 	/* --- Track record --- */
 	.track {
 		display: grid;
-		gap: var(--sp-5);
+		gap: var(--sp-6);
 		grid-template-columns: 1fr;
 		align-items: start;
 	}
 
 	@media (min-width: 60rem) {
 		.track {
-			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+			grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
 			gap: var(--sp-7);
 		}
 	}
 
 	.track__now {
 		position: relative;
-		padding: var(--sp-6);
+		overflow: hidden;
 		display: grid;
-		gap: var(--sp-3);
+		gap: 0;
 		align-content: start;
 	}
 
@@ -277,6 +371,20 @@ const past = EXPERIENCE.flatMap((company) => company.positions.map((position) =>
 			position: sticky;
 			top: 5.5rem;
 		}
+	}
+
+	.track__now :global(.track__now-photo) {
+		border: 0;
+		border-bottom: var(--hairline) solid var(--line);
+		border-radius: 0;
+		box-shadow: none;
+	}
+
+	.track__now-content {
+		padding: var(--sp-6);
+		display: grid;
+		gap: var(--sp-3);
+		align-content: start;
 	}
 
 	.track__now-title {
@@ -316,9 +424,14 @@ const past = EXPERIENCE.flatMap((company) => company.positions.map((position) =>
 		color: var(--accent);
 	}
 
-	.track__now .btn {
+	.track__now-content .btn {
 		justify-self: start;
 		margin-block-start: var(--sp-2);
+	}
+
+	.track__right {
+		display: grid;
+		gap: var(--sp-6);
 	}
 
 	.track__list {
@@ -336,7 +449,7 @@ const past = EXPERIENCE.flatMap((company) => company.positions.map((position) =>
 
 	.track__dot {
 		position: absolute;
-		left: calc(-1 * var(--sp-5) - 4px);
+		left: calc(-1 * var(--sp-5) - 4.5px);
 		top: 0.55em;
 		width: 9px;
 		height: 9px;
@@ -382,72 +495,81 @@ const past = EXPERIENCE.flatMap((company) => company.positions.map((position) =>
 		max-width: 52ch;
 	}
 
-	/* --- CTA --- */
-	.cta {
+	.track__snapshots {
 		display: grid;
-		gap: var(--sp-6);
-		padding: var(--sp-7) var(--sp-6);
+		gap: var(--sp-4);
 		grid-template-columns: 1fr;
-		position: relative;
-		overflow: hidden;
 	}
 
-	.cta::before {
-		content: '';
-		position: absolute;
-		inset: 0;
-		background: radial-gradient(28rem circle at var(--mx, 20%) var(--my, 10%), var(--accent-soft), transparent 60%);
-		pointer-events: none;
-	}
-
-	@media (min-width: 56rem) {
-		.cta {
-			grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-			gap: var(--sp-8);
-			padding: var(--sp-8);
+	@media (min-width: 36rem) {
+		.track__snapshots {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 	}
 
-	.cta__body,
-	.cta__facts {
-		position: relative;
-		z-index: 1;
+	/* --- Closing 3-Plane Finale --- */
+	.finale-grid {
+		display: grid;
+		gap: var(--sp-6);
+		grid-template-columns: 1fr;
+		align-items: start;
+		max-width: 70rem;
 	}
 
-	.cta__title {
-		margin-block-start: var(--sp-3);
-		font-size: var(--step-3);
-		max-width: 20ch;
+	@media (min-width: 58rem) {
+		.finale-grid {
+			grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+			gap: var(--sp-8);
+		}
 	}
 
-	.cta__lede {
+	.finale__title {
+		font-size: clamp(2.1rem, min(4.2vw, 6.2dvh), 3.3rem);
+		color: var(--stage-ink);
+		max-width: 18ch;
+	}
+
+	.finale__lede {
 		margin-block-start: var(--sp-4);
 		max-width: 48ch;
-		color: var(--ink-muted);
+		font-size: clamp(0.98rem, min(1.5vw, 2.3dvh), 1.15rem);
+		color: var(--stage-ink);
+		line-height: 1.55;
 	}
 
-	.cta__actions {
+	.finale__actions {
 		display: flex;
 		flex-wrap: wrap;
 		gap: var(--sp-3);
 		margin-block-start: var(--sp-5);
 	}
 
-	.cta__facts {
+	.finale__facts {
 		display: grid;
 		gap: var(--sp-3);
 		align-content: start;
 		margin: 0;
+		padding: var(--sp-5);
+		border-radius: var(--radius-lg);
+		border: var(--hairline) solid var(--line-strong);
+		background: color-mix(in srgb, var(--bg) 80%, transparent);
+		backdrop-filter: blur(16px);
+		-webkit-backdrop-filter: blur(16px);
 	}
 
-	.cta__facts > div {
+	.finale__facts > div {
 		display: grid;
 		gap: 0.15rem;
 		padding-block-end: var(--sp-3);
 		border-bottom: var(--hairline) solid var(--line);
 	}
 
-	.cta__facts dt {
+	.finale__facts > div:last-child {
+		padding-block-end: 0;
+		border-bottom: 0;
+	}
+
+	.finale__facts dt {
 		font-family: var(--font-mono);
 		font-size: var(--step--2);
 		letter-spacing: 0.1em;
@@ -455,9 +577,10 @@ const past = EXPERIENCE.flatMap((company) => company.positions.map((position) =>
 		color: var(--ink-faint);
 	}
 
-	.cta__facts dd {
+	.finale__facts dd {
 		margin: 0;
 		font-size: var(--step--1);
-		color: var(--ink);
+		color: var(--ink-strong);
+		font-weight: 500;
 	}
 </style>
