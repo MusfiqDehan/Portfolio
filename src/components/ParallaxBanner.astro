@@ -1,0 +1,209 @@
+---
+/**
+ * Themed 2-3 Plane Day/Night Atmospheric Parallax Header Banner for inner pages
+ * (/projects, /projects/[slug], /about, /resume, /blog, /blog/[slug], /contact, /404).
+ * Keeps every route immersed in the Bengal Day/Night world while preserving fast
+ * layout scannability, high WCAG contrast, and clean @media print output.
+ */
+
+import type { SceneId } from './ParallaxStage.astro';
+
+interface Props {
+	scene?: SceneId;
+	compact?: boolean;
+	class?: string;
+}
+
+const { scene = 's2', compact = false, class: className = '' } = Astro.props;
+
+const srcsetFor = (name: string) =>
+	`/assets/layers/${name}-1280.webp 1280w, /assets/layers/${name}-1920.webp 1920w, /assets/layers/${name}-3840.webp 3840w`;
+
+const fallbackFor = (name: string) => `/assets/layers/${name}-1920.webp`;
+const sizes = '100vw';
+---
+
+<header
+	class:list={['parallax-banner', `parallax-banner--${scene}`, { 'parallax-banner--compact': compact }, className]}
+	data-parallax-stage="banner"
+>
+	<div class="parallax-banner__layers" aria-hidden="true">
+		<div class="parallax-banner__plane parallax-banner__plane--scene" data-plane="scene" data-layer-theme="light">
+			<img
+				src={fallbackFor(`${scene}-scene-day`)}
+				srcset={srcsetFor(`${scene}-scene-day`)}
+				sizes={sizes}
+				width="3840"
+				height="2160"
+				alt=""
+				loading="eager"
+				fetchpriority="high"
+			/>
+		</div>
+		<div class="parallax-banner__plane parallax-banner__plane--scene" data-plane="scene" data-layer-theme="dark">
+			<img
+				src={fallbackFor(`${scene}-scene-night`)}
+				srcset={srcsetFor(`${scene}-scene-night`)}
+				sizes={sizes}
+				width="3840"
+				height="2160"
+				alt=""
+				loading="eager"
+				fetchpriority="high"
+			/>
+		</div>
+
+		{
+			scene !== 's1' && (
+				<>
+					<div class="parallax-banner__plane parallax-banner__plane--near" data-plane="near" data-layer-theme="light">
+						<img
+							src={fallbackFor(`${scene}-near-day`)}
+							srcset={srcsetFor(`${scene}-near-day`)}
+							sizes={sizes}
+							width="3840"
+							height="2160"
+							alt=""
+							loading="eager"
+						/>
+					</div>
+					<div class="parallax-banner__plane parallax-banner__plane--near" data-plane="near" data-layer-theme="dark">
+						<img
+							src={fallbackFor(`${scene}-near-night`)}
+							srcset={srcsetFor(`${scene}-near-night`)}
+							sizes={sizes}
+							width="3840"
+							height="2160"
+							alt=""
+							loading="eager"
+						/>
+					</div>
+				</>
+			)
+		}
+
+		<div class="parallax-banner__veil"></div>
+	</div>
+
+	<div class="parallax-banner__inner container container--wide">
+		<slot />
+	</div>
+</header>
+
+<style>
+	.parallax-banner {
+		position: relative;
+		overflow: clip;
+		isolation: isolate;
+		padding-block: clamp(3.2rem, 7vw, 5.5rem) clamp(2.8rem, 5.5vw, 4.5rem);
+		border-bottom: var(--hairline) solid var(--line);
+		background: var(--bg-deep);
+	}
+
+	.parallax-banner--compact {
+		padding-block: clamp(2.4rem, 5vw, 4rem) clamp(2.2rem, 4.5vw, 3.6rem);
+	}
+
+	.parallax-banner__layers {
+		position: absolute;
+		inset: -6%;
+		width: 112%;
+		height: 112%;
+		pointer-events: none;
+		user-select: none;
+	}
+
+	.parallax-banner__plane {
+		position: absolute;
+		inset: 0;
+		transition: opacity 650ms var(--ease-out);
+	}
+
+	.parallax-banner__plane img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: 66% 58%;
+	}
+
+	.parallax-banner--s3 .parallax-banner__plane img {
+		object-position: center 68%;
+	}
+
+	.parallax-banner--s1 .parallax-banner__plane img {
+		object-position: center 62%;
+	}
+
+	.parallax-banner__plane--scene {
+		z-index: 1;
+	}
+
+	.parallax-banner__plane--near {
+		z-index: 2;
+		opacity: 0.78;
+	}
+
+	.parallax-banner__plane--near img {
+		transform: translateX(14%);
+	}
+
+	@media (max-width: 58rem) {
+		.parallax-banner__plane--near img {
+			transform: translateX(28%);
+		}
+	}
+
+	:global([data-theme='light']) .parallax-banner__plane[data-layer-theme='dark'],
+	:global([data-theme='dark']) .parallax-banner__plane[data-layer-theme='light'] {
+		opacity: 0;
+	}
+
+	:global([data-theme='light']) .parallax-banner__plane[data-layer-theme='light'],
+	:global([data-theme='dark']) .parallax-banner__plane[data-layer-theme='dark'] {
+		opacity: 1;
+	}
+
+	:global([data-theme='light']) .parallax-banner__plane--near[data-layer-theme='light'],
+	:global([data-theme='dark']) .parallax-banner__plane--near[data-layer-theme='dark'] {
+		opacity: 0.72;
+	}
+
+	/* Soft organic reading veil guaranteeing >= 4.5:1 across all inner page copy */
+	.parallax-banner__veil {
+		position: absolute;
+		inset: 0;
+		z-index: 3;
+		background:
+			linear-gradient(
+				90deg,
+				color-mix(in srgb, var(--bg) 95%, transparent) 0%,
+				color-mix(in srgb, var(--bg) 84%, transparent) 54%,
+				color-mix(in srgb, var(--bg) 42%, transparent) 100%
+			),
+			linear-gradient(180deg, color-mix(in srgb, var(--bg) 42%, transparent) 0%, transparent 28%, color-mix(in srgb, var(--bg) 95%, transparent) 100%);
+	}
+
+	@media (max-width: 56rem) {
+		.parallax-banner__veil {
+			background:
+				linear-gradient(
+					180deg,
+					color-mix(in srgb, var(--bg) 82%, transparent) 0%,
+					color-mix(in srgb, var(--bg) 74%, transparent) 60%,
+					color-mix(in srgb, var(--bg) 95%, transparent) 100%
+				);
+		}
+	}
+
+	.parallax-banner__inner {
+		position: relative;
+		z-index: 4;
+	}
+
+	@media print {
+		.parallax-banner {
+			padding-block: 1rem 1.2rem;
+			background: none;
+		}
+	}
+</style>
