@@ -18,6 +18,8 @@ interface Props {
 	/** Set when the page is one item in a series - improves crawl signals. */
 	prev?: string;
 	next?: string;
+	/** Optional LCP image URL to preload in <head>. */
+	preloadImage?: string;
 }
 
 const {
@@ -35,6 +37,7 @@ const {
 	jsonLd,
 	prev,
 	next,
+	preloadImage,
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname.replace(/\/$/, '') || '/', SITE.url).toString();
@@ -96,12 +99,13 @@ const fullTitle = title === SITE.title ? title : `${title} - ${SITE.shortName}`;
 <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
 <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
 
-<!-- Fonts: preconnect, then a single non-blocking request. -->
+<!-- Fonts: Fraunces editorial serif, Plus Jakarta Sans humanist body, JetBrains Mono specs. -->
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link
 	rel="stylesheet"
-	href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;450;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap"
+	href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
 />
+{preloadImage && <link rel="preload" as="image" href={preloadImage} fetchpriority="high" />}
 
 {jsonLd && <script type="application/ld+json" is:inline set:html={jsonLd} />}
