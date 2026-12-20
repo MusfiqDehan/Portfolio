@@ -12,7 +12,6 @@ const birds = [[2, 19, .62, -12], [25, 31, .96, 14], [62, 10, 1.18, -8], [101, 2
 		{stars.map(({x, y}, i) => <i style={`left:${x}%;top:${y}%;opacity:${.25 + (i % 6) / 10}`} />)}
 	</div>
 	<div class="moon"></div>
-	<div class="sun"></div>
 	<svg class="birds" viewBox="0 0 150 55" fill="currentColor">
 		{birds.map(([x, y, scale, angle]) => (
 			<path transform={`translate(${x} ${y}) rotate(${angle}) scale(${scale})`}
@@ -34,20 +33,10 @@ const birds = [[2, 19, .62, -12], [25, 31, .96, 14], [62, 10, 1.18, -8], [101, 2
 		box-shadow: 0 0 4px 1px #9ac9ff66;
 	}
 	.starlight i:nth-child(4n) { width: 2px; height: 2px; }
-	.sun, .moon {
+	.moon {
 		position: absolute;
 		border-radius: 50%;
 		aspect-ratio: 1;
-	}
-	.sun {
-		left: 69%;
-		top: 55%;
-		width: min(4.1vw, 6.5svh);
-		background: #ffffef;
-		box-shadow: 0 0 22px 12px #fffbd9cc, 0 0 75px 48px #ffe9a699;
-		opacity: .8;
-	}
-	.moon {
 		left: 69%;
 		top: 13%;
 		width: clamp(2rem, 3.6vw, 4.5rem);
@@ -59,19 +48,20 @@ const birds = [[2, 19, .62, -12], [25, 31, .96, 14], [62, 10, 1.18, -8], [101, 2
 		top: 49%;
 		left: 20%;
 		width: clamp(5.8rem, 11vw, 13rem);
-		color: #3b402c;
+		color: var(--stage-ink);
 		opacity: .78;
 	}
 	:global([data-theme='dark']) .birds { color: #0a1620; }
 	:global([data-theme='light']) .moon,
-	:global([data-theme='light']) .starlight,
-	:global([data-theme='dark']) .sun { opacity: 0; }
+	:global([data-theme='light']) .starlight { opacity: 0; }
+	:global([data-theme='light']) .birds { left: 18%; top: 45%; }
 	@media (max-width: 62rem) {
 		.birds { left: 15%; top: 57%; width: 9vw; }
-		.sun { left: 77%; top: 58%; }
+		:global([data-theme='light']) .birds { left: 14%; top: 49%; }
 	}
 	@media (max-width: 44rem) {
 		.birds { left: 20%; top: 64%; width: 4rem; }
-		.sun, .moon { top: 63%; left: 72%; width: min(6vw, 4svh); }
+		:global([data-theme='light']) .birds { left: 23%; top: 8%; }
+		.moon { top: 63%; left: 72%; width: min(6vw, 4svh); }
 	}
 </style>

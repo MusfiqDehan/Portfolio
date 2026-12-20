@@ -18,7 +18,7 @@ export const THEME_STORAGE_KEY = 'theme';
 
 export const THEME_COLORS: Record<ThemeState, string> = {
 	dark: '#0A1417',
-	light: '#F6F2E9',
+	light: '#D5E0D6',
 };
 
 function readUrlTheme(): ThemeState | null {

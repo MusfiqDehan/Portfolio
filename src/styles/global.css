@@ -124,7 +124,7 @@ hr {
 
 /* ==========================================================================
    Living Nature Canvas - fixed atmospheric Day/Night wash (zero scroll repaint)
-   Replaces the old blueprint grid with soft alluvial sunlight by day and
+   Replaces the old blueprint grid with cool river mist by day and
    deep moonlit mist + subtle warm firefly bloom by night.
    ========================================================================== */
 
@@ -138,6 +138,23 @@ hr {
 		radial-gradient(52rem 38rem at 88% 14%, var(--ambient-2), transparent 64%),
 		radial-gradient(58rem 42rem at 52% 96%, var(--ambient-3), transparent 66%);
 	transition: opacity var(--dur-slow) var(--ease-out);
+}
+
+/* Grade the warm daytime plates, not the text or the moving parallax wrappers. */
+[data-layer-theme='light']:not([data-plane='scene']) > img {
+	filter: hue-rotate(20deg) saturate(.92) brightness(.94);
+}
+
+:is(.pstage--s2, .pstage--s3, .parallax-banner--s2, .parallax-banner--s3)
+	[data-layer-theme='light'][data-plane='scene'] {
+	background: linear-gradient(#88b5bf, #c0d8d1 57%, #a3c4b5);
+	isolation: isolate;
+}
+
+:is(.pstage--s2, .pstage--s3, .parallax-banner--s2, .parallax-banner--s3)
+	[data-layer-theme='light'][data-plane='scene'] > img {
+	filter: saturate(.53) hue-rotate(18deg);
+	mix-blend-mode: multiply;
 }
 
 /* ==========================================================================

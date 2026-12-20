@@ -77,6 +77,9 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path === href 
 		background: var(--bg-raised);
 		transition: background .45s, box-shadow .4s;
 	}
+	:global([data-theme='light']) .site-nav:not(.is-stuck) {
+		background: var(--bg);
+	}
 	.site-nav.is-stuck {
 		background: var(--surface-glass);
 		backdrop-filter: blur(22px);

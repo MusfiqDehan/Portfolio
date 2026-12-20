@@ -7,6 +7,7 @@
  */
 
 import type { SceneId } from './ParallaxStage.astro';
+import { daySceneFor, fallbackFor, srcsetFor } from '../lib/landscape';
 
 interface Props {
 	scene?: SceneId;
@@ -16,10 +17,6 @@ interface Props {
 
 const { scene = 's2', compact = false, class: className = '' } = Astro.props;
 
-const srcsetFor = (name: string) =>
-	`/assets/layers/${name}-1280.webp 1280w, /assets/layers/${name}-1920.webp 1920w, /assets/layers/${name}-3840.webp 3840w`;
-
-const fallbackFor = (name: string) => `/assets/layers/${name}-1920.webp`;
 const sizes = '100vw';
 ---
 
@@ -30,11 +27,7 @@ const sizes = '100vw';
 	<div class="parallax-banner__layers" aria-hidden="true">
 		<div class="parallax-banner__plane parallax-banner__plane--scene" data-plane="scene" data-layer-theme="light">
 			<img
-				src={fallbackFor(`${scene}-scene-day`)}
-				srcset={srcsetFor(`${scene}-scene-day`)}
-				sizes={sizes}
-				width="3840"
-				height="2160"
+				{...daySceneFor(scene)}
 				alt=""
 				loading="eager"
 				fetchpriority="high"

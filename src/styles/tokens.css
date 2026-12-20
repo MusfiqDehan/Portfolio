@@ -1,7 +1,7 @@
 /* ==========================================================================
    Bengal Botanical Editorial - design tokens
    A nature-focused Day & Night palette rooted in Bengal rivers, highland
-   botanicals, warm alluvial limestone by day, and moonlit canopy by night.
+   botanicals, misty tea hills by day, and moonlit canopy by night.
    Every ink and role accent clears WCAG AA (>= 4.5:1) against its surfaces.
    Zero pure #000000 or #ffffff tokens.
    ========================================================================== */
@@ -107,6 +107,7 @@
 
 	/* Parallax stage inks for Night sky pockets */
 	--stage-ink: #fff9e9;
+	--cover-caption: #fffdf0;
 	--stage-ink-muted: #d2dfd8;
 	--stage-veil: rgba(7, 15, 19, 0.62);
 	--stage-veil-strong: rgba(7, 15, 19, 0.82);
@@ -115,50 +116,51 @@
 }
 
 /* --------------------------------------------------------------------------
-   Day - "Sunlit Alluvial Parchment" (06:00 - 17:59 local time or manual)
-   Warm morning limestone, deep banyan ink, botanical earth pigments.
+   Day - "River Mist" (06:00 - 17:59 local time or manual)
+   Diffuse daylight, eucalyptus surfaces and deep evergreen ink.
    -------------------------------------------------------------------------- */
 [data-theme='light'] {
-	--brand: #214e39;
-	--signal-cyan: #21625d;
+	--brand: #174b3b;
+	--signal-cyan: #195954;
 	--signal-violet: var(--brand);
-	--signal-pink: #864d36;
-	--signal-amber: #77551e;
-	--signal-lime: #41622c;
-	--bg: #f6f2e9;
-	--bg-deep: #ebe4d5;
-	--bg-raised: #faf9f1;
-	--surface: rgba(255, 254, 246, 0.86);
-	--surface-strong: rgba(243, 237, 224, 0.9);
-	--surface-solid: #fcf9f3;
-	--surface-glass: rgba(246, 242, 233, 0.82);
+	--signal-pink: #733f30;
+	--signal-amber: #654517;
+	--signal-lime: #345429;
+	--bg: #d5e0d6;
+	--bg-deep: #c2d2c7;
+	--bg-raised: #dce7dd;
+	--surface: rgba(226, 235, 225, 0.8);
+	--surface-strong: rgba(202, 218, 206, 0.9);
+	--surface-solid: #e1eae0;
+	--surface-glass: rgba(213, 224, 214, 0.92);
 
-	--ink: #213b30;
-	--ink-strong: #153829;
-	--ink-muted: #40554a;
-	--ink-faint: #536457;
-	--ink-on-accent: #faf7f0;
+	--ink: #1b352e;
+	--ink-strong: #102f27;
+	--ink-muted: #314c42;
+	--ink-faint: #40594e;
+	--ink-on-accent: #eff5ed;
 
-	--line: rgba(24, 48, 36, 0.13);
-	--line-strong: rgba(24, 48, 36, 0.24);
+	--line: rgba(19, 57, 45, 0.16);
+	--line-strong: rgba(19, 57, 45, 0.29);
 
-	--ambient-1: rgba(54, 96, 59, 0.08);
-	--ambient-2: rgba(196, 134, 58, 0.09);
-	--ambient-3: rgba(46, 94, 46, 0.06);
+	--ambient-1: rgba(58, 99, 79, 0.06);
+	--ambient-2: rgba(55, 103, 111, 0.06);
+	--ambient-3: rgba(83, 112, 67, 0.05);
 
 	--shadow-1: 0 2px 6px rgba(22, 38, 28, 0.06);
 	--shadow-2: 0 16px 34px -16px rgba(22, 38, 28, 0.18);
 	--shadow-3: 0 32px 68px -28px rgba(22, 38, 28, 0.26);
 	--glow: 0 0 0 1px var(--accent-line), 0 0 28px -10px var(--accent-soft);
 
-	--code-bg: #f1ece0;
-	--selection: rgba(54, 96, 59, 0.2);
+	--code-bg: var(--surface-solid);
+	--selection: rgba(32, 92, 72, 0.2);
 
 	/* Parallax stage inks for Day sky pockets */
-	--stage-ink: #153829;
-	--stage-ink-muted: #293c32;
-	--stage-veil: rgba(246, 242, 233, 0.68);
-	--stage-veil-strong: rgba(246, 242, 233, 0.86);
+	--stage-ink: #0c2d26;
+	--cover-caption: var(--ink-on-accent);
+	--stage-ink-muted: var(--ink-muted);
+	--stage-veil: rgba(204, 222, 214, 0.55);
+	--stage-veil-strong: rgba(210, 224, 213, 0.9);
 
 	color-scheme: light;
 }

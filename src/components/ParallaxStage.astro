@@ -1,5 +1,6 @@
 ---
 import CanopySky from './CanopySky.astro';
+import { daySceneFor, fallbackFor, srcsetFor } from '../lib/landscape';
 
 /**
  * Full-bleed 3-plane 2.5D Day/Night Parallax Stage (nano-banana-parallax).
@@ -22,10 +23,6 @@ interface Props {
 
 const { scene, variant, id, ariaLabelledby, priority = false, class: className = '' } = Astro.props;
 
-const srcsetFor = (name: string) =>
-	`/assets/layers/${name}-1280.webp 1280w, /assets/layers/${name}-1920.webp 1920w, /assets/layers/${name}-3840.webp 3840w`;
-
-const fallbackFor = (name: string) => `/assets/layers/${name}-1920.webp`;
 const sizes = '100vw';
 const isSplitNear = scene === 's1';
 const loadingMode = priority ? 'eager' : 'lazy';
@@ -43,11 +40,7 @@ const fetchPrio = priority ? 'high' : 'auto';
 			<!-- Plane 1: z-scene (Far world, Day & Night paired plates) -->
 			<div class="pstage__plane pstage__plane--scene" data-plane="scene" data-layer-theme="light">
 				<img
-					src={fallbackFor(`${scene}-scene-day`)}
-					srcset={srcsetFor(`${scene}-scene-day`)}
-					sizes={sizes}
-					width="3840"
-					height="2160"
+					{...daySceneFor(scene)}
 					alt=""
 					loading={loadingMode}
 					fetchpriority={fetchPrio}
@@ -289,6 +282,19 @@ const fetchPrio = priority ? 'high' : 'auto';
 	.pstage--cover .pstage__plane--mid img { transform: translateY(21%); }
 	.pstage__plane--near-left img { transform: translateX(-5%); }
 	.pstage__plane--near-right img { transform: translateX(5%); }
+
+	/* Leave a clear view of the river between the foreground ferns. */
+	.pstage--cover .pstage__plane--mid[data-layer-theme='light'] img { transform: translateY(28%); }
+	@media (aspect-ratio > 5/4) {
+		.pstage__plane--near-left[data-layer-theme='light'] img { transform: translateX(-7%); }
+		.pstage__plane--near-right[data-layer-theme='light'] img { transform: translateX(7%); }
+	}
+	@media (min-aspect-ratio: 8/5) {
+		.pstage--cover .pstage__plane--scene[data-layer-theme='light'] img {
+			transform: scaleY(1.08);
+			transform-origin: top;
+		}
+	}
 
 	@media (max-aspect-ratio: 5/4) {
 		.pstage--cover .pstage__plane img { object-fit: cover; }

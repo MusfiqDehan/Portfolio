@@ -38,10 +38,10 @@
 		transition: background .5s, box-shadow .3s;
 	}
 	:global([data-theme='light']) .landscape {
-		--ridge: #8cb5a3;
-		--hill: #598772;
-		--bank: #336653;
-		background: #acd7df;
+		--ridge: #69958a;
+		--hill: #417465;
+		--bank: var(--brand);
+		background: #95b9bc;
 	}
 	.theme-toggle:hover .landscape { box-shadow: 0 0 0 3px var(--accent-soft); }
 	.orb {
@@ -64,11 +64,12 @@
 	}
 	:global([data-theme='light']) .orb {
 		transform: none;
-		background: #ffce57;
-		border: 2px solid #fff1ae;
+		background: #eabe68;
+		border: 2px solid #f6dfaa;
+		box-shadow: 0 1px 4px #12202033;
 	}
 	path, g, .orb::after { transition: opacity .4s, fill .5s; }
-	.clouds { fill: #fffdf4; opacity: 0; }
+	.clouds { fill: var(--bg-raised); opacity: 0; }
 	:global([data-theme='light']) .clouds { opacity: 1; }
 	:global([data-theme='light']) .stars,
 	:global([data-theme='light']) .orb::after { opacity: 0; }
