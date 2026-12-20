@@ -1,6 +1,7 @@
 ---
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import ParallaxBanner from '../../components/ParallaxBanner.astro';
 import CoverArt from '../../components/CoverArt.astro';
 import Icon from '../../components/Icon.astro';
 import PostCard from '../../components/PostCard.astro';
@@ -64,62 +65,60 @@ const jsonLd = graph([
 	jsonLd={jsonLd}
 >
 	<article class="project">
-		<header class="project__head">
-			<div class="container container--wide">
-				<nav class="crumbs" aria-label="Breadcrumb">
-					<a href="/">Home</a>
-					<Icon name="arrow-right" size="0.7rem" />
-					<a href="/projects">Work</a>
-					<Icon name="arrow-right" size="0.7rem" />
-					<span aria-current="page">{d.title}</span>
-				</nav>
+		<ParallaxBanner scene="s2" compact>
+			<nav class="crumbs" aria-label="Breadcrumb">
+				<a href="/">Home</a>
+				<Icon name="arrow-right" size="0.7rem" />
+				<a href="/projects">Work</a>
+				<Icon name="arrow-right" size="0.7rem" />
+				<span aria-current="page">{d.title}</span>
+			</nav>
 
-				<div class="project__head-grid">
-					<div class="project__intro">
-						<div class="project__badges">
-							<span class="chip chip--accent">{role.short}</span>
-							<span class="chip">{d.context}</span>
-							<span class="chip">{d.period}</span>
-						</div>
-
-						<h1 class="project__title">{d.title}</h1>
-						<p class="project__tagline">{d.tagline}</p>
-
-						<div class="project__actions">
-							{
-								d.links.map((l) => (
-									<a class:list={['btn', { 'btn--primary': l.kind === 'live' }]} href={l.href} target="_blank" rel="noopener">
-										<Icon
-											name={l.kind === 'live' ? 'globe' : l.kind === 'package' ? 'package' : 'code'}
-											class="btn__icon"
-										/>
-										{l.label}
-										<Icon name="arrow-up-right" class="btn__icon" />
-									</a>
-								))
-							}
-						</div>
+			<div class="project__head-grid">
+				<div class="project__intro">
+					<div class="project__badges">
+						<span class="chip chip--accent">{role.short}</span>
+						<span class="chip">{d.context}</span>
+						<span class="chip">{d.period}</span>
 					</div>
 
-					<div class="project__cover">
-						<CoverArt motif={d.motif as any} seed={project.id} ratio="16 / 9" />
+					<h1 class="project__title">{d.title}</h1>
+					<p class="project__tagline">{d.tagline}</p>
+
+					<div class="project__actions">
+						{
+							d.links.map((l) => (
+								<a class:list={['btn', { 'btn--primary': l.kind === 'live' }]} href={l.href} target="_blank" rel="noopener">
+									<Icon
+										name={l.kind === 'live' ? 'globe' : l.kind === 'package' ? 'package' : 'code'}
+										class="btn__icon"
+									/>
+									{l.label}
+									<Icon name="arrow-up-right" class="btn__icon" />
+								</a>
+							))
+						}
 					</div>
 				</div>
 
-				{
-					d.metrics.length > 0 && (
-						<dl class="project__metrics">
-							{d.metrics.map((m) => (
-								<div>
-									<dt>{m.value}</dt>
-									<dd>{m.label}</dd>
-								</div>
-							))}
-						</dl>
-					)
-				}
+				<div class="project__cover">
+					<CoverArt motif={d.motif as any} seed={project.id} ratio="16 / 9" />
+				</div>
 			</div>
-		</header>
+
+			{
+				d.metrics.length > 0 && (
+					<dl class="project__metrics">
+						{d.metrics.map((m) => (
+							<div>
+								<dt>{m.value}</dt>
+								<dd>{m.label}</dd>
+							</div>
+						))}
+					</dl>
+				)
+			}
+		</ParallaxBanner>
 
 		<div class="container container--wide project__body">
 			<aside class="project__rail">
@@ -158,7 +157,9 @@ const jsonLd = graph([
 					d.demo.length > 0 && (
 						<div class="rail-block rail-demo">
 							<h2 class="label">Demo access</h2>
-							<p class="rail-demo__note">Shared deliberately - real accounts on demo data, so you can look rather than take my word for it.</p>
+							<p class="rail-demo__note">
+								Shared deliberately - real accounts on demo data, so you can look rather than take my word for it.
+							</p>
 							{d.demo.map((demo) => (
 								<div class="rail-demo__row">
 									<span class="rail-demo__role">{demo.role}</span>
@@ -213,20 +214,15 @@ const jsonLd = graph([
 </BaseLayout>
 
 <style>
-	.project__head {
-		padding-block: var(--sp-6) var(--sp-7);
-		border-bottom: var(--hairline) solid var(--line);
-		background: linear-gradient(180deg, var(--accent-soft), transparent 70%);
-	}
-
 	.crumbs {
 		display: flex;
 		align-items: center;
+		flex-wrap: wrap;
 		gap: 0.5rem;
 		font-family: var(--font-mono);
 		font-size: var(--step--2);
-		color: var(--ink-faint);
-		margin-block-end: var(--sp-6);
+		color: var(--ink-muted);
+		margin-block-end: var(--sp-5);
 	}
 
 	.crumbs a {
@@ -281,6 +277,7 @@ const jsonLd = graph([
 		border: var(--hairline) solid var(--line);
 		border-radius: var(--radius-lg);
 		overflow: hidden;
+		box-shadow: var(--shadow-2);
 	}
 
 	.project__metrics {
@@ -308,7 +305,7 @@ const jsonLd = graph([
 	.project__metrics dt {
 		font-family: var(--font-display);
 		font-size: var(--step-2);
-		font-weight: 700;
+		font-weight: 600;
 		color: var(--ink-strong);
 		line-height: 1;
 	}
@@ -443,7 +440,6 @@ const jsonLd = graph([
 		min-width: 0;
 	}
 
-	/* --- Related --- */
 	.project__related {
 		border-top: var(--hairline) solid var(--line);
 		padding-block-start: var(--sp-8);
