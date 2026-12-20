@@ -1,7 +1,8 @@
 ---
 /**
- * Runs before first paint - no theme flash, no layout shift.
- * Also flags JS availability so reveal animations can safely start hidden.
+ * Runs before first paint - zero theme flash, zero layout shift.
+ * Priority: ?theme=light|dark (QA / deep link) -> localStorage('theme') ->
+ * visitor local clock (06:00-17:59 Day 'light', 18:00-05:59 Night 'dark').
  */
 ---
 
@@ -10,14 +11,38 @@
 		const root = document.documentElement;
 		root.classList.add('js');
 		let theme = null;
+		let source = 'clock';
 		try {
-			theme = localStorage.getItem('theme');
+			const params = new URLSearchParams(window.location.search);
+			const q = params.get('theme');
+			if (q === 'light' || q === 'dark' || q === 'day' || q === 'night') {
+				theme = q === 'day' ? 'light' : q === 'night' ? 'dark' : q;
+				source = 'url';
+			}
+			if (params.get('reducedMotion') === '1') {
+				root.dataset.reducedMotion = 'true';
+			}
+			if (params.get('screenshot') === '1') {
+				root.dataset.screenshot = 'true';
+			}
 		} catch {}
-		if (theme !== 'light' && theme !== 'dark') {
-			theme = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+		if (!theme) {
+			try {
+				const stored = localStorage.getItem('theme');
+				if (stored === 'light' || stored === 'dark') {
+					theme = stored;
+					source = 'user';
+				}
+			} catch {}
+		}
+		if (!theme) {
+			const hour = new Date().getHours();
+			theme = hour >= 6 && hour < 18 ? 'light' : 'dark';
+			source = 'clock';
 		}
 		root.dataset.theme = theme;
-		const color = theme === 'dark' ? '#070B14' : '#F4F4F0';
+		root.dataset.themeSource = source;
+		const color = theme === 'dark' ? '#0A1417' : '#F6F2E9';
 		const syncMeta = () => document.querySelector('meta[name="theme-color"]')?.setAttribute('content', color);
 		syncMeta();
 		document.addEventListener('DOMContentLoaded', syncMeta, { once: true });
