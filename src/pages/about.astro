@@ -1,5 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ParallaxBanner from '../components/ParallaxBanner.astro';
+import ResponsivePhoto, { type MediaAssetKey } from '../components/ResponsivePhoto.astro';
 import SectionHead from '../components/SectionHead.astro';
 import Icon from '../components/Icon.astro';
 import StackMarquee from '../components/StackMarquee.astro';
@@ -8,17 +10,11 @@ import { ROLES } from '../data/roles';
 import { EDUCATION } from '../data/experience';
 import { graph, personSchema, websiteSchema, profilePageSchema, breadcrumbSchema } from '../lib/seo';
 
-/*
- * Portrait is served at its native 3:4 - the source is 3456x4608, so any wide
- * crop letterboxes it. Widths below track the figure column: it is the 1fr side
- * of a 1.5fr/1fr grid on desktop (~328-512px), a capped centred block on
- * tablets, and full-bleed on phones.
- */
 const FIGURE_SIZES = '(min-width: 60rem) 34vw, (min-width: 34rem) 26rem, calc(100vw - 2rem)';
 
 const title = 'About - how I work, and why it produces systems that stay up';
 const description =
-	'Md. Musfiqur Rahaman: Full Stack Software Engineer in Dhaka. Six working principles learned the expensive way, 3+ years of production engineering across three companies, NLP research on Bengali–English word alignment, and a Master\'s in IT carried alongside full-time delivery.';
+	'Md. Musfiqur Rahaman: Full Stack Software Engineer in Dhaka. Six working principles learned the expensive way, 3+ years of production engineering across three companies, NLP research on Bengali-English word alignment, and a Master\'s in IT carried alongside full-time delivery.';
 
 const jsonLd = graph([
 	personSchema(),
@@ -57,7 +53,13 @@ const principles = [
 	},
 ];
 
-const timeline = [
+const timeline: Array<{
+	year: string;
+	title: string;
+	body: string;
+	photo?: MediaAssetKey;
+	photoCaption?: string;
+}> = [
 	{
 		year: '2018',
 		title: 'Started Computer Science at North South University',
@@ -65,13 +67,17 @@ const timeline = [
 	},
 	{
 		year: '2023',
-		title: 'Interned at NSU StartUps Next, and started a Master\'s',
+		title: "Interned at NSU StartUps Next, and started a Master's",
 		body: 'Built the incubator\'s own platform while advising the startups inside it - shipping against requirements that changed weekly, which is where I learned to design for change rather than resent it. Began an MSc in IT at the University of Dhaka, carried alongside full-time engineering ever since.',
+		photo: 'nsusn',
+		photoCaption: 'NSU StartUps Next · Dhaka startup incubator',
 	},
 	{
 		year: '2024',
-		title: 'Associate Engineer → Software Engineer at Nimusoft',
+		title: 'Associate Engineer to Software Engineer at Nimusoft',
 		body: 'Went from executing tickets to shaping systems in under a year: sitting with leadership while requirements were still vague, turning them into architecture, and owning the result across several products. Started leading junior developers, and started extracting the shared building blocks that made later projects cheaper.',
+		photo: 'nimusoft',
+		photoCaption: 'Nimusoft Technologies · Django production systems',
 	},
 	{
 		year: '2025',
@@ -82,8 +88,13 @@ const timeline = [
 		year: '2026',
 		title: 'Full Stack Software Engineer at TechForing',
 		body: 'Now removing what slows a product company down: breaking a monolith into services teams can ship independently, turning customer onboarding into an automated pipeline instead of a day of engineering time, and putting AI to work inside the development process. My Master\'s thesis is running in production as a real platform.',
+		photo: 'techforing',
+		photoCaption: 'TechForing Ltd. · Microservices & Stripe orchestration',
 	},
 ];
+
+const eduPhotoFor = (inst: string): MediaAssetKey =>
+	inst.includes('Dhaka') ? 'du-carzon' : 'convocation-2024';
 ---
 
 <BaseLayout
@@ -101,65 +112,41 @@ const timeline = [
 	type="profile"
 	jsonLd={jsonLd}
 >
-	<section class="section page-head">
-		<div class="container container--wide">
-			<div class="about-hero">
-				<div class="about-hero__text">
-					<span class="section-head__index">About</span>
-					<h1 class="about-hero__title">
-						I build the software a business cannot afford to have go wrong.
-					</h1>
-					<p class="about-hero__lede">
-						I am a Full Stack Software Engineer in {CONTACT.location}. The products I work on hold the things
-						companies argue about - money taken, stock sold, hours worked, messages sent - so most of my job is
-						making sure those records are right even when a machine dies, a supplier fails, or two people act in the
-						same second. I also build the interfaces people use and run the deployments, because the person who
-						designed something should be the one who finds out it was wrong.
-					</p>
-					<p class="about-hero__lede">
-						In practice that has meant a platform serving 10,000+ people a day without a bigger server, shop tills
-						that keep selling through internet outages, and releases customers never notice. Below is how I work,
-						how I got here, and the same experience described five different ways depending on which job title you
-						were searching for.
-					</p>
+	<ParallaxBanner scene="s2">
+		<div class="about-hero">
+			<div class="about-hero__text">
+				<span class="section-head__index">About</span>
+				<h1 class="about-hero__title">
+					I build the software a business cannot afford to have go wrong.
+				</h1>
+				<p class="about-hero__lede">
+					I am a Full Stack Software Engineer in {CONTACT.location}. The products I work on hold the things companies argue about - money taken, stock sold, hours worked, messages sent - so most of my job is making sure those records are right even when a machine dies, a supplier fails, or two people act in the same second. I also build the interfaces people use and run the deployments, because the person who designed something should be the one who finds out it was wrong.
+				</p>
+				<p class="about-hero__lede">
+					In practice that has meant a platform serving 10,000+ people a day without a bigger server, shop tills that keep selling through internet outages, and releases customers never notice.
+				</p>
 
-					<div class="about-hero__actions">
-						<a class="btn btn--primary" href="/resume" data-magnetic>
-							Resume
-							<Icon name="arrow-right" class="btn__icon" />
-						</a>
-						<a class="btn" href="/projects" data-magnetic>See the work</a>
-					</div>
+				<div class="about-hero__actions">
+					<a class="btn btn--primary" href="/resume" data-magnetic>
+						Resume
+						<Icon name="arrow-right" class="btn__icon" />
+					</a>
+					<a class="btn" href="/projects" data-magnetic>See the work</a>
 				</div>
+			</div>
 
-				<figure class="about-hero__figure ticked">
-					<picture>
-						<source
-							type="image/avif"
-							srcset="/media/about/hotel-intercontinental-portrait-400.avif 400w, /media/about/hotel-intercontinental-portrait-640.avif 640w, /media/about/hotel-intercontinental-portrait-900.avif 900w, /media/about/hotel-intercontinental-portrait-1200.avif 1200w"
-							sizes={FIGURE_SIZES}
-						/>
-						<source
-							type="image/webp"
-							srcset="/media/about/hotel-intercontinental-portrait-400.webp 400w, /media/about/hotel-intercontinental-portrait-640.webp 640w, /media/about/hotel-intercontinental-portrait-900.webp 900w, /media/about/hotel-intercontinental-portrait-1200.webp 1200w"
-							sizes={FIGURE_SIZES}
-						/>
-						<img
-							src="/media/about/hotel-intercontinental-portrait-900.jpg"
-							srcset="/media/about/hotel-intercontinental-portrait-400.jpg 400w, /media/about/hotel-intercontinental-portrait-640.jpg 640w, /media/about/hotel-intercontinental-portrait-900.jpg 900w, /media/about/hotel-intercontinental-portrait-1200.jpg 1200w"
-							sizes={FIGURE_SIZES}
-							width="900"
-							height="1200"
-							alt="Md. Musfiqur Rahaman"
-							loading="eager"
-							decoding="async"
-						/>
-					</picture>
-					<figcaption class="mono">Dhaka · UTC+6 · available</figcaption>
-				</figure>
+			<div class="about-hero__portrait">
+				<ResponsivePhoto
+					asset="intercontinental-portrait"
+					sizes={FIGURE_SIZES}
+					loading="eager"
+					fetchpriority="high"
+					caption="Dhaka · UTC+6 · available for engineering roles"
+					objectPosition="center 22%"
+				/>
 			</div>
 		</div>
-	</section>
+	</ParallaxBanner>
 
 	<div class="about-ticker"><StackMarquee /></div>
 
@@ -167,7 +154,7 @@ const timeline = [
 	<section class="section" aria-labelledby="principles-title">
 		<div class="container container--wide">
 			<SectionHead
-				index="01 / How I work"
+				index="How I work"
 				title="Six things I actually believe"
 				lede="Each of these cost me something to learn, and each has a business consequence. They show up in every system on this site."
 				id="principles-title"
@@ -177,7 +164,6 @@ const timeline = [
 				{
 					principles.map((p, i) => (
 						<li class="principle panel ticked" data-reveal data-spotlight style={`--reveal-delay:${i * 60}ms`}>
-							<span class="principle__num mono">{String(i + 1).padStart(2, '0')}</span>
 							<h3 class="principle__title">{p.title}</h3>
 							<p class="principle__body">{p.body}</p>
 						</li>
@@ -190,7 +176,12 @@ const timeline = [
 	<!-- ================= Timeline ================= -->
 	<section class="section" aria-labelledby="path-title">
 		<div class="container container--wide">
-			<SectionHead index="02 / The path" title="How it actually went" lede="Three years, described by what each step let me build rather than by the job title on the offer letter." id="path-title" />
+			<SectionHead
+				index="The path"
+				title="How it actually went"
+				lede="Three years, described by what each step let me build rather than by the job title on the offer letter."
+				id="path-title"
+			/>
 
 			<ol class="path">
 				{
@@ -198,9 +189,19 @@ const timeline = [
 						<li class="path__item" data-reveal style={`--reveal-delay:${i * 70}ms`}>
 							<span class="path__year mono">{t.year}</span>
 							<span class="path__marker" aria-hidden="true" />
-							<div class="path__body">
-								<h3>{t.title}</h3>
-								<p>{t.body}</p>
+							<div class:list={['path__body', { 'path__body--with-photo': Boolean(t.photo) }]}>
+								<div class="path__text">
+									<h3>{t.title}</h3>
+									<p>{t.body}</p>
+								</div>
+								{t.photo && (
+									<ResponsivePhoto
+										asset={t.photo}
+										sizes="(min-width: 58rem) 24rem, 100vw"
+										caption={t.photoCaption}
+										class="path__photo"
+									/>
+								)}
 							</div>
 						</li>
 					))
@@ -213,7 +214,7 @@ const timeline = [
 	<section class="section" aria-labelledby="lenses-title">
 		<div class="container container--wide">
 			<SectionHead
-				index="03 / Lenses"
+				index="Lenses"
 				title="The same work, described five ways"
 				lede="Job titles slice the same work differently, and a system does not care which one you use. Here is what I actually do, mapped onto the labels you are probably searching for."
 				id="lenses-title"
@@ -233,20 +234,30 @@ const timeline = [
 
 			<div class="study" data-reveal>
 				<h3 class="study__title">Still studying, deliberately</h3>
-				<p class="study__lede">Both degrees were taken while working full time, and the research fed straight back into the products - the Master's thesis is running in production today.</p>
+				<p class="study__lede">
+					Both degrees were taken while working full time, and the research fed straight back into the products - the Master's thesis is running in production today.
+				</p>
 				<div class="study__grid">
 					{
 						EDUCATION.map((e) => (
-							<div class="study__item">
-								<span class="mono study__when">
-									{e.start} - {e.end}
-								</span>
-								<h4>{e.degree}</h4>
-								<p class="study__org">{e.institution}</p>
-								<p class="study__thesis">
-									<b>{e.thesis.label}:</b> {e.thesis.title}
-								</p>
-							</div>
+							<article class="study__item panel ticked" data-spotlight>
+								<ResponsivePhoto
+									asset={eduPhotoFor(e.institution)}
+									sizes="(min-width: 52rem) 44vw, 100vw"
+									class="study__photo"
+									caption={`${e.institution} · ${e.start} - ${e.end}`}
+								/>
+								<div class="study__body">
+									<span class="mono study__when">
+										{e.start} - {e.end}
+									</span>
+									<h4>{e.degree}</h4>
+									<p class="study__org">{e.institution}</p>
+									<p class="study__thesis">
+										<b>{e.thesis.label}:</b> {e.thesis.title}
+									</p>
+								</div>
+							</article>
 						))
 					}
 				</div>
@@ -262,9 +273,7 @@ const timeline = [
 					<span class="label label--accent">Elsewhere</span>
 					<h2>Code, conversation, or a cold email - all fine.</h2>
 					<p>
-						I read everything that comes in. If you are weighing a decision in this territory and want a
-						second opinion - an architecture, a hiring brief, or a hosting bill that keeps growing - that
-						counts as a reason to write.
+						I read everything that comes in. If you are weighing a decision in this territory and want a second opinion - an architecture, a hiring brief, or a hosting bill that keeps growing - that counts as a reason to write.
 					</p>
 				</div>
 				<ul class="elsewhere__links">
@@ -287,21 +296,16 @@ const timeline = [
 </BaseLayout>
 
 <style>
-	.page-head {
-		padding-block-start: var(--sp-8);
-		padding-block-end: var(--sp-7);
-	}
-
 	.about-hero {
 		display: grid;
 		gap: var(--sp-6);
 		grid-template-columns: 1fr;
-		align-items: start;
+		align-items: center;
 	}
 
 	@media (min-width: 60rem) {
 		.about-hero {
-			grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+			grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
 			gap: var(--sp-8);
 		}
 	}
@@ -313,8 +317,8 @@ const timeline = [
 	}
 
 	.about-hero__lede {
-		margin-block-start: var(--sp-5);
-		max-width: 62ch;
+		margin-block-start: var(--sp-4);
+		max-width: 60ch;
 		color: var(--ink-muted);
 	}
 
@@ -322,50 +326,23 @@ const timeline = [
 		display: flex;
 		flex-wrap: wrap;
 		gap: var(--sp-3);
-		margin-block-start: var(--sp-6);
+		margin-block-start: var(--sp-5);
 	}
 
-	.about-hero__figure {
-		margin: 0;
-		/* Below the two-column breakpoint the figure would otherwise stretch the
-		   full container - a 3:4 portrait at 1440px is absurd. Cap and centre it. */
-		max-width: 26rem;
+	.about-hero__portrait {
+		max-width: 25rem;
+		width: 100%;
 		margin-inline: auto;
-		border: var(--hairline) solid var(--line);
-		border-radius: var(--radius-lg);
-		overflow: hidden;
-		background: var(--bg-raised);
 	}
 
 	@media (min-width: 60rem) {
-		.about-hero__figure {
-			/* In the grid the column already bounds it; let it fill that column. */
+		.about-hero__portrait {
 			max-width: none;
 		}
 	}
 
-	.about-hero__figure img {
-		display: block;
-		width: 100%;
-		height: auto;
-		/* Matches the intrinsic 900x1200 - reserves the right box before decode
-		   so the hero does not shift, and survives a variant being swapped. */
-		aspect-ratio: 3 / 4;
-		object-fit: cover;
-		filter: saturate(0.85);
-	}
-
-	.about-hero__figure figcaption {
-		padding: 0.7rem 0.9rem;
-		border-top: var(--hairline) solid var(--line);
-		font-size: var(--step--2);
-		letter-spacing: 0.14em;
-		text-transform: uppercase;
-		color: var(--ink-faint);
-	}
-
 	.about-ticker {
-		margin-block-end: var(--sp-8);
+		margin-block: var(--sp-7) var(--sp-2);
 	}
 
 	/* --- Principles --- */
@@ -376,7 +353,6 @@ const timeline = [
 		display: grid;
 		gap: var(--sp-4);
 		grid-template-columns: 1fr;
-		counter-reset: p;
 	}
 
 	@media (min-width: 46rem) {
@@ -415,14 +391,7 @@ const timeline = [
 		position: relative;
 	}
 
-	.principle__num {
-		font-size: var(--step--2);
-		letter-spacing: 0.15em;
-		color: var(--accent);
-	}
-
 	.principle__title {
-		margin-block-start: var(--sp-3);
 		font-size: var(--step-1);
 	}
 
@@ -438,7 +407,7 @@ const timeline = [
 		margin: 0;
 		padding: 0;
 		display: grid;
-		gap: var(--sp-6);
+		gap: var(--sp-7);
 	}
 
 	.path__item {
@@ -481,13 +450,26 @@ const timeline = [
 		border-color: var(--accent);
 	}
 
-	.path__body h3 {
+	.path__body {
+		display: grid;
+		gap: var(--sp-4);
+		align-items: start;
+	}
+
+	@media (min-width: 58rem) {
+		.path__body--with-photo {
+			grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.95fr);
+			gap: var(--sp-6);
+		}
+	}
+
+	.path__text h3 {
 		font-size: var(--step-1);
 	}
 
-	.path__body p {
+	.path__text p {
 		margin-block-start: var(--sp-3);
-		max-width: 66ch;
+		max-width: 62ch;
 		font-size: var(--step--1);
 		color: var(--ink-muted);
 	}
@@ -566,6 +548,23 @@ const timeline = [
 		.study__grid {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
+	}
+
+	.study__item {
+		overflow: hidden;
+		display: grid;
+		align-content: start;
+	}
+
+	.study__item :global(.study__photo) {
+		border: 0;
+		border-bottom: var(--hairline) solid var(--line);
+		border-radius: 0;
+		box-shadow: none;
+	}
+
+	.study__body {
+		padding: var(--sp-5);
 	}
 
 	.study__when {
@@ -672,6 +671,6 @@ const timeline = [
 	}
 
 	.elsewhere__arrow {
-		opacity: 0.5;
+		opacity: 0.55;
 	}
 </style>
