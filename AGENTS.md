@@ -12,7 +12,8 @@ Manage the background server with `astro dev stop`, `astro dev status`, and `ast
 
 All interactive client-side state is modeled as explicit, zero-dependency Finite State Machines (FSMs) using `createMachine` in `src/lib/fsm.ts`:
 
-- **`theme`** (`src/lib/machines/theme.ts`): `'dark' | 'light'` (`source: 'system' | 'user'`), syncing `html[data-theme]`, `<meta name="theme-color">`, `#themeToggle[aria-pressed]`, OS `prefers-color-scheme`, and `localStorage`.
+- **`theme`** (`src/lib/machines/theme.ts`): `'dark' | 'light'` (`source: 'clock' | 'user' | 'url'`), defaulting automatically by local clock (06:00-17:59 Day `'light'`, 18:00-05:59 Night `'dark'`), syncing `html[data-theme]`, `<meta name="theme-color">`, `#themeToggle[aria-pressed]`, `localStorage`, and `CustomEvent('theme:change')`.
+- **`parallaxStage`** (`src/lib/machines/parallax-stage.ts`): `'booting' | 'active' | 'reduced-motion'` multi-plane 2.5D Day/Night parallax coordinator for `[data-parallax-stage]`, driving reversible scroll & fine-pointer transforms, off-viewport culling, and QA hooks (`?p=`, `?screenshot=1`, `?reducedMotion=1`, `#screenshot-ready`).
 - **`roleConsole`** (`src/lib/machines/role-lens.ts`): `'fullstack' | 'backend' | 'ai' | 'devops' | 'software'`, syncing `.role-tab`, `.role-panel`, `html[data-role]`, `?role=<id>` URL deep links, and `CustomEvent('role:change')`.
 - **`systemDiagram:<id>`** (`src/lib/machines/system-diagram.ts`): `'idle' | 'previewing' | 'pinned'` inspection state × `focusRole` (`'all' | RoleId`), supporting click/Enter/Space node pinning (`aria-pressed`), arrow-key node navigation, and readout priority resolution (`hoveredNode ?? pinnedNode ?? focusedNode`).
 - **`filter:<id>` & `skillMatrix`** (`src/lib/machines/filter-group.ts`): Radio-group filter machines for `/projects`, `/blog` (`?category=<id>`, hide mode), and `/resume` (`?role=<id>`, dim mode) with roving tabindex, live status announcements, and `popstate` support.
