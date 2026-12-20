@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ParallaxBanner from '../components/ParallaxBanner.astro';
 import Icon from '../components/Icon.astro';
 import { NAV } from '../data/site';
 ---
@@ -9,20 +10,20 @@ import { NAV } from '../data/site';
 	description="That page does not exist on musfiqdehan.com. Here is the rest of the site - case studies, writing and a way to get in touch."
 	noindex
 >
-	<section class="section notfound">
-		<div class="container">
+	<ParallaxBanner scene="s3" compact>
+		<div class="notfound-hero">
 			<div class="notfound__code" aria-hidden="true">
 				<span>4</span>
 				<svg viewBox="0 0 120 120" class="notfound__glyph">
-					<circle cx="60" cy="60" r="52" fill="none" stroke="var(--line-strong)" stroke-width="2"></circle>
+					<circle cx="60" cy="60" r="50" fill="none" stroke="var(--line-strong)" stroke-width="1.8"></circle>
 					<circle
 						cx="60"
 						cy="60"
-						r="52"
+						r="50"
 						fill="none"
 						stroke="var(--accent)"
 						stroke-width="2"
-						stroke-dasharray="60 267"
+						stroke-dasharray="60 254"
 						stroke-linecap="round"
 					>
 						<animateTransform
@@ -30,20 +31,24 @@ import { NAV } from '../data/site';
 							type="rotate"
 							from="0 60 60"
 							to="360 60 60"
-							dur="3.2s"
+							dur="4.5s"
 							repeatCount="indefinite"></animateTransform>
 					</circle>
-					<path d="M42 60h36M60 42v36" stroke="var(--line-strong)" stroke-width="2" stroke-linecap="round"></path>
+					<path d="M60 28 L66 60 L60 92 L54 60 Z" fill="var(--accent)" opacity="0.85"></path>
+					<circle cx="60" cy="60" r="3.5" fill="var(--bg)"></circle>
 				</svg>
 				<span>4</span>
 			</div>
 
-			<h1 class="notfound__title">This route was never registered.</h1>
+			<h1 class="notfound__title">This route drifted past the bend.</h1>
 			<p class="notfound__lede">
-				Nothing exists at <code>{Astro.url.pathname}</code>. Either it moved or it never existed - and I would
-				rather send you somewhere useful than guess. Everything on this site is one click away below.
+				Nothing exists at <code>{Astro.url.pathname}</code>. Either it moved or it never existed - everything on this site is one click away below.
 			</p>
+		</div>
+	</ParallaxBanner>
 
+	<section class="section">
+		<div class="container">
 			<ul class="notfound__nav">
 				{
 					NAV.map((item, i) => (
@@ -62,8 +67,11 @@ import { NAV } from '../data/site';
 </BaseLayout>
 
 <style>
-	.notfound {
-		padding-block: var(--sp-9);
+	.notfound-hero {
+		display: grid;
+		justify-items: center;
+		text-align: center;
+		gap: var(--sp-3);
 	}
 
 	.notfound__code {
@@ -72,28 +80,24 @@ import { NAV } from '../data/site';
 		justify-content: center;
 		gap: 0.5rem;
 		font-family: var(--font-display);
-		font-size: clamp(5rem, 18vw, 11rem);
-		font-weight: 700;
+		font-size: clamp(4.5rem, 16vw, 9.5rem);
+		font-weight: 600;
 		line-height: 1;
 		color: var(--ink-strong);
 		letter-spacing: -0.05em;
 	}
 
 	.notfound__glyph {
-		width: clamp(4.4rem, 16vw, 9.6rem);
-		height: clamp(4.4rem, 16vw, 9.6rem);
+		width: clamp(4rem, 14vw, 8.4rem);
+		height: clamp(4rem, 14vw, 8.4rem);
 	}
 
 	.notfound__title {
-		margin-block-start: var(--sp-6);
-		text-align: center;
 		font-size: var(--step-3);
 	}
 
 	.notfound__lede {
-		margin: var(--sp-4) auto 0;
 		max-width: 48ch;
-		text-align: center;
 		color: var(--ink-muted);
 	}
 
@@ -110,22 +114,10 @@ import { NAV } from '../data/site';
 
 	.notfound__nav {
 		list-style: none;
-		margin: var(--sp-7) auto 0;
+		margin: 0 auto;
 		padding: 0;
-		max-width: 34rem;
+		max-width: 36rem;
 		border-top: var(--hairline) solid var(--line);
-	}
-
-	.notfound__nav li {
-		animation: itemIn 0.5s var(--ease-out) backwards;
-		animation-delay: calc(var(--i) * 60ms + 80ms);
-	}
-
-	@keyframes itemIn {
-		from {
-			opacity: 0;
-			transform: translateY(12px);
-		}
 	}
 
 	.notfound__nav a {
