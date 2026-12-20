@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Build under Vite's ignored output tree with separate .astro and Vite caches.
+mkdir -p dist
+work=$(mktemp -d dist/.preview-XXXXXXXX)
+trap 'rm -rf -- "$work"' EXIT
+cp -Rp src public astro.config.mjs tsconfig.json package.json "$work/"
+export PATH="$PWD/node_modules/.bin:$PATH"
+(cd "$work" && pnpm build)
+
+test -f "$work/dist/index.html"
+rm -rf dist/figma-preview
+mv "$work/dist" dist/figma-preview
+figma make deploy-preview --build-dir dist/figma-preview

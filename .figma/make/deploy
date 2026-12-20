@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Build under Vite's ignored output tree with separate .astro and Vite caches.
+mkdir -p dist
+work=$(mktemp -d dist/.publish-XXXXXXXX)
+trap 'rm -rf -- "$work"' EXIT
+cp -Rp src public astro.config.mjs tsconfig.json package.json "$work/"
+export PATH="$PWD/node_modules/.bin:$PATH"
+(cd "$work" && pnpm build)
+
+test -f "$work/dist/index.html" || {
+  echo "Expected Astro to generate dist/index.html" >&2
+  exit 1
+}
+rm -rf dist/figma-publish
+mv "$work/dist" dist/figma-publish
+figma make deploy --build-dir dist/figma-publish
