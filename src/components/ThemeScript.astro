@@ -1,4 +1,6 @@
 ---
+import { THEME_COLORS } from '../lib/machines/theme';
+
 /**
  * Runs before first paint - zero theme flash, zero layout shift.
  * Priority: ?theme=light|dark (QA / deep link) -> localStorage('theme') ->
@@ -6,7 +8,7 @@
  */
 ---
 
-<script is:inline>
+<script is:inline define:vars={{ THEME_COLORS }}>
 	(() => {
 		const root = document.documentElement;
 		root.classList.add('js');
@@ -42,7 +44,7 @@
 		}
 		root.dataset.theme = theme;
 		root.dataset.themeSource = source;
-		const color = theme === 'dark' ? '#0A1417' : '#F6F2E9';
+		const color = THEME_COLORS[theme];
 		const syncMeta = () => document.querySelector('meta[name="theme-color"]')?.setAttribute('content', color);
 		syncMeta();
 		document.addEventListener('DOMContentLoaded', syncMeta, { once: true });

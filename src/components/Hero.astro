@@ -1,10 +1,11 @@
 ---
+import Flourish from './Flourish.astro';
 import ParallaxStage from './ParallaxStage.astro';
 import ResponsivePhoto from './ResponsivePhoto.astro';
 import Icon from './Icon.astro';
 import StackMarquee from './StackMarquee.astro';
 import { ROLES } from '../data/roles';
-import { CONTACT } from '../data/site';
+import { CONTACT, SOCIALS } from '../data/site';
 
 const stats = [
 	{ value: '10k+', label: 'people using systems I built, every day' },
@@ -14,66 +15,49 @@ const stats = [
 ];
 ---
 
-<!-- Full-bleed 3-plane 2.5D Bengal river & highland opening cover (p = 0) -->
 <ParallaxStage scene="s1" variant="cover" priority ariaLabelledby="hero-title">
-	<h1 class="cover-monument" id="hero-title" slot="sandwiched-title">
-		<span>Musfiqur</span>
-		<span>Rahaman</span>
-	</h1>
-
-	<div class="container container--wide cover-pocket">
-		<div class="cover-pocket__inner">
-			<p class="cover-roles" aria-live="off">
-				<span class="cover-roles__prefix">Full Stack, Backend, AI &amp; DevOps -</span>
-				<span class="cover-roles__slot" id="roleSlot" data-roles={ROLES.map((r) => r.label).join('|')}>
-					{ROLES[0].label}
-				</span>
-			</p>
-			<p class="visually-hidden">
-				Md. Musfiqur Rahaman. Roles: {ROLES.map((r) => r.label).join(', ')}.
-			</p>
-
-			<p class="cover-lede">
-				I build the software businesses run on: platforms serving 10,000+ daily users, shop tills that keep selling offline, and releases nobody notices.
-			</p>
-
-			<div class="cover-actions">
-				<a class="btn btn--primary" href="/projects" data-magnetic>
-					See the work
-					<Icon name="arrow-right" class="btn__icon" />
-				</a>
-				<a class="btn cover-btn-ghost" href="/resume" data-magnetic>
-					<Icon name="book" class="btn__icon" />
-					Resume
-				</a>
-				<a class="btn cover-btn-ghost" href={`mailto:${CONTACT.email}`} data-magnetic>
-					<Icon name="mail" class="btn__icon" />
-					Email me
-				</a>
-			</div>
+	<div class="cover-intro" data-plane="title">
+		<p class="availability">Available for work</p>
+		<h1 id="hero-title">Musfiqur <span>Rahaman</span></h1>
+		<div class="cover-roles" aria-hidden="true">
+			<Flourish />
+			<span id="roleSlot" data-roles={ROLES.map((r) => r.label).join('|')}>{ROLES[0].label}</span>
+			<Flourish />
 		</div>
+		<p class="visually-hidden">Md. Musfiqur Rahaman. {ROLES.map((r) => r.label).join(', ')}.</p>
+		<div class="cover-actions">
+			<a class="btn btn--primary" href="/projects">
+				View my work <Icon name="arrow-right" size="1.22em" />
+			</a>
+			<a class="btn cover-resume" href="/resume">
+				<Icon name="document" size="1.16em" /> Resume
+			</a>
+		</div>
+	</div>
+	<div class="cover-base">
+		<div class="cover-socials">
+			{SOCIALS.filter(s => s.icon !== 'leetcode').map(s => (
+				<a href={s.href} aria-label={s.label} title={s.label} rel={s.icon === 'mail' ? undefined : 'me noopener'} target={s.icon === 'mail' ? undefined : '_blank'}>
+					<Icon name={s.icon} size="1.35rem" />
+				</a>
+			))}
+		</div>
+		<a class="explore" href="#introduction" aria-label="Scroll to explore">
+			<span>Scroll to explore</span>
+			<Icon name="arrow-down" size="1.36rem" />
+		</a>
+		<p class="cover-location"><Icon name="pin" size="1.2rem" />{CONTACT.locality}, {CONTACT.country}</p>
 	</div>
 </ParallaxStage>
 
 <!-- Editorial Engineer Intro & Diptych immediately beneath the cover -->
-<section class="intro-band" aria-label="Introduction and key proof">
+<section id="introduction" class="intro-band" aria-label="Introduction and key proof">
 	<div class="container container--wide intro__grid">
 		<div class="intro__lead" data-reveal>
-			<p class="intro__location mono">
-				<Icon name="pin" size="0.88rem" />
-				{CONTACT.location}
-				<span aria-hidden="true">/</span>
-				{CONTACT.timezone}
-			</p>
-
-			<h2 class="intro__heading">Software that stays up, stays correct, and stays affordable as it grows.</h2>
-
+			<span class="section-head__index"><Icon name="sprig" size="1.25rem" /> About me</span>
+			<h2 class="intro__heading">I build software people can count on.</h2>
 			<p class="intro__copy">
-				From Dhaka, Bangladesh, I design and operate the platforms that take the money, count the stock, record the hours, and reach the customers. I stay accountable from the first architectural sketch through to live production.
-			</p>
-
-			<p class="intro__availability">
-				{CONTACT.availability}
+				From my home in Dhaka, I build platforms that serve 10,000 people a day and keep shops selling even when the internet goes down. I work on everything from the first architecture sketch to the release that lands in a customer’s hands.
 			</p>
 
 			<dl class="intro__stats">
@@ -87,17 +71,7 @@ const stats = [
 				}
 			</dl>
 
-			<ul class="spec">
-				{
-					ROLES.map((r) => (
-						<li class="spec__row" data-role={r.id}>
-							<span class="spec__key">{r.short}</span>
-							<span class="spec__rule" aria-hidden="true" />
-							<span class="spec__val">{r.stack.slice(0, 3).join(' · ')}</span>
-						</li>
-					))
-				}
-			</ul>
+			<a class="btn intro__more" href="/about">More about me <Icon name="arrow-right" /></a>
 		</div>
 
 		<div class="intro__diptych" data-reveal style="--reveal-delay: 90ms">
@@ -123,101 +97,130 @@ const stats = [
 </section>
 
 <style>
-	/* ======================================================================
-	   Monumental Z-Sandwiched Cover Title & Upper Sky Copy Pocket
-	   ====================================================================== */
-	.cover-monument {
+	.cover-intro {
 		display: flex;
 		flex-direction: column;
 		align-items: center;
 		text-align: center;
-		margin: 0;
-		font-family: var(--font-display);
-		font-size: clamp(3rem, min(10vw, 15.2dvh), 8.6rem);
-		font-weight: 600;
-		font-variation-settings: 'opsz' 144, 'SOFT' 40;
-		line-height: 0.9;
-		letter-spacing: -0.036em;
 		color: var(--stage-ink);
-		text-shadow: none;
+		transition: color .5s;
 	}
-
-	@media (min-width: 56rem) {
-		.cover-monument {
-			flex-direction: row;
-			gap: 0.28em;
-			white-space: nowrap;
-		}
-	}
-
-	.cover-pocket {
-		display: flex;
-		justify-content: center;
-	}
-
-	.cover-pocket__inner {
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		text-align: center;
-		max-width: min(44rem, 100%);
-		gap: clamp(0.75rem, 1.8dvh, 1.35rem);
-	}
-
-	.cover-roles {
+	.availability {
 		display: inline-flex;
-		flex-wrap: wrap;
-		justify-content: center;
-		align-items: baseline;
-		gap: 0.45rem;
-		padding: 0.36em 0.95em;
-		border-radius: 100px;
-		border: var(--hairline) solid var(--line);
-		background: color-mix(in srgb, var(--bg) 78%, transparent);
-		backdrop-filter: blur(12px);
-		-webkit-backdrop-filter: blur(12px);
-		font-family: var(--font-mono);
-		font-size: clamp(0.76rem, min(1.25vw, 1.85dvh), 0.95rem);
-		color: var(--ink-strong);
-	}
-
-	.cover-roles__slot {
-		color: var(--accent);
+		align-items: center;
+		gap: .68rem;
+		border-radius: 2rem;
+		padding: .38rem .95rem;
+		background: color-mix(in srgb, var(--bg-raised) 60%, transparent);
+		border: 1px solid var(--line);
 		font-weight: 600;
+		font-size: .84rem;
+		transition: background .5s;
 	}
-
-	.cover-lede {
-		max-width: 52ch;
-		font-size: clamp(0.98rem, min(1.65vw, 2.55dvh), 1.24rem);
-		line-height: 1.5;
-		color: var(--stage-ink);
-		font-weight: 500;
+	.availability::before {
+		content: '';
+		width: .52rem;
+		height: .52rem;
+		border-radius: 50%;
+		background: #91d898;
+		box-shadow: 0 0 0 4px #8cd99333;
 	}
-
+	:global([data-theme='light']) .availability::before {
+		background: #327053;
+		box-shadow: 0 0 0 4px #32705320;
+	}
+	h1 {
+		margin-block: clamp(.75rem, 2.3svh, 1.7rem) clamp(.6rem, 1.8svh, 1.4rem);
+		font-size: clamp(3.2rem, min(7.65vw, 13svh), 8.6rem);
+		font-weight: 460;
+		font-variation-settings: 'opsz' 144;
+		letter-spacing: -.046em;
+		line-height: 1.03;
+		color: inherit;
+	}
+	.cover-roles {
+		display: flex;
+		align-items: center;
+		gap: .7em;
+		font: 500 clamp(1.22rem, 1.82vw, 2rem)/1.4 var(--font-body);
+		letter-spacing: -.025em;
+	}
+	.cover-roles :global(svg) {
+		width: 2.18em;
+		color: var(--brand);
+		opacity: .8;
+	}
+	.cover-roles :global(svg:last-child) { transform: scaleX(-1); }
 	.cover-actions {
 		display: flex;
-		flex-wrap: wrap;
-		justify-content: center;
-		gap: var(--sp-3);
-		margin-block-start: clamp(0.2rem, 0.8dvh, 0.6rem);
+		gap: 1rem;
+		margin-block-start: clamp(1.45rem, 4.2svh, 3rem);
+	}
+	.cover-actions .btn {
+		font-size: 1rem;
+		padding: .82em 1.65em;
+		gap: .68rem;
+		box-shadow: 0 4px 12px #13291212;
+	}
+	.cover-resume {
+		background: color-mix(in srgb, var(--bg-raised) 55%, transparent);
+		border-color: color-mix(in srgb, var(--stage-ink) 46%, transparent);
+		color: var(--stage-ink);
+		backdrop-filter: blur(8px);
+	}
+	.cover-resume:hover { background: var(--bg-raised); }
+	.cover-base {
+		position: absolute;
+		bottom: clamp(1.15rem, 3.6svh, 2.9rem);
+		width: 100%;
+		max-width: 100rem;
+		align-self: center;
+		padding-inline: var(--page-edge);
+		display: grid;
+		grid-template-columns: 1fr auto 1fr;
+		align-items: center;
+		color: var(--cover-caption);
+		filter: drop-shadow(0 2px 4px #07170c99);
+	}
+	.cover-base :where(a) {
+		display: grid;
+		justify-items: center;
+		align-items: center;
+		text-decoration: none;
+		transition: transform var(--dur) var(--ease-out);
+	}
+	.cover-base a:hover { transform: translateY(-3px); }
+	.cover-base a:focus-visible { outline-color: currentColor; }
+	.cover-socials { display: flex; gap: .35rem; margin-left: -.7rem; }
+	.cover-socials a { width: 2.75rem; height: 2.75rem; }
+	.explore {
+		gap: .3rem;
+		font-size: .68rem;
+		font-weight: 600;
+		letter-spacing: .17em;
+		text-transform: uppercase;
+	}
+	.cover-location {
+		justify-self: end;
+		display: flex;
+		align-items: center;
+		gap: .45rem;
+		font-size: .9rem;
+		font-weight: 500;
+	}
+	@media (max-width: 44rem) {
+		h1 { font-size: clamp(3rem, min(15.6vw, 9svh), 5rem); line-height: .98; margin-block: 1.25rem; }
+		h1 span { display: block; }
+		.cover-roles { font-size: clamp(.9rem, 4.1vw, 1.18rem); gap: .5em; }
+		.cover-roles :global(svg) { width: 1.55em; }
+		.cover-actions { gap: .65rem; margin-top: 1.6rem; }
+		.cover-actions .btn { padding: .82em 1.18em; font-size: clamp(.8rem, 3.5vw, .95rem); gap: .46rem; }
+		.cover-base { grid-template-columns: 1fr auto; bottom: 1rem; }
+		.cover-location { font-size: .76rem; gap: .2rem; }
+		.cover-socials { gap: 0; }
+		.explore { display: none; }
 	}
 
-	.cover-btn-ghost {
-		background: color-mix(in srgb, var(--bg) 82%, transparent);
-		border-color: var(--line-strong);
-		color: var(--ink-strong);
-		backdrop-filter: blur(12px);
-		-webkit-backdrop-filter: blur(12px);
-	}
-
-	.cover-btn-ghost:hover {
-		background: var(--surface-solid);
-		border-color: var(--accent);
-	}
-
-	/* ======================================================================
-	   Editorial Engineer Intro Band
-	   ====================================================================== */
 	.intro-band {
 		position: relative;
 		padding-block-start: clamp(3.5rem, 7vw, 5.75rem);
@@ -238,17 +241,6 @@ const stats = [
 		}
 	}
 
-	.intro__location {
-		display: inline-flex;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: 0.45rem;
-		font-size: var(--step--2);
-		letter-spacing: 0.1em;
-		text-transform: uppercase;
-		color: var(--accent);
-	}
-
 	.intro__heading {
 		margin-block-start: var(--sp-3);
 		font-size: var(--step-4);
@@ -262,18 +254,7 @@ const stats = [
 		color: var(--ink-muted);
 	}
 
-	.intro__availability {
-		display: inline-flex;
-		align-items: center;
-		margin-block-start: var(--sp-4);
-		padding: 0.42em 0.95em;
-		border: var(--hairline) solid color-mix(in srgb, var(--signal-lime) 38%, transparent);
-		border-radius: 100px;
-		background: color-mix(in srgb, var(--signal-lime) 11%, transparent);
-		font-family: var(--font-mono);
-		font-size: var(--step--2);
-		color: var(--signal-lime);
-	}
+	.intro__more { margin-block-start: var(--sp-6); }
 
 	.intro__stats {
 		display: grid;
@@ -312,45 +293,6 @@ const stats = [
 		line-height: 1.38;
 	}
 
-	/* --- Spec sheet --- */
-	.spec {
-		list-style: none;
-		margin: var(--sp-6) 0 0;
-		padding: var(--sp-4) 0 0;
-		border-top: var(--hairline) solid var(--line);
-		display: grid;
-		gap: 0.48rem;
-		max-width: 34rem;
-	}
-
-	.spec__row {
-		display: grid;
-		grid-template-columns: auto 1fr auto;
-		align-items: center;
-		gap: 0.65rem;
-		font-family: var(--font-mono);
-		font-size: var(--step--2);
-	}
-
-	.spec__key {
-		color: var(--accent);
-		white-space: nowrap;
-	}
-
-	.spec__rule {
-		height: 1px;
-		background: repeating-linear-gradient(90deg, var(--line) 0 3px, transparent 3px 7px);
-	}
-
-	.spec__val {
-		color: var(--ink-faint);
-		white-space: nowrap;
-		overflow: hidden;
-		text-overflow: ellipsis;
-		max-width: 16rem;
-		text-align: right;
-	}
-
 	/* --- Asymmetric Editorial Photo Diptych --- */
 	.intro__diptych {
 		position: relative;
@@ -361,6 +303,7 @@ const stats = [
 
 	.intro__diptych :global(.intro__photo-main) {
 		width: min(24rem, 100%);
+		border-radius: 12rem 12rem var(--radius-lg) var(--radius-lg);
 	}
 
 	.intro__diptych :global(.intro__photo-inset) {
@@ -396,9 +339,3 @@ const stats = [
 
 	initRoleScrambler();
 </script>
-
-<style is:global>
-	.scramble {
-		color: var(--stage-ink-muted);
-	}
-</style>

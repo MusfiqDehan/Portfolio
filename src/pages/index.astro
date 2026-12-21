@@ -78,38 +78,16 @@ const companyPhotoKey: Record<string, 'techforing' | 'nimusoft' | 'nsusn'> = {
 	image="/og/default.png"
 	type="profile"
 	jsonLd={jsonLd}
-	hideNavAtTop
 >
 	<Hero />
-
-	<RoleConsole />
-
-	<!-- ================= Mid-Story 3-Plane Bengal Highland Interlude ================= -->
-	<ParallaxStage scene="s2" variant="chapter" ariaLabelledby="interlude-title">
-		<div class="container container--wide">
-			<div class="interlude-copy" data-reveal>
-				<h2 class="interlude-copy__title" id="interlude-title">Built for the bad day, not the demo</h2>
-				<p class="interlude-copy__body">
-					Like the rivers and terraces of Bengal, resilient software absorbs pressure without breaking its banks. Every system below is engineered to survive crashes, retries, and growth on the hardware you already pay for.
-				</p>
-				<div class="interlude-copy__actions">
-					<a class="btn btn--primary" href="/about">
-						How I work
-						<Icon name="arrow-right" class="btn__icon" />
-					</a>
-					<a class="btn interlude-btn-ghost" href="/projects">Browse all case studies</a>
-				</div>
-			</div>
-		</div>
-	</ParallaxStage>
 
 	<!-- ================= Selected Work ================= -->
 	<section class="section" id="work" aria-labelledby="work-title">
 		<div class="container container--wide">
 			<SectionHead
 				index="Selected work"
-				title="What I built, and what changed because of it"
-				lede="Each of these is a case study: the business problem, the decision I made, and the result it produced. Every one opens with a plain-language summary, then goes as deep as you want to go."
+				title="Projects in production"
+				lede="A closer look at the problems I’ve worked on, the trade-offs I made and how the results held up."
 				id="work-title"
 			/>
 
@@ -126,12 +104,33 @@ const companyPhotoKey: Record<string, 'techforing' | 'nimusoft' | 'nsusn'> = {
 		</div>
 	</section>
 
+	<!-- ================= Mid-Story 3-Plane Bengal Highland Interlude ================= -->
+	<ParallaxStage scene="s2" variant="chapter" ariaLabelledby="interlude-title">
+		<div class="container container--wide">
+			<div class="interlude-copy" data-reveal>
+				<h2 class="interlude-copy__title" id="interlude-title">Built for the bad day, not the demo</h2>
+				<p class="interlude-copy__body">
+					What happens if the network drops halfway through a sale? I design for those moments so a customer can walk away with a receipt and the shop can reconcile the sale later.
+				</p>
+				<div class="interlude-copy__actions">
+					<a class="btn btn--primary" href="/about">
+						How I work
+						<Icon name="arrow-right" class="btn__icon" />
+					</a>
+					<a class="btn interlude-btn-ghost" href="/projects">Browse all case studies</a>
+				</div>
+			</div>
+		</div>
+	</ParallaxStage>
+
+	<RoleConsole />
+
 	<!-- ================= Track Record (with real workplace photos) ================= -->
 	<section class="section" id="track" aria-labelledby="track-title">
 		<div class="container container--wide">
 			<SectionHead
 				index="Track record"
-				title="Where the experience came from"
+				title="My engineering journey"
 				lede="Intern to full stack engineer in 3+ years across three companies - each step earned by shipping something the business could point at."
 				id="track-title"
 			/>
@@ -205,8 +204,8 @@ const companyPhotoKey: Record<string, 'techforing' | 'nimusoft' | 'nsusn'> = {
 		<div class="container container--wide">
 			<SectionHead
 				index="Writing"
-				title="Lessons that cost something to learn"
-				lede="Write-ups on decisions I had to make, defend and then live with in production. Each opens by explaining the problem in plain language - and what it costs a business - before the technical detail begins."
+				title="Notes from the field"
+				lede="Lessons from shipping software, running it and fixing the things that broke."
 				id="writing-title"
 			/>
 
@@ -232,9 +231,9 @@ const companyPhotoKey: Record<string, 'techforing' | 'nimusoft' | 'nsusn'> = {
 		<div class="container container--wide">
 			<div class="finale-grid" data-reveal>
 				<div class="finale__body">
-					<h2 class="finale__title" id="cta-title">If it has to stay up and stay correct, let's talk.</h2>
+					<h2 class="finale__title" id="cta-title">Let’s work together.</h2>
 					<p class="finale__lede">
-						Senior backend, platform, AI or full stack engineering - full time or contract. Tell me what the system does and where it currently hurts, and I will reply with something concrete within a day.
+						I’m open to full-time and contract roles in backend, platform, AI and full stack engineering. Tell me what you’re building and I’ll get back to you within a day.
 					</p>
 					<div class="finale__actions">
 						<a class="btn btn--primary" href={`mailto:${CONTACT.email}`} data-magnetic>

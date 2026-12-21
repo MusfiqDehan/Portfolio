@@ -60,8 +60,12 @@ const year = new Date().getFullYear();
 		</div>
 
 		<div class="footer-base">
-			<p>&copy; {year} Md. Musfiqur Rahaman. Built with Astro - no trackers, no cookie banner, nothing to consent to.</p>
-			<p class="mono footer-base__sig">crafted in Dhaka, Bangladesh</p>
+			<p>&copy; {year} Md. Musfiqur Rahaman · Crafted in Dhaka, Bangladesh</p>
+			<button id="themeAuto" type="button" aria-pressed="false">
+				<Icon name="clock" size="1rem" />
+				Match theme to local time
+				<span data-auto-status aria-hidden="true"></span>
+			</button>
 		</div>
 	</div>
 </footer>
@@ -198,8 +202,20 @@ const year = new Date().getFullYear();
 		color: var(--ink-faint);
 	}
 
-	.footer-base__sig {
-		letter-spacing: 0.08em;
-		text-transform: uppercase;
+	#themeAuto {
+		display: flex;
+		align-items: center;
+		gap: .5rem;
+		min-height: 44px;
+		color: var(--ink);
+		font-size: .85rem;
 	}
+	#themeAuto span {
+		padding: .12rem .55rem;
+		border: 1px solid var(--line-strong);
+		border-radius: 2rem;
+	}
+	#themeAuto[aria-pressed='true'] span { background: var(--brand); color: var(--ink-on-accent); }
+	#themeAuto:hover span { border-color: var(--brand); }
+	:global(html:not(.js)) #themeAuto { display: none; }
 </style>

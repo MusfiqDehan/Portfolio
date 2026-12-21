@@ -223,7 +223,7 @@ export function initParallaxStages(): MachineInstance<ParallaxStageState, Parall
 
 		if (stage.variant === 'cover') {
 			// Opening cover: subtle zoom-in on z-scene, grounded downward tuck on z-mid,
-			// dramatic outward parting on z-near left/right palms, and Z-sandwiched title drift.
+			// dramatic outward parting on z-near left/right palms, and a light title drift.
 			const sceneScale = 1.07 + p * 0.08;
 			const sceneTy = p * 5.5;
 			const sceneTx = px * -0.9 * ptr;
@@ -264,10 +264,10 @@ export function initParallaxStages(): MachineInstance<ParallaxStageState, Parall
 				el.style.filter = blurVal;
 			}
 
-			// Monumental Z-sandwiched cover title drifts slower than foreground, faster than far hills.
+			// Keep the name and actions together as the scene moves behind them.
 			if (stage.titleLayer) {
-				const titleTy = p * 24;
-				const titleOp = clamp(1 - p * 1.25, 0, 1);
+				const titleTy = p * 8;
+				const titleOp = clamp(1.45 - p * 1.25, 0, 1);
 				stage.titleLayer.style.transform = `translate3d(${(px * -0.45 * ptr).toFixed(2)}%, ${titleTy.toFixed(2)}%, 0)`;
 				stage.titleLayer.style.opacity = titleOp.toFixed(3);
 			}

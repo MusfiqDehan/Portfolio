@@ -83,7 +83,7 @@ const total = categories.reduce((sum, c) => sum + c.count, 0);
 
 	.ftabs__track {
 		display: flex;
-		gap: 0.4rem;
+		gap: .55rem;
 		overflow-x: auto;
 		scrollbar-width: none;
 		scroll-snap-type: x proximity;
@@ -101,14 +101,12 @@ const total = categories.reduce((sum, c) => sum + c.count, 0);
 		align-items: center;
 		gap: 0.5rem;
 		flex: none;
-		padding: 0.5em 0.85em;
+		padding: .63em 1em;
+		min-height: 44px;
 		border: var(--hairline) solid var(--line);
 		border-radius: 100px;
 		background: var(--surface);
-		font-family: var(--font-mono);
-		font-size: var(--step--2);
-		letter-spacing: 0.05em;
-		text-transform: uppercase;
+		font: 600 .875rem/1.45 var(--font-body);
 		color: var(--ink-muted);
 		white-space: nowrap;
 		scroll-snap-align: start;
@@ -124,9 +122,9 @@ const total = categories.reduce((sum, c) => sum + c.count, 0);
 	}
 
 	.ftab.is-on {
-		color: var(--accent);
-		border-color: var(--accent-line);
-		background: var(--accent-soft);
+		color: var(--ink-on-accent);
+		border-color: var(--brand);
+		background: var(--brand);
 	}
 
 	.ftab__dot {
@@ -140,7 +138,7 @@ const total = categories.reduce((sum, c) => sum + c.count, 0);
 
 	.ftab.is-on .ftab__dot {
 		opacity: 1;
-		box-shadow: 0 0 0 3px var(--accent-soft);
+		background: currentColor;
 	}
 
 	.ftab__count {
@@ -157,12 +155,8 @@ const total = categories.reduce((sum, c) => sum + c.count, 0);
 	}
 
 	.ftab.is-on .ftab__count {
-		background: var(--accent);
-		color: var(--bg-deep);
-	}
-
-	:global([data-theme='light']) .ftab.is-on .ftab__count {
-		color: #fff;
+		background: color-mix(in srgb, currentColor 14%, transparent);
+		color: inherit;
 	}
 </style>
 

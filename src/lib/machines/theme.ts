@@ -18,7 +18,7 @@ export const THEME_STORAGE_KEY = 'theme';
 
 export const THEME_COLORS: Record<ThemeState, string> = {
 	dark: '#0A1417',
-	light: '#F6F2E9',
+	light: '#D5E0D6',
 };
 
 function readUrlTheme(): ThemeState | null {
@@ -62,7 +62,8 @@ export function resolveClockTheme(now: Date = new Date()): ThemeState {
 export function initThemeMachine(): MachineInstance<ThemeState, ThemeEvent, ThemeContext> {
 	const root = document.documentElement;
 	const toggleBtn = document.getElementById('themeToggle');
-	const labelEl = toggleBtn?.querySelector<HTMLElement>('[data-theme-label]');
+	const autoBtn = document.getElementById('themeAuto');
+	const autoStatus = autoBtn?.querySelector('[data-auto-status]');
 
 	const urlTheme = readUrlTheme();
 	const stored = readStoredTheme();
@@ -122,26 +123,40 @@ export function initThemeMachine(): MachineInstance<ThemeState, ThemeEvent, Them
 				return { state: resolveClockTheme(), context: { source: 'clock' } };
 			},
 		},
-		onChange(state, ctx) {
+		onChange(state, ctx, event) {
+			if (event.type === 'RESET_AUTO' || event.type === 'TOGGLE' || event.type === 'SET' && event.source !== 'url') {
+				const url = new URL(window.location.href);
+				if (url.searchParams.has('theme')) {
+					url.searchParams.delete('theme');
+					history.replaceState(history.state, '', url);
+				}
+			}
 			root.dataset.theme = state;
 			root.dataset.themeSource = ctx.source;
 			document.querySelector('meta[name="theme-color"]')?.setAttribute('content', THEME_COLORS[state]);
 
 			const modeName = state === 'light' ? 'Day' : 'Night';
 			const nextName = state === 'light' ? 'Night' : 'Day';
-			const autoHint = ctx.source === 'clock' ? ' (auto local time)' : ' (manual - Shift+click for auto)';
-
-			if (labelEl) {
-				labelEl.textContent = modeName;
-			}
+			const auto = ctx.source === 'clock';
+			const hint = `${modeName} mode${auto ? ' (local time)' : ''}. Switch to ${nextName} mode. Shift+click for automatic mode.`;
+			autoBtn?.setAttribute('aria-pressed', String(auto));
+			if (autoStatus) autoStatus.textContent = auto ? 'On' : 'Off';
 			if (toggleBtn) {
 				toggleBtn.setAttribute('aria-pressed', String(state === 'light'));
-				toggleBtn.setAttribute('aria-label', `${modeName} theme active${autoHint}. Switch to ${nextName} theme`);
-				toggleBtn.setAttribute('title', `${modeName} mode${autoHint} - click for ${nextName}`);
+				toggleBtn.setAttribute('aria-description', hint);
+				toggleBtn.setAttribute('title', hint);
 			}
 
 			window.dispatchEvent(new CustomEvent('theme:change', { detail: { theme: state, source: ctx.source } }));
 		},
+	});
+
+	autoBtn?.addEventListener('click', () => {
+		if (machine.getContext().source === 'clock') {
+			machine.send({ type: 'SET', theme: machine.getState() });
+		} else {
+			machine.send({ type: 'RESET_AUTO' });
+		}
 	});
 
 	toggleBtn?.addEventListener('click', (e) => {

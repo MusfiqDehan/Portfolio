@@ -43,17 +43,15 @@ export type NavItem = {
 	label: string;
 	href: string;
 	hint: string;
-	/** Icon key for the mobile bottom tab bar. */
+	/** Icon key for the mobile navigation menu. */
 	icon: 'home' | 'briefcase' | 'user' | 'book' | 'pen' | 'mail';
-	/** Shorter label for the tab bar, where six items share the viewport width. */
-	short?: string;
 };
 
 export const NAV: NavItem[] = [
 	{ label: 'Home', href: '/', hint: 'What I build, and what it changes', icon: 'home' },
 	{ label: 'Work', href: '/projects', hint: 'The problem, the fix, the result', icon: 'briefcase' },
 	{ label: 'About', href: '/about', hint: 'How I work, and why', icon: 'user' },
-	{ label: 'Resume', href: '/resume', hint: 'Experience, skills, education', icon: 'book', short: 'CV' },
+	{ label: 'Resume', href: '/resume', hint: 'Experience, skills, education', icon: 'book' },
 	{ label: 'Writing', href: '/blog', hint: 'Lessons paid for in production', icon: 'pen' },
 	{ label: 'Contact', href: '/contact', hint: 'Start a conversation', icon: 'mail' },
 ];

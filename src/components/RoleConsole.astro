@@ -1,4 +1,5 @@
 ---
+import SectionHead from './SectionHead.astro';
 import Icon from './Icon.astro';
 import SystemDiagram from './SystemDiagram.astro';
 import { ROLES } from '../data/roles';
@@ -23,14 +24,12 @@ const glyphFor: Record<string, IconName> = {
 
 <section class="section role-console" id="capabilities" aria-labelledby="capabilities-title">
 	<div class="container container--wide">
-		<div class="section-head" data-reveal>
-			<span class="section-head__index">Capability console</span>
-			<h2 class="section-head__title" id="capabilities-title">Five job titles, one set of results</h2>
-			<p class="section-head__lede">
-				Job titles slice the same work differently. Pick the one you are hiring for and the diagram, the
-				evidence and the tools all re-focus around it - each written as what it produces, not just what it uses.
-			</p>
-		</div>
+		<SectionHead
+			index="Capabilities"
+			title="How I work across the stack"
+			lede="Choose a role to see where I contribute, which tools I use and what I’ve delivered."
+			id="capabilities-title"
+		/>
 
 		<div class="console" data-reveal>
 			<div class="console__rail" role="tablist" aria-label="Engineering roles" aria-orientation="vertical">

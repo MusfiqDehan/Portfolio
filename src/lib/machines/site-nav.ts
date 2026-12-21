@@ -20,10 +20,50 @@ export type ScrollNavState = 'at-top' | 'stuck';
 export type ScrollNavContext = {
 	scrollY: number;
 	progress: number;
-	hiddenAtCover: boolean;
 };
 
 export type ScrollNavEvent = { type: 'SCROLL'; scrollY: number; maxScroll: number };
+
+function initMobileNav() {
+	const menu = document.querySelector<HTMLDetailsElement>('#mobileNav');
+	if (!menu) return;
+
+	// Keep the native disclosure usable before hydration and without JS.
+	const machine = createMachine<'closed' | 'open', { type: 'OPEN' } | { type: 'CLOSE' }, {}>({
+		id: 'mobileNav',
+		element: menu,
+		initial: menu.open ? 'open' : 'closed',
+		context: {},
+		states: { closed: {}, open: {} },
+		on: {
+			OPEN: () => 'open',
+			CLOSE: () => 'closed',
+		},
+		onChange(state) {
+			if (menu.open !== (state === 'open')) menu.open = state === 'open';
+		},
+	});
+
+	const close = () => {
+		if (menu.open) machine.send({ type: 'CLOSE' });
+	};
+	const dismissOutside = (event: Event) => {
+		if (event.target instanceof Node && !menu.contains(event.target)) close();
+	};
+	menu.addEventListener('toggle', () => machine.send({ type: menu.open ? 'OPEN' : 'CLOSE' }));
+	menu.querySelector('nav')?.addEventListener('click', (event) => {
+		if (event.target instanceof Element && event.target.closest('a')) close();
+	});
+	document.addEventListener('pointerdown', dismissOutside);
+	document.addEventListener('focusin', dismissOutside);
+	document.addEventListener('keydown', (event) => {
+		if (event.key === 'Escape' && menu.open) {
+			close();
+			menu.querySelector('summary')?.focus();
+		}
+	});
+	window.matchMedia('(min-width: 62rem)').addEventListener('change', close);
+}
 
 function resolveIndicatorState(ctx: NavIndicatorContext): NavIndicatorState {
 	if (ctx.hoveredLink || ctx.focusedLink) return 'tracking';
@@ -35,6 +75,7 @@ export function initSiteNavMachines(): {
 	indicator?: MachineInstance<NavIndicatorState, NavIndicatorEvent, NavIndicatorContext>;
 	scroll?: MachineInstance<ScrollNavState, ScrollNavEvent, ScrollNavContext>;
 } {
+	initMobileNav();
 	const nav = document.querySelector<HTMLElement>('.nav-links');
 	const indicatorEl = document.querySelector<HTMLElement>('.nav-links__indicator');
 	let indicatorMachine: MachineInstance<NavIndicatorState, NavIndicatorEvent, NavIndicatorContext> | undefined;
@@ -108,18 +149,17 @@ export function initSiteNavMachines(): {
 		nav.addEventListener('focusout', (e) =>
 			indicatorMachine?.send({ type: 'FOCUS_OUT', relatedTarget: e.relatedTarget })
 		);
-		requestAnimationFrame(() => indicatorMachine?.send({ type: 'MEASURE' }));
+		document.fonts.ready.then(() => indicatorMachine?.send({ type: 'MEASURE' }));
 		window.addEventListener('resize', () => indicatorMachine?.send({ type: 'MEASURE' }), { passive: true });
 	}
 
-	// --- Sticky header, Homepage p = 0 cover-hide & scroll telemetry machine --
+	// --- Sticky header, scroll telemetry machine --
 	const header = document.getElementById('siteNav');
 	const progressEl = document.getElementById('scrollProgress');
 	let scrollMachine: MachineInstance<ScrollNavState, ScrollNavEvent, ScrollNavContext> | undefined;
 
 	if (header) {
-		const hideAtTop = header.dataset.hideAtTop === 'true';
-		const revealThreshold = hideAtTop ? 56 : 8;
+		const revealThreshold = 8;
 
 		scrollMachine = createMachine<ScrollNavState, ScrollNavEvent, ScrollNavContext>({
 			id: 'siteScroll',
@@ -127,7 +167,6 @@ export function initSiteNavMachines(): {
 			context: {
 				scrollY: window.scrollY,
 				progress: 0,
-				hiddenAtCover: hideAtTop && window.scrollY <= revealThreshold,
 			},
 			element: header,
 			states: {
@@ -144,20 +183,12 @@ export function initSiteNavMachines(): {
 						context: {
 							scrollY: event.scrollY,
 							progress,
-							hiddenAtCover: hideAtTop && !stuck,
 						},
 					};
 				},
 			},
 			onChange(state, ctx) {
 				header.classList.toggle('is-stuck', state === 'stuck');
-				header.classList.toggle('is-hidden-cover', ctx.hiddenAtCover);
-				if ('inert' in header) {
-					(header as HTMLElement & { inert: boolean }).inert = ctx.hiddenAtCover;
-				}
-				if (!ctx.hiddenAtCover) {
-					indicatorMachine?.send({ type: 'MEASURE' });
-				}
 				if (progressEl) {
 					progressEl.style.width = `${ctx.progress}%`;
 				}

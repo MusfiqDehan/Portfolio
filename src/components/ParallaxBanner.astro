@@ -7,6 +7,7 @@
  */
 
 import type { SceneId } from './ParallaxStage.astro';
+import { daySceneFor, fallbackFor, srcsetFor } from '../lib/landscape';
 
 interface Props {
 	scene?: SceneId;
@@ -16,10 +17,6 @@ interface Props {
 
 const { scene = 's2', compact = false, class: className = '' } = Astro.props;
 
-const srcsetFor = (name: string) =>
-	`/assets/layers/${name}-1280.webp 1280w, /assets/layers/${name}-1920.webp 1920w, /assets/layers/${name}-3840.webp 3840w`;
-
-const fallbackFor = (name: string) => `/assets/layers/${name}-1920.webp`;
 const sizes = '100vw';
 ---
 
@@ -30,11 +27,7 @@ const sizes = '100vw';
 	<div class="parallax-banner__layers" aria-hidden="true">
 		<div class="parallax-banner__plane parallax-banner__plane--scene" data-plane="scene" data-layer-theme="light">
 			<img
-				src={fallbackFor(`${scene}-scene-day`)}
-				srcset={srcsetFor(`${scene}-scene-day`)}
-				sizes={sizes}
-				width="3840"
-				height="2160"
+				{...daySceneFor(scene)}
 				alt=""
 				loading="eager"
 				fetchpriority="high"
@@ -95,13 +88,13 @@ const sizes = '100vw';
 		position: relative;
 		overflow: clip;
 		isolation: isolate;
-		padding-block: clamp(3.2rem, 7vw, 5.5rem) clamp(2.8rem, 5.5vw, 4.5rem);
+		padding-block: calc(var(--header-h) + clamp(2.8rem, 6vw, 5rem)) clamp(2rem, 4vw, 3.8rem);
 		border-bottom: var(--hairline) solid var(--line);
 		background: var(--bg-deep);
 	}
 
 	.parallax-banner--compact {
-		padding-block: clamp(2.4rem, 5vw, 4rem) clamp(2.2rem, 4.5vw, 3.6rem);
+		padding-block: calc(var(--header-h) + clamp(2.4rem, 5vw, 4rem)) clamp(2.2rem, 4.5vw, 3.6rem);
 	}
 
 	.parallax-banner__layers {
@@ -144,7 +137,7 @@ const sizes = '100vw';
 	}
 
 	.parallax-banner__plane--near img {
-		transform: translateX(14%);
+		transform: translateX(5%);
 	}
 
 	@media (max-width: 58rem) {
@@ -177,10 +170,10 @@ const sizes = '100vw';
 			linear-gradient(
 				90deg,
 				color-mix(in srgb, var(--bg) 95%, transparent) 0%,
-				color-mix(in srgb, var(--bg) 84%, transparent) 54%,
-				color-mix(in srgb, var(--bg) 42%, transparent) 100%
+				color-mix(in srgb, var(--bg) 85%, transparent) 43%,
+				color-mix(in srgb, var(--bg) 8%, transparent) 90%
 			),
-			linear-gradient(180deg, color-mix(in srgb, var(--bg) 42%, transparent) 0%, transparent 28%, color-mix(in srgb, var(--bg) 95%, transparent) 100%);
+			linear-gradient(180deg, color-mix(in srgb, var(--bg) 15%, transparent) 0%, transparent 62%, color-mix(in srgb, var(--bg) 86%, transparent) 100%);
 	}
 
 	@media (max-width: 56rem) {
@@ -189,7 +182,7 @@ const sizes = '100vw';
 				linear-gradient(
 					180deg,
 					color-mix(in srgb, var(--bg) 82%, transparent) 0%,
-					color-mix(in srgb, var(--bg) 74%, transparent) 60%,
+					color-mix(in srgb, var(--bg) 87%, transparent) 60%,
 					color-mix(in srgb, var(--bg) 95%, transparent) 100%
 				);
 		}
@@ -200,8 +193,14 @@ const sizes = '100vw';
 		z-index: 4;
 	}
 
+	.parallax-banner__inner :global(.section-head) { margin-block-end: var(--sp-5); }
+	.parallax-banner__inner :global(.section-head__lede) { max-width: min(55ch, 55%); }
+	@media (max-width: 56rem) {
+		.parallax-banner__inner :global(.section-head__lede) { max-width: 55ch; }
+	}
+
 	@media print {
-		.parallax-banner {
+		.parallax-banner, .parallax-banner--compact {
 			padding-block: 1rem 1.2rem;
 			background: none;
 		}
