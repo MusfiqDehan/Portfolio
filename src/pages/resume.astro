@@ -52,15 +52,11 @@ const eduAssetFor = (institution: string): MediaAssetKey =>
 		<SectionHead
 			index="Resume"
 			title="Experience and skills"
-			lede="Three years of building and running software across three companies. Filter my skills by role or save a copy of my résumé."
+			lede="Three years of building and running software across three companies. Filter my skills by role to focus on what matters most."
 			level={1}
 		/>
 
 		<div class="resume-actions no-print" data-reveal>
-			<button class="btn btn--primary" id="printResume" type="button" data-magnetic>
-				<Icon name="download" class="btn__icon" />
-				Save as PDF
-			</button>
 			<a class="btn" href={`mailto:${CONTACT.email}`} data-magnetic>
 				<Icon name="mail" class="btn__icon" />
 				{CONTACT.email}
@@ -662,5 +658,4 @@ const eduAssetFor = (institution: string): MediaAssetKey =>
 	import { initSkillMatrixMachine } from '../lib/machines/filter-group';
 
 	initSkillMatrixMachine();
-	document.getElementById('printResume')?.addEventListener('click', () => window.print());
 </script>
