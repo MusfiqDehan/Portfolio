@@ -4,7 +4,7 @@ import ParallaxStage from './ParallaxStage.astro';
 import ResponsivePhoto from './ResponsivePhoto.astro';
 import Icon from './Icon.astro';
 import StackMarquee from './StackMarquee.astro';
-import { ROLES } from '../data/roles';
+// import { ROLES } from '../data/roles';
 import { CONTACT, SOCIALS } from '../data/site';
 
 const stats = [
@@ -17,14 +17,19 @@ const stats = [
 
 <ParallaxStage scene="s1" variant="cover" priority ariaLabelledby="hero-title">
 	<div class="cover-intro" data-plane="title">
-		<p class="availability">Available for work</p>
-		<h1 id="hero-title">Musfiqur <span>Rahaman</span></h1>
-		<div class="cover-roles" aria-hidden="true">
+		<h1 id="hero-title">Md. Musfiqur <span>Rahaman</span></h1>
+		<div class="cover-roles">
 			<Flourish />
+			<span>Full Stack Product Engineer</span>
+			{/* Rotating role titles commented out to keep a fixed role for consistency:
 			<span id="roleSlot" data-roles={ROLES.map((r) => r.label).join('|')}>{ROLES[0].label}</span>
+			*/}
 			<Flourish />
 		</div>
-		<p class="visually-hidden">Md. Musfiqur Rahaman. {ROLES.map((r) => r.label).join(', ')}.</p>
+		{/* <p class="visually-hidden">Md. Musfiqur Rahaman. {ROLES.map((r) => r.label).join(', ')}.</p> */}
+		<p class="cover-summary">
+			3+ years architecting scalable, AI-powered multi-tenant SaaS and ERP systems with Python, Django, FastAPI, PostgreSQL, Redis, Docker, and AWS — turning ambiguous business requirements into reliable production software end to end.
+		</p>
 		<div class="cover-actions">
 			<a class="btn btn--primary" href="/projects">
 				View my work <Icon name="arrow-right" size="1.22em" />
@@ -105,36 +110,12 @@ const stats = [
 		color: var(--stage-ink);
 		transition: color .5s;
 	}
-	.availability {
-		display: inline-flex;
-		align-items: center;
-		gap: .68rem;
-		border-radius: 2rem;
-		padding: .38rem .95rem;
-		background: color-mix(in srgb, var(--bg-raised) 60%, transparent);
-		border: 1px solid var(--line);
-		font-weight: 600;
-		font-size: .84rem;
-		transition: background .5s;
-	}
-	.availability::before {
-		content: '';
-		width: .52rem;
-		height: .52rem;
-		border-radius: 50%;
-		background: #91d898;
-		box-shadow: 0 0 0 4px #8cd99333;
-	}
-	:global([data-theme='light']) .availability::before {
-		background: #327053;
-		box-shadow: 0 0 0 4px #32705320;
-	}
 	h1 {
-		margin-block: clamp(.75rem, 2.3svh, 1.7rem) clamp(.6rem, 1.8svh, 1.4rem);
-		font-size: clamp(3.2rem, min(7.65vw, 13svh), 8.6rem);
+		margin-block: 0 clamp(.55rem, 1.5svh, 1.15rem);
+		font-size: clamp(2.8rem, min(6.2vw, 11.5svh), 7.2rem);
 		font-weight: 460;
 		font-variation-settings: 'opsz' 144;
-		letter-spacing: -.046em;
+		letter-spacing: -.044em;
 		line-height: 1.03;
 		color: inherit;
 	}
@@ -151,10 +132,19 @@ const stats = [
 		opacity: .8;
 	}
 	.cover-roles :global(svg:last-child) { transform: scaleX(-1); }
+	.cover-summary {
+		max-width: 60ch;
+		margin-block-start: clamp(.85rem, 2.2svh, 1.4rem);
+		padding-inline: var(--page-edge);
+		font-size: clamp(.92rem, 1.08vw, 1.05rem);
+		line-height: 1.62;
+		color: color-mix(in srgb, var(--stage-ink) 88%, transparent);
+		text-wrap: balance;
+	}
 	.cover-actions {
 		display: flex;
 		gap: 1rem;
-		margin-block-start: clamp(1.45rem, 4.2svh, 3rem);
+		margin-block-start: clamp(1.25rem, 3.2svh, 2.25rem);
 	}
 	.cover-actions .btn {
 		font-size: 1rem;
@@ -209,11 +199,12 @@ const stats = [
 		font-weight: 500;
 	}
 	@media (max-width: 44rem) {
-		h1 { font-size: clamp(3rem, min(15.6vw, 9svh), 5rem); line-height: .98; margin-block: 1.25rem; }
+		h1 { font-size: clamp(2.35rem, min(11.4vw, 7.6svh), 4.2rem); line-height: 1; margin-block: 0 .85rem; }
 		h1 span { display: block; }
 		.cover-roles { font-size: clamp(.9rem, 4.1vw, 1.18rem); gap: .5em; }
 		.cover-roles :global(svg) { width: 1.55em; }
-		.cover-actions { gap: .65rem; margin-top: 1.6rem; }
+		.cover-summary { font-size: .86rem; line-height: 1.56; margin-top: .8rem; max-width: 36ch; padding-inline: 2.25rem; }
+		.cover-actions { gap: .65rem; margin-top: 1.35rem; }
 		.cover-actions .btn { padding: .82em 1.18em; font-size: clamp(.8rem, 3.5vw, .95rem); gap: .46rem; }
 		.cover-base { grid-template-columns: 1fr auto; bottom: 1rem; }
 		.cover-location { font-size: .76rem; gap: .2rem; }
@@ -334,8 +325,10 @@ const stats = [
 	}
 </style>
 
+{/* Rotating role scrambler commented out to keep a fixed hero role title.
 <script>
 	import { initRoleScrambler } from '../lib/machines/role-scrambler';
 
 	initRoleScrambler();
 </script>
+*/}
